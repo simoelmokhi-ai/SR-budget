@@ -134,6 +134,11 @@
     /* =====================================================================
        1. GLASSMORPHIC 2.5s SPLASH INTRO (#splashScreen)
        ===================================================================== */
+    @keyframes splashCssFailsafe {
+      0%, 88% { opacity: 1; visibility: visible; pointer-events: auto; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -149,6 +154,7 @@
       opacity: 1;
       visibility: visible;
       transition: opacity 0.4s ease, visibility 0.4s ease;
+      animation: splashCssFailsafe 3.2s ease forwards;
     }
 
     #splashScreen.splash-fade-out {
@@ -157,7 +163,7 @@
     }
 
     #splashScreen.splash-done {
-      display: none;
+      display: none !important;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -215,7 +221,7 @@
 
     @keyframes heroFloatSlow {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3.5px); }
+      50% { transform: translateY(-3px); }
     }
 
     @keyframes subtlePulseGlow {
@@ -226,7 +232,7 @@
     @keyframes modalSpringUp {
       from {
         opacity: 0;
-        transform: translateY(22px) scale(0.96);
+        transform: translateY(16px) scale(0.97);
       }
       to {
         opacity: 1;
@@ -242,7 +248,7 @@
     @keyframes heroEntranceUp {
       from {
         opacity: 0;
-        transform: translateY(18px) scale(0.96);
+        transform: translateY(12px) scale(0.98);
       }
       to {
         opacity: 1;
@@ -252,7 +258,7 @@
 
     @keyframes balancePopFlash {
       0% { transform: scale(1); }
-      38% { transform: scale(1.07); text-shadow: 0 6px 24px rgba(37, 99, 235, 0.36); }
+      40% { transform: scale(1.05); text-shadow: 0 6px 22px rgba(37, 99, 235, 0.32); }
       100% { transform: scale(1); }
     }
 
@@ -264,7 +270,18 @@
     @keyframes cardSpringIn {
       from {
         opacity: 0;
-        transform: translateY(22px) scale(0.94);
+        transform: translateY(4px) scale(0.995);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardSpringInDynamic {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
       }
       to {
         opacity: 1;
@@ -275,7 +292,7 @@
     @keyframes ringDrawSweep {
       from {
         opacity: 0;
-        transform: rotate(-145deg) scale(0.84);
+        transform: rotate(-135deg) scale(0.9);
       }
       to {
         opacity: 1;
@@ -342,7 +359,7 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 22px;
-      animation: heroEntranceUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: heroEntranceUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .user-identity {
@@ -373,12 +390,12 @@
     }
 
     .avatar-badge:hover {
-      transform: scale(1.05);
+      transform: scale(1.04);
       box-shadow: var(--shadow-glow-royal);
     }
 
     .avatar-badge:active {
-      transform: scale(0.93);
+      transform: scale(0.94);
     }
 
     .greeting-block {
@@ -605,7 +622,7 @@
     }
 
     .login-pin-hint {
-      margin: 8px 0 0;
+      margin: 10px 0 0;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
@@ -622,7 +639,7 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      min-width: 226px;
+      min-width: 230px;
       padding: 6px;
       border-radius: 18px;
       background: var(--bg-card);
@@ -690,7 +707,7 @@
       z-index: 1;
       text-align: center;
       margin: 4px 0 22px;
-      animation: heroEntranceUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+      animation: heroEntranceUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
     }
 
     .balance-caption {
@@ -715,7 +732,7 @@
     }
 
     .balance-value.balance-pop {
-      animation: balancePopFlash 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: balancePopFlash 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .balance-currency {
@@ -769,7 +786,7 @@
       gap: 12px;
       max-width: 420px;
       margin: 0 auto;
-      animation: heroEntranceUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+      animation: heroEntranceUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
     }
 
     .hero-action-item {
@@ -795,15 +812,15 @@
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
     }
 
     .hero-action-item:hover .hero-action-circle {
-      transform: translateY(-3px) scale(1.06);
+      transform: translateY(-2px) scale(1.05);
     }
 
     .hero-action-item:active .hero-action-circle {
-      transform: scale(0.91);
+      transform: scale(0.92);
     }
 
     .circle-income {
@@ -1039,13 +1056,12 @@
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.16s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
     .small-action-btn:hover {
       background: var(--royal-bright);
       color: #ffffff;
-      transform: translateY(-1px);
     }
 
     .small-action-btn:active {
@@ -1083,34 +1099,70 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
-      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.2s ease;
     }
 
     .metric-card:hover {
-      transform: translateY(-4px) scale(1.015);
+      transform: translateY(-2px);
       border-color: var(--border-strong);
       box-shadow: var(--shadow-float);
     }
 
-    /* Scroll-Reveal Animations (Bidirectional Down & Up) */
+    /* Scroll-Reveal Animations (Subtle Default, Dynamic & Off Modes) */
     .scroll-reveal-widget {
       opacity: 0;
-      transform: translateY(38px) scale(0.92);
+      transform: translateY(4px) scale(0.996);
       transition:
-        opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.66s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.2s ease,
-        box-shadow 0.25s ease;
+        box-shadow 0.22s ease;
       will-change: opacity, transform;
     }
 
     .scroll-reveal-widget.reveal-from-top {
-      transform: translateY(-38px) scale(0.92);
+      transform: translateY(-4px) scale(0.996);
     }
 
     .scroll-reveal-widget.is-revealed {
       opacity: 1;
       transform: translateY(0) scale(1);
+    }
+
+    html[data-card-anim="dynamic"] .scroll-reveal-widget {
+      transform: translateY(24px) scale(0.94);
+      transition:
+        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.56s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 0.2s ease,
+        box-shadow 0.25s ease;
+    }
+
+    html[data-card-anim="dynamic"] .scroll-reveal-widget.reveal-from-top {
+      transform: translateY(-24px) scale(0.94);
+    }
+
+    html[data-card-anim="dynamic"] .scroll-reveal-widget.is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    html[data-card-anim="dynamic"] .gesture-card {
+      animation-name: cardSpringInDynamic;
+      animation-duration: 0.42s;
+    }
+
+    html[data-card-anim="off"] .scroll-reveal-widget,
+    html[data-card-anim="off"] .scroll-reveal-widget.reveal-from-top,
+    html[data-card-anim="off"] .category-card.scroll-reveal-widget,
+    html[data-card-anim="off"] .category-card.scroll-reveal-widget.reveal-from-top {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    html[data-card-anim="off"] .gesture-card {
+      animation: none !important;
     }
 
     .metric-top {
@@ -1233,7 +1285,7 @@
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .filter-chip:hover:not(.active) {
@@ -1242,7 +1294,7 @@
     }
 
     .filter-chip:active {
-      transform: scale(0.93);
+      transform: scale(0.94);
     }
 
     .filter-chip.active {
@@ -1253,7 +1305,7 @@
     }
 
     /* =====================================================================
-       TRANSACTIONS, PROVISIONS & SAVINGS GOALS CARDS
+       TRANSACTIONS, BUDGETS & SAVINGS GOALS CARDS + 60FPS GESTURES
        ===================================================================== */
     .tx-list,
     .category-list,
@@ -1274,51 +1326,140 @@
       color: var(--text-secondary);
     }
 
-    .tx-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 13px 15px;
-      border-radius: 21px;
+    /* 60fps Gesture Card Wrapper (Slide Left -> Circular Edit, Hold 1s -> Delete) */
+    .gesture-card {
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      border-radius: 22px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
-      animation: cardSpringIn 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease, border-color 0.2s ease, box-shadow 0.24s ease;
+      animation: cardSpringIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .tx-card:hover {
-      transform: translateY(-3px) scale(1.01);
+    .gesture-card:hover {
       border-color: var(--border-strong);
       box-shadow: var(--shadow-float);
     }
 
-    .tx-card:active {
-      transform: scale(0.975);
-    }
-
-    .tx-card.sliding-out,
-    .goal-card.sliding-out {
-      opacity: 0;
-      transform: translateX(68px);
+    .gesture-card.sliding-out {
+      opacity: 0 !important;
+      transform: translateX(64px) !important;
       pointer-events: none;
     }
 
-    .tx-card.sliding-in,
-    .goal-card.sliding-in {
-      animation: slideInFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .gesture-card.sliding-in {
+      animation: slideInFromLeft 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes slideInFromLeft {
       from {
         opacity: 0;
-        transform: translateX(-44px);
+        transform: translateX(-36px);
       }
       to {
         opacity: 1;
         transform: translateX(0);
       }
+    }
+
+    /* Standalone Circular Edit Action Revealed on Slide Left (No Blue Box) */
+    .gesture-edit-circle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.5);
+      cursor: pointer;
+      touch-action: manipulation;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(16px, -50%, 0) scale(0.8);
+      transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    .gesture-card.is-open .gesture-edit-circle,
+    .gesture-card.is-peeking .gesture-edit-circle {
+      opacity: 1;
+      transform: translate3d(0, -50%, 0) scale(1);
+    }
+
+    .gesture-card.is-open .gesture-edit-circle {
+      pointer-events: auto;
+      z-index: 5;
+    }
+
+    .gesture-edit-circle:active {
+      transform: translate3d(0, -50%, 0) scale(0.92);
+    }
+
+    /* GPU-Accelerated Sliding Foreground Track */
+    .gesture-track {
+      position: relative;
+      z-index: 2;
+      background: var(--bg-card);
+      border-radius: 21px;
+      touch-action: pan-y;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gesture-card.is-dragging .gesture-track {
+      transition: none !important;
+    }
+
+    .gesture-card.is-open .gesture-track {
+      transform: translate3d(-74px, 0, 0);
+    }
+
+    /* 1-Second Hold-to-Delete Progress Bar at Bottom of Card */
+    .gesture-hold-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #f59e0b 0%, #ef4444 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+      z-index: 6;
+      border-radius: 0 0 21px 21px;
+    }
+
+    .gesture-card.is-holding {
+      border-color: var(--rose-bright);
+      box-shadow: 0 0 0 2px var(--rose-soft), var(--shadow-card);
+      transform: scale(0.985);
+    }
+
+    .gesture-card.is-holding .gesture-hold-bar {
+      transition: transform 0.84s linear;
+      transform: scaleX(1);
+    }
+
+    .tx-track-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
     }
 
     .tx-left {
@@ -1401,161 +1542,23 @@
       margin-top: 2px;
     }
 
-    .tx-delete-btn,
-    .cat-edit-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-input);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: manipulation;
-      flex-shrink: 0;
-    }
-
-    .tx-delete-btn:hover {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-      color: var(--rose);
-    }
-
-    .cat-edit-btn:hover {
-      background: var(--royal-soft);
-      border-color: var(--royal-border);
-      color: var(--royal);
-    }
-
-    /* Provision Cards */
-    .category-card {
+    /* Provision / Budget Cards */
+    .category-track-inner {
       padding: 15px;
-      border-radius: 22px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-card);
-      animation: cardSpringIn 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-      transition:
-        opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.22s ease,
-        transform 0.56s cubic-bezier(0.34, 1.56, 0.64, 1),
-        box-shadow 0.26s ease;
-    }
-
-    .category-card:hover {
-      transform: translateY(-4px) scale(1.015);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-float);
-    }
-
-    .category-card:active {
-      transform: scale(0.97);
     }
 
     .category-card.scroll-reveal-widget {
       opacity: 0;
-      transform: translateX(-26px) translateY(22px) scale(0.93);
+      transform: translateY(5px) scale(0.995);
     }
 
     .category-card.scroll-reveal-widget.reveal-from-top {
-      transform: translateX(26px) translateY(-22px) scale(0.93);
+      transform: translateY(-5px) scale(0.995);
     }
 
     .category-card.scroll-reveal-widget.is-revealed {
       opacity: 1;
-      transform: translateX(0) translateY(0) scale(1);
-    }
-
-    .category-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .category-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .category-emoji {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      flex-shrink: 0;
-      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.22s ease, border-color 0.22s ease;
-    }
-
-    .category-card.is-revealed .category-emoji {
-      animation: badgePopIn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both;
-    }
-
-    .category-card:hover .category-emoji {
-      transform: scale(1.12) rotate(-6deg);
-      border-color: var(--royal-border);
-      background: var(--royal-soft);
-    }
-
-    @keyframes badgePopIn {
-      0% { transform: scale(0.72) rotate(-10deg); }
-      65% { transform: scale(1.12) rotate(4deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-
-    .category-title {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .category-amounts {
-      margin: 2px 0 0;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .category-actions-right {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
-    .remaining-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .category-card.is-revealed .remaining-pill {
-      animation: pillSlideSpring 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s both;
-    }
-
-    @keyframes pillSlideSpring {
-      from { opacity: 0; transform: translateX(12px) scale(0.9); }
-      to { opacity: 1; transform: translateX(0) scale(1); }
-    }
-
-    .category-card:hover {
-      transform: translateY(-3px) scale(1.01);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-float);
+      transform: translateY(0) scale(1);
     }
 
     .category-top {
@@ -1642,7 +1645,7 @@
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       position: relative;
       overflow: hidden;
     }
@@ -1694,7 +1697,7 @@
       height: 100%;
       transform: rotate(-90deg);
       overflow: visible;
-      animation: ringDrawSweep 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      animation: ringDrawSweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .donut-segment {
@@ -1844,20 +1847,8 @@
     }
 
     /* Savings Goal Cards */
-    .goal-card {
+    .goal-track-inner {
       padding: 15px;
-      border-radius: 22px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-card);
-      animation: cardSpringIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease, border-color 0.2s ease, box-shadow 0.24s ease;
-    }
-
-    .goal-card:hover {
-      transform: translateY(-3px) scale(1.01);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-float);
     }
 
     .goal-header {
@@ -1946,21 +1937,20 @@
       font-weight: 800;
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.14s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
     .goal-chip-btn:hover {
       background: var(--amber-bright);
       color: #ffffff;
-      transform: translateY(-1px);
     }
 
     .goal-chip-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.94);
     }
 
     /* =====================================================================
-       2. BOTTOM NAVIGATION PILL DOCK (#navDock)
+       2. ALIGNED & SCROLL-AWARE BOTTOM NAVIGATION PILL DOCK (#navDock)
        ===================================================================== */
     .dock-wrapper {
       position: fixed;
@@ -1970,8 +1960,17 @@
       z-index: 2000;
       display: flex;
       justify-content: center;
+      align-items: center;
       padding: 0 14px;
       pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .dock-wrapper.dock-hidden {
+      transform: translate3d(0, calc(100% + 26px), 0);
+      opacity: 0;
     }
 
     #navDock {
@@ -1979,6 +1978,7 @@
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       background: transparent;
     }
@@ -1990,10 +1990,12 @@
     .dock-pill-group {
       position: relative;
       z-index: 2;
+      height: 50px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 6px;
+      padding: 5px;
       border-radius: 999px;
       background: var(--dock-bg);
       border: 1px solid var(--dock-border);
@@ -2006,14 +2008,16 @@
     .dock-tab {
       position: relative;
       z-index: 3;
+      margin: 0;
       border: none;
       background: var(--dock-idle-bg);
       color: var(--dock-idle-text);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      height: 40px;
-      padding: 0 14px;
+      line-height: 1;
+      height: 38px;
+      padding: 0 15px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -2022,29 +2026,29 @@
       white-space: nowrap;
       cursor: pointer;
       touch-action: manipulation;
-      transition: color 0.24s ease, background-color 0.24s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
     }
 
     .dock-tab:active {
-      transform: scale(0.88);
+      transform: scale(0.93);
     }
 
     .dock-tab.active {
       background: var(--dock-active-bg);
       color: #ffffff;
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.44);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.34);
     }
 
     .dock-tab.dock-home-tab {
-      width: 42px;
-      min-width: 42px;
+      width: 38px;
+      min-width: 38px;
+      height: 38px;
       padding: 0;
     }
 
     .dock-tab svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       display: block;
       flex-shrink: 0;
       pointer-events: none;
@@ -2093,7 +2097,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-float);
-      animation: modalSpringUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: modalSpringUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .modal-header {
@@ -2323,7 +2327,7 @@
       transform: translateY(100%);
       visibility: hidden;
       pointer-events: none;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.34s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease;
     }
 
     #entryPageView.open {
@@ -2759,13 +2763,13 @@
       </div>
 
       <form id="loginPinForm">
-        <div class="login-pin-box">
+        <div class="login-pin-box" id="loginPinBox">
           <label class="field-label" for="loginPinInput" id="loginPinLabel">Enter PIN for Mohammed</label>
           <input type="password" inputmode="numeric" maxlength="6" id="loginPinInput" class="field-input" placeholder="••••" required style="text-align: center; font-size: 20px; letter-spacing: 0.35em;" />
         </div>
-        <button type="submit" class="primary-submit-btn">Unlock Space</button>
+        <button type="submit" class="primary-submit-btn" id="loginSubmitBtn">Unlock Space</button>
       </form>
-      <p class="login-pin-hint">Default PINs: Mohammed <strong>1111</strong> · Jouri <strong>2222</strong></p>
+      <p class="login-pin-hint" id="loginPinHint">Default PINs: Mohammed <strong>1111</strong> · Jouri <strong>2222</strong></p>
     </div>
   </div>
 
@@ -2822,6 +2826,10 @@
             <div class="dropdown-menu" id="moreDropdown" role="menu">
               <button type="button" class="dropdown-item" id="editProfileMenuBtn">
                 <span>👤 Edit Name &amp; Avatar</span>
+              </button>
+              <button type="button" class="dropdown-item" id="cardAnimMenuBtn">
+                <span>✨ Card Animations</span>
+                <span id="cardAnimMenuTag" style="font-size: 11px; color: var(--royal);">Subtle</span>
               </button>
               <button type="button" class="dropdown-item" id="editLayoutMenuBtn">
                 <span>🧩 Edit Layout</span>
@@ -3085,14 +3093,14 @@
   </div>
 
   <!-- =====================================================================
-       2. BOTTOM NAVIGATION PILL DOCK (#navDock)
+       2. ALIGNED & SCROLL-AWARE BOTTOM NAVIGATION PILL DOCK (#navDock)
        ===================================================================== -->
-  <div class="dock-wrapper">
+  <div class="dock-wrapper" id="dockWrapper">
     <nav id="navDock" aria-label="Primary Navigation">
       <div id="navHighlight"></div>
       <div class="dock-pill-group">
         <button type="button" class="dock-tab dock-home-tab active" data-dock="overview" aria-label="Overview" title="Overview">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"></path>
           </svg>
         </button>
@@ -3115,9 +3123,9 @@
   </div>
 
   <!-- =====================================================================
-       DEDICATED FULL-SCREEN PAGE: ADD EXPENSE / ADD INCOME (#entryPageView)
+       DEDICATED FULL-SCREEN PAGE: ADD / EDIT EXPENSE & INCOME (#entryPageView)
        ===================================================================== -->
-  <section id="entryPageView" aria-label="Add Transaction Page" aria-hidden="true">
+  <section id="entryPageView" aria-label="Transaction Entry Page" aria-hidden="true">
     <div class="entry-page-inner">
       <div class="entry-topbar">
         <button type="button" class="entry-back-btn" id="entryBackBtn" aria-label="Back to dashboard" title="Back to dashboard">
@@ -3137,13 +3145,14 @@
       </div>
 
       <form id="txForm" style="display: flex; flex-direction: column; flex: 1;">
+        <input type="hidden" id="editTxIdInput" value="" />
         <input type="hidden" id="txTypeInput" value="expense" />
 
         <!-- Prominent Hero MAD Amount Card -->
         <div class="entry-amount-hero expense-accent" id="entryAmountHero">
           <div class="entry-amount-caption">Enter Amount (MAD)</div>
           <div class="entry-amount-input-row">
-            <input type="number" step="0.01" min="0.01" id="txAmountInput" class="entry-amount-big-input" placeholder="0.00" required />
+            <input type="number" inputmode="decimal" step="0.01" min="0.01" id="txAmountInput" class="entry-amount-big-input" placeholder="0.00" required />
             <span class="entry-amount-unit">MAD</span>
           </div>
           <div class="quick-chips">
@@ -3182,7 +3191,7 @@
   </section>
 
   <!-- =====================================================================
-       MODAL 2: ADD / EDIT BUDGET (Icon picker shown ONLY on Add)
+       MODAL 2: ADD / EDIT BUDGET
        ===================================================================== -->
   <div class="modal-backdrop" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
     <div class="modal-card">
@@ -3195,7 +3204,11 @@
 
         <div class="field-group">
           <label class="field-label" for="catTypeSelect">Flow Type</label>
-          <select id="catTypeSelect" class="field-select">
+          <div class="entry-type-switcher" id="catTypePills" style="margin-bottom: 8px;">
+            <button type="button" class="entry-type-pill active" data-entry-mode="expense" data-cat-flow="expense">- Expense Budget</button>
+            <button type="button" class="entry-type-pill" data-entry-mode="income" data-cat-flow="income">+ Income Source</button>
+          </div>
+          <select id="catTypeSelect" class="field-select" style="display: none;">
             <option value="expense">Expense Budget</option>
             <option value="income">Income Source</option>
           </select>
@@ -3223,7 +3236,7 @@
 
         <div class="field-group">
           <label class="field-label" for="catPlannedInput">Monthly Planned Budget (MAD)</label>
-          <input type="number" step="1" min="0" id="catPlannedInput" class="field-input" placeholder="e.g. 2500" required />
+          <input type="number" inputmode="decimal" step="1" min="0" id="catPlannedInput" class="field-input" placeholder="e.g. 2500" required />
         </div>
 
         <button type="submit" class="primary-submit-btn">Save Budget</button>
@@ -3232,7 +3245,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 3: ADD / EDIT SAVINGS GOAL (Icon picker shown ONLY on Add)
+       MODAL 3: ADD / EDIT SAVINGS GOAL
        ===================================================================== -->
   <div class="modal-backdrop" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
     <div class="modal-card">
@@ -3265,12 +3278,12 @@
 
         <div class="field-group">
           <label class="field-label" for="goalSavedInput">Current Saved Amount (MAD)</label>
-          <input type="number" step="1" min="0" id="goalSavedInput" class="field-input" placeholder="e.g. 4000" required />
+          <input type="number" inputmode="decimal" step="1" min="0" id="goalSavedInput" class="field-input" placeholder="e.g. 4000" required />
         </div>
 
         <div class="field-group">
           <label class="field-label" for="goalTargetInput">Target Amount (MAD)</label>
-          <input type="number" step="1" min="1" id="goalTargetInput" class="field-input" placeholder="e.g. 15000" required />
+          <input type="number" inputmode="decimal" step="1" min="1" id="goalTargetInput" class="field-input" placeholder="e.g. 15000" required />
         </div>
 
         <div class="field-group">
@@ -3303,7 +3316,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 5: EDIT PROFILE NAME & AVATAR
+       MODAL 5: EDIT PROFILE NAME, AVATAR & OPTIONAL PIN LOCK
        ===================================================================== -->
   <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
     <div class="modal-card">
@@ -3333,9 +3346,22 @@
         </div>
 
         <div class="field-group">
+          <label class="field-label">Profile Security (PIN Lock)</label>
+          <div class="entry-type-switcher" id="profilePinTogglePills">
+            <button type="button" class="entry-type-pill active" data-entry-mode="income" data-pin-req="true">🔒 Require PIN</button>
+            <button type="button" class="entry-type-pill" data-entry-mode="expense" data-pin-req="false">🔓 No PIN</button>
+          </div>
+          <input type="hidden" id="profileRequirePinInput" value="true" />
+        </div>
+
+        <div class="field-group" id="profilePinFieldGroup">
           <label class="field-label" for="profilePinInput">Private Space PIN (4–6 digits)</label>
           <input type="password" inputmode="numeric" maxlength="6" id="profilePinInput" class="field-input" placeholder="e.g. 1111" required />
         </div>
+
+        <p id="profileNoPinNote" style="display: none; margin: 0 0 14px; font-size: 12px; font-weight: 600; color: var(--emerald); line-height: 1.4;">
+          🔓 Direct access enabled: this profile will open without asking for a PIN.
+        </p>
 
         <button type="submit" class="primary-submit-btn">Save Profile</button>
       </form>
@@ -3343,7 +3369,47 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 6: CLOUD SYNC SETUP (Firebase Config for Two-Phone Sync)
+       MODAL 6: CARD ANIMATION STYLE SELECTOR (#cardAnimModal)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="cardAnimModal" role="dialog" aria-modal="true" aria-labelledby="cardAnimModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="cardAnimModalTitle">Card Animation Style</h3>
+        <button type="button" class="icon-circle-btn" data-close-modal="cardAnimModal" aria-label="Close modal">✕</button>
+      </div>
+      <p style="margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--text-secondary); line-height: 1.45;">
+        Choose how transaction, budget, and savings cards animate as you scroll and navigate.
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 9px;" id="cardAnimChoices">
+        <button type="button" class="report-export-card-btn" data-choose-anim="subtle" style="flex-direction: row; justify-content: space-between; text-align: left; padding: 14px 16px;">
+          <div>
+            <div class="report-export-title">✨ Subtle (Recommended)</div>
+            <div class="report-export-desc">Gentle, ultra-light 4px glide with fast settle</div>
+          </div>
+          <span class="mom-badge neutral" data-anim-badge="subtle">Active</span>
+        </button>
+
+        <button type="button" class="report-export-card-btn" data-choose-anim="dynamic" style="flex-direction: row; justify-content: space-between; text-align: left; padding: 14px 16px;">
+          <div>
+            <div class="report-export-title">🚀 Dynamic</div>
+            <div class="report-export-desc">Lively spring motion with staggered card cascade</div>
+          </div>
+          <span class="mom-badge neutral" data-anim-badge="dynamic" style="display: none;">Active</span>
+        </button>
+
+        <button type="button" class="report-export-card-btn" data-choose-anim="off" style="flex-direction: row; justify-content: space-between; text-align: left; padding: 14px 16px;">
+          <div>
+            <div class="report-export-title">⚡ Off (Instant)</div>
+            <div class="report-export-desc">Zero entrance animation — cards appear immediately</div>
+          </div>
+          <span class="mom-badge neutral" data-anim-badge="off" style="display: none;">Active</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 7: CLOUD SYNC SETUP (Firebase Config for Two-Phone Sync)
        ===================================================================== -->
   <div class="modal-backdrop" id="cloudSetupModal" role="dialog" aria-modal="true" aria-labelledby="cloudSetupModalTitle">
     <div class="modal-card">
@@ -3369,7 +3435,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 7: EXPORT MONTHLY REPORT (PDF / PRINT & EXCEL CSV)
+       MODAL 8: EXPORT MONTHLY REPORT (PDF / PRINT & EXCEL CSV)
        ===================================================================== -->
   <div class="modal-backdrop" id="exportReportModal" role="dialog" aria-modal="true" aria-labelledby="exportReportModalTitle">
     <div class="modal-card">
@@ -3411,13 +3477,30 @@
     <div class="pdf-sheet-body" id="pdfSheetBody"></div>
   </div>
 
-  <script type="module">
-    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    (async function () {
+  <script>
+    (function () {
       'use strict';
+
+      /* Safe Storage Wrappers (prevents SecurityError in restricted iframe previews) */
+      const memoryStorage = {};
+      function safeLocalGet(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return memoryStorage['L_' + key] ?? null; }
+      }
+      function safeLocalSet(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) { memoryStorage['L_' + key] = String(val); }
+      }
+      function safeLocalRemove(key) {
+        try { window.localStorage.removeItem(key); } catch (e) { delete memoryStorage['L_' + key]; }
+      }
+      function safeSessionGet(key) {
+        try { return window.sessionStorage.getItem(key); } catch (e) { return memoryStorage['S_' + key] ?? null; }
+      }
+      function safeSessionSet(key, val) {
+        try { window.sessionStorage.setItem(key, val); } catch (e) { memoryStorage['S_' + key] = String(val); }
+      }
+      function safeSessionRemove(key) {
+        try { window.sessionStorage.removeItem(key); } catch (e) { delete memoryStorage['S_' + key]; }
+      }
 
       const ACTIVE_PROFILE_KEY = 'sr_cashflow_active_profile_v1';
       const LOCAL_DATA_PREFIX = 'sr_cashflow_local_account_v1_';
@@ -3425,6 +3508,7 @@
       const CUSTOM_FIREBASE_KEY = 'sr_cashflow_custom_firebase_v1';
       const CUSTOM_SPACE_KEY = 'sr_cashflow_custom_space_v1';
       const THEME_KEY = 'sr_cashflow_mad_theme_v1';
+      const CARD_ANIM_KEY = 'sr_cashflow_card_anim_v1';
       const BUILTIN_SPACE_ID = 'mohammed-jouri-home';
       const BUILTIN_FIREBASE_CONFIG = {
         apiKey: "AIzaSyAhG3pCL4Q52AP95aUYQZCL4482MRU616g",
@@ -3437,7 +3521,7 @@
       };
 
       function getEffectiveAppId() {
-        const savedSpace = localStorage.getItem(CUSTOM_SPACE_KEY);
+        const savedSpace = safeLocalGet(CUSTOM_SPACE_KEY);
         if (savedSpace && savedSpace.trim()) return savedSpace.trim();
         return BUILTIN_SPACE_ID;
       }
@@ -3449,9 +3533,15 @@
 
       function getDefaultProfileMeta() {
         return {
-          mohammed: { name: 'Mohammed', avatar: 'M', pin: '1111' },
-          jouri: { name: 'Jouri', avatar: 'J', pin: '2222' }
+          mohammed: { name: 'Mohammed', avatar: 'M', pin: '1111', requirePin: true },
+          jouri: { name: 'Jouri', avatar: 'J', pin: '2222', requirePin: true }
         };
+      }
+
+      function isPinRequiredForProfile(meta) {
+        if (!meta) return true;
+        if (meta.requirePin === false || meta.requirePin === 'false' || meta.requirePin === 0) return false;
+        return true;
       }
 
       function getDefaultSeedState(profileId = 'mohammed') {
@@ -3516,12 +3606,12 @@
 
       function loadLocalProfilesMeta() {
         try {
-          const raw = localStorage.getItem(LOCAL_META_KEY);
+          const raw = safeLocalGet(LOCAL_META_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             return {
-              mohammed: Object.assign({ name: 'Mohammed', avatar: 'M', pin: '1111' }, parsed.mohammed || {}),
-              jouri: Object.assign({ name: 'Jouri', avatar: 'J', pin: '2222' }, parsed.jouri || {})
+              mohammed: Object.assign({ name: 'Mohammed', avatar: 'M', pin: '1111', requirePin: true }, parsed.mohammed || {}),
+              jouri: Object.assign({ name: 'Jouri', avatar: 'J', pin: '2222', requirePin: true }, parsed.jouri || {})
             };
           }
         } catch (e) {}
@@ -3530,13 +3620,13 @@
 
       function persistLocalProfilesMeta(meta) {
         try {
-          localStorage.setItem(LOCAL_META_KEY, JSON.stringify(meta));
+          safeLocalSet(LOCAL_META_KEY, JSON.stringify(meta));
         } catch (e) {}
       }
 
       function loadLocalAccountState(pid) {
         try {
-          const raw = localStorage.getItem(LOCAL_DATA_PREFIX + pid);
+          const raw = safeLocalGet(LOCAL_DATA_PREFIX + pid);
           if (raw) {
             return normalizeState(JSON.parse(raw), pid);
           }
@@ -3546,11 +3636,11 @@
 
       function persistLocalAccountState(pid, targetState) {
         try {
-          localStorage.setItem(LOCAL_DATA_PREFIX + pid, JSON.stringify(targetState));
+          safeLocalSet(LOCAL_DATA_PREFIX + pid, JSON.stringify(targetState));
         } catch (e) {}
       }
 
-      let activeProfileId = sessionStorage.getItem(ACTIVE_PROFILE_KEY) || '';
+      let activeProfileId = safeSessionGet(ACTIVE_PROFILE_KEY) || '';
       let pendingLoginProfileId = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
       let profilesMeta = loadLocalProfilesMeta();
       const accountStates = {
@@ -3566,14 +3656,16 @@
       let toastTimer = null;
       let undoCallback = null;
       let lastRestoredTxId = null;
+      let lastRestoredBudgetId = null;
       let lastRestoredGoalId = null;
 
       let db = null;
+      let firestoreMod = null;
       let currentUser = null;
       let cloudInitPromise = null;
       let unsubMeta = null;
       const unsubAccounts = {};
-      let restPollTimer = null;
+      let cloudSaveDebounceTimer = null;
 
       function withTimeout(promise, ms, fallbackVal = null) {
         return new Promise((resolve) => {
@@ -3621,6 +3713,7 @@
             Object.keys(f.mapValue.fields).forEach((sk) => {
               const sf = f.mapValue.fields[sk];
               if ('stringValue' in sf) sub[sk] = sf.stringValue;
+              else if ('booleanValue' in sf) sub[sk] = sf.booleanValue;
             });
             plain[k] = sub;
           }
@@ -3636,7 +3729,11 @@
           if (val !== null && typeof val === 'object') {
             const subFields = {};
             Object.keys(val).forEach((sk) => {
-              subFields[sk] = { stringValue: String(val[sk] ?? '') };
+              if (typeof val[sk] === 'boolean') {
+                subFields[sk] = { booleanValue: val[sk] };
+              } else {
+                subFields[sk] = { stringValue: String(val[sk] ?? '') };
+              }
             });
             fields[k] = { mapValue: { fields: subFields } };
           } else {
@@ -3738,14 +3835,28 @@
       function updateLoginGateSelection() {
         const cardM = document.getElementById('loginCardMohammed');
         const cardJ = document.getElementById('loginCardJouri');
+        const pinBox = document.getElementById('loginPinBox');
+        const pinInput = document.getElementById('loginPinInput');
         const pinLabel = document.getElementById('loginPinLabel');
+        const submitBtn = document.getElementById('loginSubmitBtn');
+        const pinHint = document.getElementById('loginPinHint');
         if (!cardM || !cardJ) return;
 
         cardM.classList.toggle('selected', pendingLoginProfileId === 'mohammed');
         cardJ.classList.toggle('selected', pendingLoginProfileId === 'jouri');
 
         const chosenMeta = profilesMeta[pendingLoginProfileId] || getDefaultProfileMeta()[pendingLoginProfileId];
+        const needsPin = isPinRequiredForProfile(chosenMeta);
+
+        if (pinBox) pinBox.style.display = needsPin ? 'block' : 'none';
+        if (pinInput) pinInput.required = needsPin;
         if (pinLabel) pinLabel.textContent = `Enter PIN for ${chosenMeta.name}`;
+        if (submitBtn) submitBtn.textContent = needsPin ? 'Unlock Space' : `Open ${chosenMeta.name}'s Space`;
+        if (pinHint) {
+          pinHint.innerHTML = needsPin
+            ? 'PIN lock active · Toggle in Profile Settings'
+            : `🔓 No PIN required for <strong>${escapeHtml(chosenMeta.name)}</strong>`;
+        }
       }
 
       function showLoginGate() {
@@ -3761,6 +3872,182 @@
         if (gate) gate.classList.remove('open');
       }
 
+      function getFirebaseConfigObject() {
+        try {
+          const customRaw = safeLocalGet(CUSTOM_FIREBASE_KEY);
+          if (customRaw) {
+            const parsed = JSON.parse(customRaw);
+            if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+          }
+        } catch (e) {}
+        return BUILTIN_FIREBASE_CONFIG;
+      }
+
+      function switchProfile(pid) {
+        const normalizedPid = pid === 'jouri' ? 'jouri' : 'mohammed';
+        activeProfileId = normalizedPid;
+        pendingLoginProfileId = normalizedPid;
+        safeSessionSet(ACTIVE_PROFILE_KEY, normalizedPid);
+        state = accountStates[normalizedPid] || loadLocalAccountState(normalizedPid);
+        accountStates[normalizedPid] = state;
+        renderProfileUI();
+        renderAll();
+        syncNowWithCloud(true);
+      }
+
+      function attachRealtimeListeners() {
+        if (!db || !firestoreMod) return;
+        const { doc, onSnapshot } = firestoreMod;
+        const effectiveAppId = getEffectiveAppId();
+
+        if (!unsubMeta) {
+          try {
+            const metaRef = doc(db, 'artifacts', effectiveAppId, 'public', 'data', 'sr_couple_profiles', 'profiles_meta');
+            unsubMeta = onSnapshot(metaRef, (snap) => {
+              if (!snap.exists()) return;
+              const data = snap.data() || {};
+              if (data.mohammed) {
+                profilesMeta.mohammed = Object.assign(getDefaultProfileMeta().mohammed, data.mohammed);
+              }
+              if (data.jouri) {
+                profilesMeta.jouri = Object.assign(getDefaultProfileMeta().jouri, data.jouri);
+              }
+              persistLocalProfilesMeta(profilesMeta);
+              renderProfileUI();
+            }, () => {});
+          } catch (e) {}
+        }
+
+        ['mohammed', 'jouri'].forEach((pid) => {
+          if (unsubAccounts[pid]) return;
+          try {
+            const accRef = doc(db, 'artifacts', effectiveAppId, 'public', 'data', 'sr_couple_accounts', pid);
+            unsubAccounts[pid] = onSnapshot(accRef, (snap) => {
+              if (!snap.exists()) return;
+              const cloudState = parseAccountPayload(snap.data(), pid);
+              const localState = accountStates[pid];
+              const cloudTs = Date.parse(cloudState.lastSavedAt || 0) || 0;
+              const localTs = Date.parse(localState?.lastSavedAt || 0) || 0;
+              if (!initializedFromCloud[pid] || cloudTs > localTs) {
+                initializedFromCloud[pid] = true;
+                accountStates[pid] = cloudState;
+                persistLocalAccountState(pid, cloudState);
+                if (activeProfileId === pid) {
+                  state = cloudState;
+                  renderAll();
+                }
+              }
+              updateSavedIndicator();
+            }, () => {});
+          } catch (e) {}
+        });
+      }
+
+      async function initCloudSync() {
+        if (db && currentUser) return true;
+        if (cloudInitPromise) return cloudInitPromise;
+
+        cloudInitPromise = (async () => {
+          try {
+            const [appMod, authMod, fsMod] = await withTimeout(
+              Promise.all([
+                import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+                import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+                import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+              ]),
+              5000,
+              [null, null, null]
+            );
+            if (!appMod || !authMod || !fsMod) return false;
+
+            firestoreMod = fsMod;
+            const cfg = getFirebaseConfigObject();
+            const appName = `sr-app-${cfg.projectId}`;
+            let appInstance = appMod.getApps().find((a) => a.name === appName);
+            if (!appInstance) {
+              appInstance = appMod.initializeApp(cfg, appName);
+            }
+            const auth = authMod.getAuth(appInstance);
+            if (!auth.currentUser) {
+              if (typeof window !== 'undefined' && window.__initial_auth_token) {
+                await withTimeout(authMod.signInWithCustomToken(auth, window.__initial_auth_token), 4500, null);
+              } else {
+                await withTimeout(authMod.signInAnonymously(auth), 4500, null);
+              }
+            }
+            currentUser = auth.currentUser || { uid: 'rest-fallback' };
+            db = fsMod.getFirestore(appInstance);
+            attachRealtimeListeners();
+            return true;
+          } catch (err) {
+            return false;
+          } finally {
+            cloudInitPromise = null;
+          }
+        })();
+
+        return cloudInitPromise;
+      }
+
+      async function syncNowWithCloud(silent = true) {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          updateSavedIndicator('Offline · Saved on device', 'syncing');
+          return false;
+        }
+        if (!silent) updateSavedIndicator('Syncing...', 'syncing');
+
+        const effectiveAppId = getEffectiveAppId();
+        const cfg = getFirebaseConfigObject();
+        let anySuccess = false;
+
+        try {
+          const metaPath = `artifacts/${effectiveAppId}/public/data/sr_couple_profiles/profiles_meta`;
+          const metaRes = await withTimeout(firestoreRestGet(cfg.projectId, cfg.apiKey, metaPath), 4500, null);
+          if (metaRes && metaRes.exists && metaRes.data) {
+            if (metaRes.data.mohammed) {
+              profilesMeta.mohammed = Object.assign(getDefaultProfileMeta().mohammed, metaRes.data.mohammed);
+            }
+            if (metaRes.data.jouri) {
+              profilesMeta.jouri = Object.assign(getDefaultProfileMeta().jouri, metaRes.data.jouri);
+            }
+            persistLocalProfilesMeta(profilesMeta);
+            renderProfileUI();
+            anySuccess = true;
+          }
+        } catch (e) {}
+
+        for (const pid of ['mohammed', 'jouri']) {
+          try {
+            const accPath = `artifacts/${effectiveAppId}/public/data/sr_couple_accounts/${pid}`;
+            const accRes = await withTimeout(firestoreRestGet(cfg.projectId, cfg.apiKey, accPath), 4500, null);
+            if (accRes && accRes.exists && accRes.data) {
+              const cloudState = parseAccountPayload(accRes.data, pid);
+              const localState = accountStates[pid];
+              const cloudTs = Date.parse(cloudState.lastSavedAt || 0) || 0;
+              const localTs = Date.parse(localState?.lastSavedAt || 0) || 0;
+              if (cloudTs >= localTs) {
+                accountStates[pid] = cloudState;
+                persistLocalAccountState(pid, cloudState);
+                if (activeProfileId === pid) {
+                  state = cloudState;
+                }
+              }
+              initializedFromCloud[pid] = true;
+              anySuccess = true;
+            }
+          } catch (e) {}
+        }
+
+        if (activeProfileId) {
+          renderAll();
+        }
+        updateSavedIndicator(anySuccess ? 'Cloud synced' : 'Saved on device', 'ok');
+        if (!silent && anySuccess) {
+          showToast('Cloud synced');
+        }
+        return anySuccess;
+      }
+
       async function saveProfilesMetaToCloud() {
         persistLocalProfilesMeta(profilesMeta);
         renderProfileUI();
@@ -3773,10 +4060,10 @@
         } catch (e) {}
 
         await initCloudSync();
-        if (!db || !currentUser) return false;
+        if (!db || !currentUser || !firestoreMod) return false;
         try {
-          const metaRef = doc(db, 'artifacts', effectiveAppId, 'public', 'data', 'sr_couple_profiles', 'profiles_meta');
-          await withTimeout(setDoc(metaRef, profilesMeta, { merge: true }), 4500, false);
+          const metaRef = firestoreMod.doc(db, 'artifacts', effectiveAppId, 'public', 'data', 'sr_couple_profiles', 'profiles_meta');
+          await withTimeout(firestoreMod.setDoc(metaRef, profilesMeta, { merge: true }), 4500, false);
           return true;
         } catch (err) {
           return false;
@@ -3785,337 +4072,68 @@
 
       async function saveState() {
         if (!activeProfileId) return false;
+        const pidSnapshot = activeProfileId;
         state.lastSavedAt = new Date().toISOString();
-        accountStates[activeProfileId] = state;
-        persistLocalAccountState(activeProfileId, state);
+        accountStates[pidSnapshot] = state;
+        persistLocalAccountState(pidSnapshot, state);
         updateSavedIndicator('Syncing...', 'syncing');
 
-        const effectiveAppId = getEffectiveAppId();
-        const cfg = getFirebaseConfigObject();
-        const payload = serializeAccountPayload(activeProfileId, state);
-        const docPath = `artifacts/${effectiveAppId}/public/data/sr_couple_accounts/${activeProfileId}`;
+        if (cloudSaveDebounceTimer) clearTimeout(cloudSaveDebounceTimer);
 
-        const restOk = await withTimeout(
-          firestoreRestPatch(cfg.projectId, cfg.apiKey, docPath, payload),
-          4500,
-          false
-        );
-
-        if (restOk) {
-          initializedFromCloud[activeProfileId] = true;
-          updateSavedIndicator(null, 'ok', true);
-          return true;
-        }
-
-        await initCloudSync();
-        if (!db || !currentUser) {
-          updateSavedIndicator('Saved on device', 'ok');
-          return true;
-        }
-
-        try {
-          const docRef = doc(db, 'artifacts', effectiveAppId, 'public', 'data', 'sr_couple_accounts', activeProfileId);
-          const sdkOk = await withTimeout(setDoc(docRef, payload).then(() => true), 4500, false);
-          if (sdkOk) {
-            initializedFromCloud[activeProfileId] = true;
-            updateSavedIndicator();
-            return true;
-          }
-          updateSavedIndicator('Saved on device', 'ok');
-          return false;
-        } catch (err) {
-          updateSavedIndicator('Saved on device', 'ok');
-          return false;
-        }
-      }
-
-      function updateSavedIndicator(overrideLabel = null, statusMode = 'ok', forceCloudLabel = false) {
-        const text = document.getElementById('syncStatusText');
-        const dot = document.getElementById('syncStatusDot');
-        if (dot) {
-          dot.classList.toggle('syncing', statusMode === 'syncing');
-          dot.classList.toggle('error', statusMode === 'error');
-        }
-        if (!text) return;
-        if (overrideLabel) {
-          text.textContent = overrideLabel;
-          return;
-        }
-        if (!forceCloudLabel && (!db || !currentUser)) {
-          text.textContent = 'Saved on device';
-          return;
-        }
-        const d = state.lastSavedAt ? new Date(state.lastSavedAt) : new Date();
-        const hh = String(d.getHours()).padStart(2, '0');
-        const mm = String(d.getMinutes()).padStart(2, '0');
-        text.textContent = `Cloud synced ${hh}:${mm}`;
-      }
-
-      function switchProfile(profileId) {
-        if (profileId !== 'mohammed' && profileId !== 'jouri') return;
-        activeProfileId = profileId;
-        sessionStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
-        state = accountStates[activeProfileId];
-        renderProfileUI();
-        renderAll();
-        syncNowWithCloud(true);
-      }
-
-      async function syncNowWithCloud(silent = false) {
-        if (!silent) {
-          updateSavedIndicator('Syncing...', 'syncing');
-        }
-
-        const effectiveAppId = getEffectiveAppId();
-        const cfg = getFirebaseConfigObject();
-        const pid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
-
-        const metaPath = `artifacts/${effectiveAppId}/public/data/sr_couple_profiles/profiles_meta`;
-        const accPath = `artifacts/${effectiveAppId}/public/data/sr_couple_accounts/${pid}`;
-
-        const restResult = await withTimeout(
-          (async () => {
-            const metaRes = await firestoreRestGet(cfg.projectId, cfg.apiKey, metaPath);
-            if (metaRes.exists && metaRes.data) {
-              profilesMeta = {
-                mohammed: Object.assign({ name: 'Mohammed', avatar: 'M', pin: '1111' }, metaRes.data.mohammed || {}),
-                jouri: Object.assign({ name: 'Jouri', avatar: 'J', pin: '2222' }, metaRes.data.jouri || {})
-              };
-              persistLocalProfilesMeta(profilesMeta);
-              renderProfileUI();
-            } else {
-              await firestoreRestPatch(cfg.projectId, cfg.apiKey, metaPath, profilesMeta);
-            }
-
-            const accRes = await firestoreRestGet(cfg.projectId, cfg.apiKey, accPath);
-            if (accRes.exists && accRes.data) {
-              const cloudState = parseAccountPayload(accRes.data, pid);
-              const cloudTs = Date.parse(cloudState.lastSavedAt || 0) || 0;
-              const localTs = Date.parse(state.lastSavedAt || 0) || 0;
-
-              if (!initializedFromCloud[pid] || cloudTs >= localTs) {
-                accountStates[pid] = cloudState;
-                persistLocalAccountState(pid, cloudState);
-                initializedFromCloud[pid] = true;
-                if (activeProfileId === pid) {
-                  state = cloudState;
-                  renderAll();
-                }
-              } else {
-                await firestoreRestPatch(cfg.projectId, cfg.apiKey, accPath, serializeAccountPayload(pid, state));
-              }
-            } else {
-              initializedFromCloud[pid] = true;
-              await firestoreRestPatch(cfg.projectId, cfg.apiKey, accPath, serializeAccountPayload(pid, state));
-            }
-            return true;
-          })(),
-          4500,
-          false
-        );
-
-        if (restResult) {
-          updateSavedIndicator(null, 'ok', true);
-          if (!silent) showToast('Cloud synced successfully');
-          return true;
-        }
-
-        await initCloudSync();
-        if (!db || !currentUser) {
-          updateSavedIndicator('Saved on device', 'ok');
-          if (!silent) showToast('Saved on device — enable Firestore Test Mode or Anonymous Auth');
-          return false;
-        }
-
-        try {
-          const metaRef = doc(db, 'artifacts', effectiveAppId, 'public', 'data', 'sr_couple_profiles', 'profiles_meta');
-          const metaSnap = await withTimeout(getDoc(metaRef), 4500, null);
-          if (metaSnap && metaSnap.exists()) {
-            const data = metaSnap.data();
-            profilesMeta = {
-              mohammed: Object.assign({ name: 'Mohammed', avatar: 'M', pin: '1111' }, data.mohammed || {}),
-              jouri: Object.assign({ name: 'Jouri', avatar: 'J', pin: '2222' }, data.jouri || {})
-            };
-            persistLocalProfilesMeta(profilesMeta);
-            renderProfileUI();
-          }
-
-          const accRef = doc(db, 'artifacts', effectiveAppId, 'public', 'data', 'sr_couple_accounts', pid);
-          const accSnap = await withTimeout(getDoc(accRef), 4500, null);
-
-          if (accSnap && accSnap.exists()) {
-            const cloudState = parseAccountPayload(accSnap.data(), pid);
-            const cloudTs = Date.parse(cloudState.lastSavedAt || 0) || 0;
-            const localTs = Date.parse(state.lastSavedAt || 0) || 0;
-
-            if (!initializedFromCloud[pid] || cloudTs >= localTs) {
-              accountStates[pid] = cloudState;
-              persistLocalAccountState(pid, cloudState);
-              initializedFromCloud[pid] = true;
-              if (activeProfileId === pid) {
-                state = cloudState;
-                renderAll();
-              }
-            } else {
-              await withTimeout(setDoc(accRef, serializeAccountPayload(pid, state)), 4500, null);
-            }
-          } else {
-            initializedFromCloud[pid] = true;
-            await withTimeout(setDoc(accRef, serializeAccountPayload(pid, state)), 4500, null);
-          }
-
-          updateSavedIndicator();
-          if (!silent) showToast('Cloud synced successfully');
-          return true;
-        } catch (err) {
-          updateSavedIndicator('Saved on device', 'ok');
-          if (!silent) showToast('Saved on device — check internet connection');
-          return false;
-        }
-      }
-
-      function getFirebaseConfigObject() {
-        const customRaw = localStorage.getItem(CUSTOM_FIREBASE_KEY);
-        if (customRaw) {
-          try {
-            return JSON.parse(customRaw);
-          } catch (e) {}
-        }
-        return BUILTIN_FIREBASE_CONFIG;
-      }
-
-      function initCloudSync() {
-        if (db && currentUser) return Promise.resolve(true);
-        if (cloudInitPromise) return cloudInitPromise;
-
-        cloudInitPromise = withTimeout((async () => {
-          try {
-            const firebaseConfig = getFirebaseConfigObject();
-            if (!firebaseConfig || !firebaseConfig.apiKey || !firebaseConfig.projectId) {
-              updateSavedIndicator('Saved on device', 'ok');
-              return false;
-            }
-
-            if (!restPollTimer) {
-              restPollTimer = setInterval(() => {
-                if (document.visibilityState === 'visible' && activeProfileId) {
-                  syncNowWithCloud(true);
-                }
-              }, 20000);
-            }
-
-            const existingApps = getApps();
-            if (existingApps.length > 0) {
-              for (const existingApp of existingApps) {
-                await deleteApp(existingApp).catch(() => {});
-              }
-            }
-
-            const app = initializeApp(firebaseConfig);
-            const auth = getAuth(app);
-            db = getFirestore(app);
-
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token && !localStorage.getItem(CUSTOM_FIREBASE_KEY)) {
-              const cred = await signInWithCustomToken(auth, __initial_auth_token);
-              currentUser = cred.user;
-            } else {
-              const cred = await signInAnonymously(auth);
-              currentUser = cred.user;
-            }
-
-            if (!currentUser) {
-              updateSavedIndicator('Saved on device', 'ok');
-              return false;
-            }
-
+        return new Promise((resolve) => {
+          cloudSaveDebounceTimer = setTimeout(async () => {
+            cloudSaveDebounceTimer = null;
+            const targetState = accountStates[pidSnapshot] || state;
             const effectiveAppId = getEffectiveAppId();
+            const cfg = getFirebaseConfigObject();
+            const payload = serializeAccountPayload(pidSnapshot, targetState);
+            const docPath = `artifacts/${effectiveAppId}/public/data/sr_couple_accounts/${pidSnapshot}`;
 
-            if (!unsubMeta) {
-              const metaRef = doc(db, 'artifacts', effectiveAppId, 'public', 'data', 'sr_couple_profiles', 'profiles_meta');
-              unsubMeta = onSnapshot(
-                metaRef,
-                (snap) => {
-                  if (snap.metadata && snap.metadata.hasPendingWrites) return;
-                  if (snap.exists()) {
-                    const data = snap.data();
-                    profilesMeta = {
-                      mohammed: Object.assign({ name: 'Mohammed', avatar: 'M', pin: '1111' }, data.mohammed || {}),
-                      jouri: Object.assign({ name: 'Jouri', avatar: 'J', pin: '2222' }, data.jouri || {})
-                    };
-                    persistLocalProfilesMeta(profilesMeta);
-                    renderProfileUI();
-                  } else {
-                    setDoc(metaRef, profilesMeta, { merge: true }).catch((e) => console.error('Meta seed error:', e));
-                  }
-                },
-                (err) => console.error('Meta snapshot error:', err)
-              );
+            const restOk = await withTimeout(
+              firestoreRestPatch(cfg.projectId, cfg.apiKey, docPath, payload),
+              4500,
+              false
+            );
+
+            if (restOk) {
+              initializedFromCloud[pidSnapshot] = true;
+              updateSavedIndicator(null, 'ok', true);
+              resolve(true);
+              return;
             }
 
-            ['mohammed', 'jouri'].forEach((pid) => {
-              if (unsubAccounts[pid]) return;
-              const accRef = doc(db, 'artifacts', effectiveAppId, 'public', 'data', 'sr_couple_accounts', pid);
-              unsubAccounts[pid] = onSnapshot(
-                accRef,
-                (snap) => {
-                  if (snap.metadata && snap.metadata.hasPendingWrites) return;
-                  if (snap.exists()) {
-                    const incoming = parseAccountPayload(snap.data(), pid);
-                    const incomingTs = Date.parse(incoming.lastSavedAt || 0) || 0;
-                    const currentTs = Date.parse(accountStates[pid]?.lastSavedAt || 0) || 0;
+            await initCloudSync();
+            if (!db || !currentUser || !firestoreMod) {
+              updateSavedIndicator('Saved on device', 'ok');
+              resolve(true);
+              return;
+            }
 
-                    if (!initializedFromCloud[pid] || incomingTs >= currentTs) {
-                      accountStates[pid] = incoming;
-                      persistLocalAccountState(pid, incoming);
-                      initializedFromCloud[pid] = true;
-                      if (activeProfileId === pid) {
-                        state = incoming;
-                        renderAll();
-                      }
-                    }
-                  } else if (!initializedFromCloud[pid]) {
-                    initializedFromCloud[pid] = true;
-                    const currentLocal = accountStates[pid] || getDefaultSeedState(pid);
-                    setDoc(accRef, serializeAccountPayload(pid, currentLocal)).catch((e) => console.error('Seed cloud error:', e));
-                  }
-                },
-                (err) => {
-                  console.error(`Account (${pid}) snapshot error:`, err);
-                  updateSavedIndicator('Saved locally (offline)', 'syncing');
-                }
-              );
-            });
-
-            updateSavedIndicator();
-            return true;
-          } catch (err) {
-            console.error('Cloud init fallback:', err);
-            db = null;
-            currentUser = null;
-            updateSavedIndicator('Saved on device', 'ok');
-            return false;
-          } finally {
-            cloudInitPromise = null;
-          }
-        })(), 5000, false).then((ok) => {
-          if (!ok && (!db || !currentUser)) {
-            cloudInitPromise = null;
-            updateSavedIndicator('Saved on device', 'ok');
-          }
-          return ok;
+            try {
+              const docRef = firestoreMod.doc(db, 'artifacts', effectiveAppId, 'public', 'data', 'sr_couple_accounts', pidSnapshot);
+              const sdkOk = await withTimeout(firestoreMod.setDoc(docRef, payload).then(() => true), 4500, false);
+              if (sdkOk) {
+                initializedFromCloud[pidSnapshot] = true;
+                updateSavedIndicator();
+                resolve(true);
+                return;
+              }
+              updateSavedIndicator('Saved on device', 'ok');
+              resolve(false);
+            } catch (err) {
+              updateSavedIndicator('Saved on device', 'ok');
+              resolve(false);
+            }
+          }, 220);
         });
-
-        return cloudInitPromise;
       }
 
-      /* =====================================================================
-         SPLASH SCREEN RELIABLE 2.5s LIFECYCLE
-         ===================================================================== */
       function initSplashScreen() {
         const splash = document.getElementById('splashScreen');
         if (!splash) return;
 
         let finished = false;
+        const splashStartedAt = Date.now();
         const finishSplash = () => {
           if (finished) return;
           finished = true;
@@ -4127,18 +4145,23 @@
             } else {
               positionDockSlider();
             }
-          }, 400);
+          }, 360);
         };
 
-        setTimeout(finishSplash, 2100);
-        setTimeout(finishSplash, 2500);
+        splash.addEventListener('click', () => {
+          if (Date.now() - splashStartedAt > 400) finishSplash();
+        });
+
+        setTimeout(finishSplash, 2000);
+        setTimeout(finishSplash, 2400);
       }
 
       /* =====================================================================
          FORMATTING & HELPERS
          ===================================================================== */
       function formatMAD(num) {
-        const val = Number(num) || 0;
+        const raw = Number(num) || 0;
+        const val = Math.abs(raw) < 0.005 ? 0 : raw;
         const fixed = val.toFixed(2);
         const parts = fixed.split('.');
         parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -4146,174 +4169,195 @@
       }
 
       function formatShortMAD(num) {
-        const val = Math.round(Number(num) || 0);
+        const raw = Number(num) || 0;
+        const val = Math.abs(raw) < 0.5 ? 0 : Math.round(raw);
         return String(val).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       }
 
-      const animatedNumberFrames = new WeakMap();
-
-      function animateNumericDisplay(el, targetValue, formatter, suffix = '') {
-        if (!el) return;
-        const nextVal = Number(targetValue) || 0;
-        const prevVal = Number(el.dataset.numericValue);
-
-        if (Number.isNaN(prevVal)) {
-          el.dataset.numericValue = String(nextVal);
-          el.textContent = `${formatter(nextVal)}${suffix}`;
-          return;
-        }
-
-        if (Math.abs(nextVal - prevVal) < 0.005) {
-          el.dataset.numericValue = String(nextVal);
-          el.textContent = `${formatter(nextVal)}${suffix}`;
-          return;
-        }
-
-        const existingRaf = animatedNumberFrames.get(el);
-        if (existingRaf) cancelAnimationFrame(existingRaf);
-
-        const duration = 520;
-        const startTime = performance.now();
-
-        const step = (now) => {
-          const progress = Math.min(1, (now - startTime) / duration);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const currentVal = prevVal + (nextVal - prevVal) * eased;
-          el.textContent = `${formatter(currentVal)}${suffix}`;
-
-          if (progress < 1) {
-            animatedNumberFrames.set(el, requestAnimationFrame(step));
-          } else {
-            el.dataset.numericValue = String(nextVal);
-            el.textContent = `${formatter(nextVal)}${suffix}`;
-            animatedNumberFrames.delete(el);
-          }
-        };
-
-        animatedNumberFrames.set(el, requestAnimationFrame(step));
-      }
-
-      function formatEnglishMonth(ym) {
-        const [y, m] = ym.split('-').map(Number);
-        if (!y || !m) return ym;
-        return `${ENGLISH_MONTHS[m - 1]} ${y}`;
-      }
-
-      function getPreviousMonthKey(ym) {
-        const [y, m] = ym.split('-').map(Number);
-        if (m === 1) return `${y - 1}-12`;
-        return `${y}-${String(m - 1).padStart(2, '0')}`;
-      }
-
-      function getNextMonthKey(ym) {
-        const [y, m] = ym.split('-').map(Number);
-        if (m === 12) return `${y + 1}-01`;
-        return `${y}-${String(m + 1).padStart(2, '0')}`;
-      }
-
-      function formatDisplayDate(isoDate) {
-        const [y, m, d] = (isoDate || '').split('-').map(Number);
-        if (!y || !m || !d) return isoDate;
-        return `${ENGLISH_MONTHS[m - 1].slice(0, 3)} ${d}, ${y}`;
-      }
-
       function escapeHtml(str) {
-        return String(str || '')
+        return String(str ?? '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatEnglishMonth(ym) {
+        if (!ym || typeof ym !== 'string' || !ym.includes('-')) return 'November 2026';
+        const [yStr, mStr] = ym.split('-');
+        const mIdx = Math.max(0, Math.min(11, (parseInt(mStr, 10) || 1) - 1));
+        return `${ENGLISH_MONTHS[mIdx]} ${yStr}`;
+      }
+
+      function getPreviousMonthKey(ym) {
+        const [yStr, mStr] = (ym || '2026-11').split('-');
+        let y = parseInt(yStr, 10) || 2026;
+        let m = parseInt(mStr, 10) || 11;
+        m -= 1;
+        if (m < 1) {
+          m = 12;
+          y -= 1;
+        }
+        return `${y}-${String(m).padStart(2, '0')}`;
+      }
+
+      function getNextMonthKey(ym) {
+        const [yStr, mStr] = (ym || '2026-11').split('-');
+        let y = parseInt(yStr, 10) || 2026;
+        let m = parseInt(mStr, 10) || 11;
+        m += 1;
+        if (m > 12) {
+          m = 1;
+          y += 1;
+        }
+        return `${y}-${String(m).padStart(2, '0')}`;
+      }
+
+      function formatDisplayDate(dateStr) {
+        if (!dateStr) return '';
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return dateStr;
+        const mIdx = Math.max(0, Math.min(11, (parseInt(parts[1], 10) || 1) - 1));
+        const day = parseInt(parts[2], 10) || 1;
+        return `${ENGLISH_MONTHS[mIdx].slice(0, 3)} ${day}, ${parts[0]}`;
       }
 
       function inferCategoryIcon(name, type) {
-        const lower = (name || '').toLowerCase();
-        if (lower.includes('rent') || lower.includes('house') || lower.includes('home') || lower.includes('loyer')) return '🏠';
-        if (lower.includes('grocer') || lower.includes('market') || lower.includes('food') || lower.includes('course')) return '🛒';
-        if (lower.includes('cafe') || lower.includes('coffee') || lower.includes('dining') || lower.includes('rest')) return '☕';
-        if (lower.includes('fuel') || lower.includes('car') || lower.includes('transport') || lower.includes('taxi')) return '⛽';
-        if (lower.includes('health') || lower.includes('doctor') || lower.includes('pharm') || lower.includes('sante')) return '🩺';
-        if (lower.includes('bill') || lower.includes('elec') || lower.includes('water') || lower.includes('internet') || lower.includes('wifi')) return '⚡';
-        if (lower.includes('travel') || lower.includes('flight') || lower.includes('trip') || lower.includes('voyage')) return '✈️';
-        if (lower.includes('shop') || lower.includes('cloth')) return '🛍️';
-        if (lower.includes('bonus') || lower.includes('freelance') || lower.includes('consult')) return '💻';
-        if (type === 'income') return '💼';
+        const n = (name || '').toLowerCase();
+        if (type === 'income') {
+          if (n.includes('salary') || n.includes('wage') || n.includes('pay')) return '💼';
+          if (n.includes('bonus') || n.includes('freelance') || n.includes('consult')) return '💻';
+          if (n.includes('rent') || n.includes('invest') || n.includes('dividend')) return '📈';
+          return '💰';
+        }
+        if (n.includes('rent') || n.includes('home') || n.includes('house') || n.includes('bill') || n.includes('util')) return '🏠';
+        if (n.includes('grocer') || n.includes('market') || n.includes('super') || n.includes('food')) return '🛒';
+        if (n.includes('cafe') || n.includes('coffee') || n.includes('din') || n.includes('restaur')) return '☕';
+        if (n.includes('fuel') || n.includes('gas') || n.includes('car') || n.includes('transport') || n.includes('taxi')) return '⛽';
+        if (n.includes('health') || n.includes('doctor') || n.includes('pharm') || n.includes('med')) return '🩺';
+        if (n.includes('shop') || n.includes('cloth') || n.includes('style')) return '🛍️';
+        if (n.includes('travel') || n.includes('flight') || n.includes('trip') || n.includes('hotel')) return '✈️';
         return '📌';
       }
 
-      /* =====================================================================
-         TOAST & ONE-TAP UNDO SYSTEM
-         ===================================================================== */
-      const toastBanner = document.getElementById('toastBanner');
-      const toastMessage = document.getElementById('toastMessage');
-      const toastUndoBtn = document.getElementById('toastUndoBtn');
+      function animateNumericDisplay(el, targetVal, formatter, suffix = '') {
+        if (!el) return;
+        const cleanTarget = Math.abs(Number(targetVal) || 0) < 0.005 ? 0 : (Number(targetVal) || 0);
+        const startVal = Number(el.dataset.numericValue);
+        el.dataset.numericValue = String(cleanTarget);
 
-      function showToast(message, onUndo = null) {
-        if (toastTimer) clearTimeout(toastTimer);
-        toastMessage.textContent = message;
-        undoCallback = onUndo;
-
-        if (typeof onUndo === 'function') {
-          toastUndoBtn.classList.remove('hidden');
-        } else {
-          toastUndoBtn.classList.add('hidden');
+        const animMode = document.documentElement.dataset.cardAnim || 'subtle';
+        if (Number.isNaN(startVal) || animMode === 'off' || Math.abs(cleanTarget - startVal) < 0.01) {
+          el.textContent = `${formatter(cleanTarget)}${suffix}`;
+          return;
         }
 
-        toastBanner.classList.add('visible');
-        toastTimer = setTimeout(() => {
-          toastBanner.classList.remove('visible');
-          undoCallback = null;
-        }, 5000);
+        if (el._numAnimFrame) {
+          cancelAnimationFrame(el._numAnimFrame);
+        }
+
+        const duration = animMode === 'dynamic' ? 420 : 240;
+        const startTime = performance.now();
+
+        const step = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = startVal + (cleanTarget - startVal) * eased;
+          el.textContent = `${formatter(current)}${suffix}`;
+          if (progress < 1) {
+            el._numAnimFrame = requestAnimationFrame(step);
+          } else {
+            el.textContent = `${formatter(cleanTarget)}${suffix}`;
+            el._numAnimFrame = null;
+          }
+        };
+
+        el._numAnimFrame = requestAnimationFrame(step);
       }
 
-      toastUndoBtn.addEventListener('click', () => {
-        if (typeof undoCallback === 'function') {
-          const fn = undoCallback;
-          undoCallback = null;
-          toastBanner.classList.remove('visible');
-          fn();
+      function showToast(message, onUndo = null) {
+        const banner = document.getElementById('toastBanner');
+        const msgEl = document.getElementById('toastMessage');
+        const undoBtn = document.getElementById('toastUndoBtn');
+        if (!banner || !msgEl || !undoBtn) return;
+
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+          toastTimer = null;
         }
-      });
 
-      /* =====================================================================
-         EDIT LAYOUT & RENDERING ENGINE
-         ===================================================================== */
+        msgEl.textContent = message;
+        undoCallback = typeof onUndo === 'function' ? onUndo : null;
+
+        if (undoCallback) {
+          undoBtn.classList.remove('hidden');
+          undoBtn.onclick = () => {
+            const cb = undoCallback;
+            undoCallback = null;
+            banner.classList.remove('visible');
+            if (cb) cb();
+          };
+        } else {
+          undoBtn.classList.add('hidden');
+          undoBtn.onclick = null;
+        }
+
+        banner.classList.add('visible');
+        toastTimer = setTimeout(() => {
+          banner.classList.remove('visible');
+          undoCallback = null;
+        }, undoCallback ? 4800 : 2800);
+      }
+
+      function updateSavedIndicator(customLabel = null, status = 'ok', showSyncedToast = false) {
+        const dot = document.getElementById('syncStatusDot');
+        const text = document.getElementById('syncStatusText');
+        if (!dot || !text) return;
+
+        dot.classList.remove('syncing', 'error');
+        if (status === 'syncing') {
+          dot.classList.add('syncing');
+        } else if (status === 'error') {
+          dot.classList.add('error');
+        }
+
+        if (customLabel) {
+          text.textContent = customLabel;
+        } else if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          dot.classList.add('syncing');
+          text.textContent = 'Offline · Saved on device';
+        } else {
+          text.textContent = 'Cloud synced';
+        }
+
+        if (showSyncedToast && customLabel === 'Synced') {
+          showToast('Synced with cloud');
+        }
+      }
+
       function applyLayoutPreferences() {
-        const sheet = document.getElementById('mainSheetContainer');
-        if (!sheet) return;
+        const mainSheet = document.getElementById('mainSheetContainer');
+        if (!mainSheet) return;
 
-        const labelsMap = {
-          transactions: 'Transactions',
-          provisions: 'Monthly Budget',
-          donut: 'Spending Breakdown',
-          savings: 'Savings Goals'
-        };
+        const order = Array.isArray(state.layoutOrder)
+          ? state.layoutOrder
+          : ['transactions', 'provisions', 'donut', 'savings'];
+        const hiddenSet = new Set(Array.isArray(state.hiddenSections) ? state.hiddenSections : []);
 
-        const sectionElMap = {
-          transactions: document.getElementById('section-transactions'),
-          provisions: document.getElementById('section-provisions'),
-          donut: document.getElementById('sec-donut'),
-          savings: document.getElementById('section-savings')
-        };
+        order.forEach((key, idx) => {
+          const sec = mainSheet.querySelector(`[data-section-key="${key}"]`);
+          if (!sec) return;
+          mainSheet.appendChild(sec);
+          const isHidden = hiddenSet.has(key);
+          sec.classList.toggle('section-is-hidden', isHidden);
 
-        state.layoutOrder.forEach((key, idx) => {
-          const secEl = sectionElMap[key];
-          if (!secEl) return;
-          sheet.appendChild(secEl);
-
-          const isHidden = state.hiddenSections.includes(key);
-          secEl.classList.toggle('section-is-hidden', isHidden);
-
-          const labelEl = secEl.querySelector('.layout-toolbar-label');
-          if (labelEl) {
-            labelEl.textContent = `${idx + 1}. ${labelsMap[key] || key}`;
-          }
-
-          const upBtn = secEl.querySelector('[data-dir="up"]');
-          const downBtn = secEl.querySelector('[data-dir="down"]');
-          const toggleBtn = secEl.querySelector('[data-toggle-section]');
-
+          const upBtn = sec.querySelector('[data-dir="up"]');
+          const downBtn = sec.querySelector('[data-dir="down"]');
+          const toggleBtn = sec.querySelector('[data-toggle-section]');
           if (upBtn) upBtn.disabled = idx === 0;
-          if (downBtn) downBtn.disabled = idx === state.layoutOrder.length - 1;
+          if (downBtn) downBtn.disabled = idx === order.length - 1;
           if (toggleBtn) {
             toggleBtn.textContent = isHidden ? 'Show' : 'Hide';
             toggleBtn.classList.toggle('vis-off', isHidden);
@@ -4321,9 +4365,10 @@
         });
       }
 
-      function setEditLayoutMode(enabled) {
-        isEditingLayout = Boolean(enabled);
+      function setEditLayoutMode(editing) {
+        isEditingLayout = Boolean(editing);
         document.body.classList.toggle('layout-editing', isEditingLayout);
+        closeOpenGestureCard(null);
         applyLayoutPreferences();
       }
 
@@ -4336,6 +4381,9 @@
         renderExpenseDonutChart();
         renderGoals();
         updateSavedIndicator();
+        if (dockWrapperEl) {
+          dockWrapperEl.classList.remove('dock-hidden');
+        }
         requestAnimationFrame(() => {
           positionDockSlider();
           initScrollRevealWidgets();
@@ -4343,32 +4391,56 @@
       }
 
       let widgetRevealObserver = null;
+      let widgetRevealSafetyTimer = null;
       let lastScrollY = window.scrollY;
       let scrollDirection = 'down';
+      const dockWrapperEl = document.getElementById('dockWrapper');
 
       window.addEventListener('scroll', () => {
+        cancelActiveGesture();
+
         const currentY = window.scrollY;
-        if (Math.abs(currentY - lastScrollY) > 2) {
-          scrollDirection = currentY >= lastScrollY ? 'down' : 'up';
+        const delta = currentY - lastScrollY;
+
+        if (Math.abs(delta) > 4) {
+          scrollDirection = delta > 0 ? 'down' : 'up';
           lastScrollY = currentY;
+
+          if (dockWrapperEl && !isProgrammaticScroll) {
+            const docHeight = document.documentElement.scrollHeight;
+            const winHeight = window.innerHeight;
+            const notScrollable = docHeight <= winHeight + 24;
+            const nearTop = currentY < 45;
+            const nearBottom = currentY + winHeight >= docHeight - 45;
+
+            if (notScrollable || nearTop || nearBottom || scrollDirection === 'up') {
+              dockWrapperEl.classList.remove('dock-hidden');
+            } else if (scrollDirection === 'down' && currentY > 90) {
+              dockWrapperEl.classList.add('dock-hidden');
+            }
+          }
         }
       }, { passive: true });
 
       function initScrollRevealWidgets() {
         const widgets = document.querySelectorAll(
-          '.section-header, .metric-card, .tx-card, .category-card, .donut-widget-card, .goal-card, .empty-state'
+          '.section-header, .metric-card, .gesture-card, .donut-widget-card, .empty-state'
         );
         if (!widgets.length) return;
 
         widgets.forEach((w) => w.classList.add('scroll-reveal-widget'));
 
-        if (!('IntersectionObserver' in window)) {
+        const animMode = document.documentElement.dataset.cardAnim || 'subtle';
+        if (animMode === 'off' || !('IntersectionObserver' in window)) {
           widgets.forEach((w) => w.classList.add('is-revealed'));
           return;
         }
 
         if (widgetRevealObserver) {
           widgetRevealObserver.disconnect();
+        }
+        if (widgetRevealSafetyTimer) {
+          clearTimeout(widgetRevealSafetyTimer);
         }
 
         let visibleBatchIndex = 0;
@@ -4378,36 +4450,39 @@
           (entries) => {
             entries.forEach((entry) => {
               const target = entry.target;
-              if (entry.isIntersecting) {
-                const staggerDelay = Math.min(visibleBatchIndex * 70, 350);
-                visibleBatchIndex += 1;
-                if (batchResetTimer) clearTimeout(batchResetTimer);
-                batchResetTimer = setTimeout(() => { visibleBatchIndex = 0; }, 140);
+              if (!entry.isIntersecting) return;
 
-                target.style.transitionDelay = `${staggerDelay}ms`;
-                target.classList.remove('reveal-from-top');
-                target.classList.add('is-revealed');
+              const modeNow = document.documentElement.dataset.cardAnim || 'subtle';
+              const stepMs = modeNow === 'off' ? 0 : (modeNow === 'dynamic' ? 45 : 10);
+              const maxMs = modeNow === 'off' ? 0 : (modeNow === 'dynamic' ? 240 : 60);
+              const staggerDelay = Math.min(visibleBatchIndex * stepMs, maxMs);
+              visibleBatchIndex += 1;
+              if (batchResetTimer) clearTimeout(batchResetTimer);
+              batchResetTimer = setTimeout(() => { visibleBatchIndex = 0; }, 120);
 
-                setTimeout(() => {
-                  target.style.transitionDelay = '';
-                }, 800 + staggerDelay);
-              } else {
-                target.style.transitionDelay = '0ms';
-                target.classList.remove('is-revealed');
-                if (entry.boundingClientRect.top < 0) {
-                  target.classList.add('reveal-from-top');
-                } else {
-                  target.classList.remove('reveal-from-top');
-                }
-              }
+              target.style.transitionDelay = `${staggerDelay}ms`;
+              target.classList.remove('reveal-from-top');
+              target.classList.add('is-revealed');
+              widgetRevealObserver.unobserve(target);
+
+              setTimeout(() => {
+                target.style.transitionDelay = '';
+              }, 360 + staggerDelay);
             });
           },
-          { threshold: 0.08, rootMargin: '12px 0px 12px 0px' }
+          { threshold: 0.04, rootMargin: '24px 0px 24px 0px' }
         );
 
         widgets.forEach((widget) => {
+          if (widget.classList.contains('is-revealed')) return;
           widgetRevealObserver.observe(widget);
         });
+
+        widgetRevealSafetyTimer = setTimeout(() => {
+          document.querySelectorAll('.scroll-reveal-widget:not(.is-revealed)').forEach((el) => {
+            el.classList.add('is-revealed');
+          });
+        }, 450);
       }
 
       function renderMonthSelector() {
@@ -4598,29 +4673,34 @@
             const catLabel = cat ? cat.name : (tx.type === 'income' ? 'Income' : 'Expense');
             const sign = tx.type === 'income' ? '+' : '-';
             const slideInClass = tx.id === lastRestoredTxId ? 'sliding-in' : '';
-            const staggerMs = Math.min(idx * 55, 380);
+            const staggerMs = Math.min(idx * 12, 72);
 
             return `
-              <article class="tx-card ${slideInClass}" data-tx-id="${tx.id}" style="animation-delay: ${staggerMs}ms;">
-                <div class="tx-left">
-                  <div class="tx-icon-box ${tx.type}">${icon}</div>
-                  <div class="tx-meta">
-                    <h3 class="tx-title">${escapeHtml(tx.title)}</h3>
-                    <p class="tx-sub">${escapeHtml(catLabel)}</p>
+              <article class="tx-card gesture-card ${slideInClass}" data-gesture-kind="tx" data-item-id="${tx.id}" data-tx-id="${tx.id}" style="animation-delay: ${staggerMs}ms;">
+                <button type="button" class="gesture-edit-circle" data-gesture-edit-tx="${tx.id}" aria-label="Edit ${escapeHtml(tx.title)}" title="Edit">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                  </svg>
+                </button>
+                <div class="gesture-track">
+                  <div class="tx-track-inner">
+                    <div class="tx-left">
+                      <div class="tx-icon-box ${tx.type}">${icon}</div>
+                      <div class="tx-meta">
+                        <h3 class="tx-title">${escapeHtml(tx.title)}</h3>
+                        <p class="tx-sub">${escapeHtml(catLabel)}</p>
+                      </div>
+                    </div>
+                    <div class="tx-right">
+                      <div class="tx-amount-col">
+                        <div class="tx-amount ${tx.type}">${sign}${formatShortMAD(tx.amount)} MAD</div>
+                        <div class="tx-date">${escapeHtml(formatDisplayDate(tx.date))}</div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="tx-right">
-                  <div class="tx-amount-col">
-                    <div class="tx-amount ${tx.type}">${sign}${formatShortMAD(tx.amount)} MAD</div>
-                    <div class="tx-date">${escapeHtml(formatDisplayDate(tx.date))}</div>
-                  </div>
-                  <button type="button" class="tx-delete-btn" data-delete-tx="${tx.id}" title="Delete transaction" aria-label="Delete ${escapeHtml(tx.title)}">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="3 6 5 6 21 6"></polyline>
-                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-                    </svg>
-                  </button>
-                </div>
+                <div class="gesture-hold-bar"></div>
               </article>
             `;
           })
@@ -4709,7 +4789,8 @@
             const rawPct = planned > 0 ? Math.round((actual / planned) * 100) : 0;
             const ratio = Math.min(100, rawPct);
             const diff = planned - actual;
-            const staggerMs = Math.min(idx * 65, 390);
+            const staggerMs = Math.min(idx * 12, 72);
+            const slideInClass = cat.id === lastRestoredBudgetId ? 'sliding-in' : '';
 
             let statusClass = 'ok';
             let statusText = `${formatShortMAD(Math.max(0, diff))} MAD left`;
@@ -4735,32 +4816,41 @@
             }
 
             return `
-              <article class="category-card ${cardAlertClass}" style="animation-delay: ${staggerMs}ms;">
-                <div class="category-top">
-                  <div class="category-name-wrap">
-                    <div class="category-emoji">${cat.icon || '📌'}</div>
-                    <div>
-                      <h3 class="category-title">${escapeHtml(cat.name)}</h3>
-                      <p class="category-amounts">${formatShortMAD(actual)} / ${formatShortMAD(planned)} MAD</p>
+              <article class="category-card gesture-card ${cardAlertClass} ${slideInClass}" data-gesture-kind="budget" data-item-id="${cat.id}" data-cat-id="${cat.id}" style="animation-delay: ${staggerMs}ms;">
+                <button type="button" class="gesture-edit-circle" data-gesture-edit-cat="${cat.id}" aria-label="Edit ${escapeHtml(cat.name)}" title="Edit">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                  </svg>
+                </button>
+                <div class="gesture-track">
+                  <div class="category-track-inner">
+                    <div class="category-top">
+                      <div class="category-name-wrap">
+                        <div class="category-emoji">${cat.icon || '📌'}</div>
+                        <div>
+                          <h3 class="category-title">${escapeHtml(cat.name)}</h3>
+                          <p class="category-amounts">${formatShortMAD(actual)} / ${formatShortMAD(planned)} MAD</p>
+                        </div>
+                      </div>
+                      <div class="category-actions-right">
+                        <span class="remaining-pill ${statusClass}">${statusText}</span>
+                      </div>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" style="width: ${ratio}%; background: ${fillColor};"></div>
                     </div>
                   </div>
-                  <div class="category-actions-right">
-                    <span class="remaining-pill ${statusClass}">${statusText}</span>
-                    <button type="button" class="cat-edit-btn" data-edit-cat="${cat.id}" title="Edit Provision" aria-label="Edit ${escapeHtml(cat.name)}">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 20h9"></path>
-                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-                      </svg>
-                    </button>
-                  </div>
                 </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: ${ratio}%; background: ${fillColor};"></div>
-                </div>
+                <div class="gesture-hold-bar"></div>
               </article>
             `;
           })
           .join('');
+
+        if (lastRestoredBudgetId) {
+          setTimeout(() => { lastRestoredBudgetId = null; }, 450);
+        }
 
         if (alertSummaryEl) {
           const totalAlerts = warnCount + overCount;
@@ -4950,7 +5040,7 @@
             const target = Math.max(1, Number(goal.target) || 1);
             const pct = Math.min(100, Math.round((saved / target) * 100));
             const remaining = Math.max(0, target - saved);
-            const staggerMs = Math.min(idx * 75, 375);
+            const staggerMs = Math.min(idx * 14, 72);
 
             const targetDate = new Date(goal.deadline || '2027-06-01');
             const diffMs = Math.max(7 * 24 * 3600 * 1000, targetDate - now);
@@ -4962,50 +5052,47 @@
             const slideInClass = goal.id === lastRestoredGoalId ? 'sliding-in' : '';
 
             return `
-              <article class="goal-card ${slideInClass}" data-goal-id="${goal.id}" style="animation-delay: ${staggerMs}ms;">
-                <div class="goal-header">
-                  <div class="goal-title-row">
-                    <div class="goal-icon">${goal.icon || '🎯'}</div>
-                    <div>
-                      <h3 class="goal-name">${escapeHtml(goal.name)}</h3>
-                      <p class="goal-deadline">Target by ${escapeHtml(formatDisplayDate(goal.deadline))}</p>
+              <article class="goal-card gesture-card ${slideInClass}" data-gesture-kind="goal" data-item-id="${goal.id}" data-goal-id="${goal.id}" style="animation-delay: ${staggerMs}ms;">
+                <button type="button" class="gesture-edit-circle" data-gesture-edit-goal="${goal.id}" aria-label="Edit ${escapeHtml(goal.name)}" title="Edit">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                  </svg>
+                </button>
+                <div class="gesture-track">
+                  <div class="goal-track-inner">
+                    <div class="goal-header">
+                      <div class="goal-title-row">
+                        <div class="goal-icon">${goal.icon || '🎯'}</div>
+                        <div>
+                          <h3 class="goal-name">${escapeHtml(goal.name)}</h3>
+                          <p class="goal-deadline">Target by ${escapeHtml(formatDisplayDate(goal.deadline))}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="goal-stats">
+                      <span>${formatShortMAD(saved)} / ${formatShortMAD(target)} MAD</span>
+                      <span>${pct}%</span>
+                    </div>
+
+                    <div class="progress-track">
+                      <div class="progress-fill" style="width: ${pct}%; background: linear-gradient(90deg, #f59e0b 0%, #10b981 100%);"></div>
+                    </div>
+
+                    <div class="goal-pace-bar">
+                      <span>Pace needed:</span>
+                      <span><strong>${formatShortMAD(perMonth)} MAD/mo</strong> · <strong>${formatShortMAD(perWeek)} MAD/wk</strong></span>
+                    </div>
+
+                    <div class="goal-actions">
+                      <button type="button" class="goal-chip-btn" data-contribute-goal="${goal.id}" data-amount="200">+200 MAD</button>
+                      <button type="button" class="goal-chip-btn" data-contribute-goal="${goal.id}" data-amount="500">+500 MAD</button>
+                      <button type="button" class="goal-chip-btn" data-contribute-goal="${goal.id}" data-amount="1000">+1,000 MAD</button>
                     </div>
                   </div>
-                  <div class="category-actions-right">
-                    <button type="button" class="cat-edit-btn" data-edit-goal="${goal.id}" title="Edit Goal" aria-label="Edit ${escapeHtml(goal.name)}">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 20h9"></path>
-                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-                      </svg>
-                    </button>
-                    <button type="button" class="tx-delete-btn" data-delete-goal="${goal.id}" title="Delete Goal" aria-label="Delete ${escapeHtml(goal.name)}">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="3 6 5 6 21 6"></polyline>
-                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-                      </svg>
-                    </button>
-                  </div>
                 </div>
-
-                <div class="goal-stats">
-                  <span>${formatShortMAD(saved)} / ${formatShortMAD(target)} MAD</span>
-                  <span>${pct}%</span>
-                </div>
-
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: ${pct}%; background: linear-gradient(90deg, #f59e0b 0%, #10b981 100%);"></div>
-                </div>
-
-                <div class="goal-pace-bar">
-                  <span>Pace needed:</span>
-                  <span><strong>${formatShortMAD(perMonth)} MAD/mo</strong> · <strong>${formatShortMAD(perWeek)} MAD/wk</strong></span>
-                </div>
-
-                <div class="goal-actions">
-                  <button type="button" class="goal-chip-btn" data-contribute-goal="${goal.id}" data-amount="200">+200 MAD</button>
-                  <button type="button" class="goal-chip-btn" data-contribute-goal="${goal.id}" data-amount="500">+500 MAD</button>
-                  <button type="button" class="goal-chip-btn" data-contribute-goal="${goal.id}" data-amount="1000">+1,000 MAD</button>
-                </div>
+                <div class="gesture-hold-bar"></div>
               </article>
             `;
           })
@@ -5015,6 +5102,154 @@
           setTimeout(() => { lastRestoredGoalId = null; }, 450);
         }
       }
+
+      /* =====================================================================
+         60FPS SLIDE-LEFT TO EDIT & 1-SECOND HOLD TO DELETE GESTURE ENGINE
+         ===================================================================== */
+      let openGestureCard = null;
+      let activeGesture = null;
+
+      function closeOpenGestureCard(exceptCard = null) {
+        if (openGestureCard && openGestureCard !== exceptCard) {
+          openGestureCard.classList.remove('is-open', 'is-peeking');
+          const track = openGestureCard.querySelector('.gesture-track');
+          if (track) track.style.transform = '';
+          openGestureCard = null;
+        }
+      }
+
+      function cancelActiveGesture() {
+        if (!activeGesture) return;
+        clearTimeout(activeGesture.holdVisualTimer);
+        clearTimeout(activeGesture.holdTimer);
+        activeGesture.card.classList.remove('is-holding', 'is-dragging');
+        if (!activeGesture.card.classList.contains('is-open')) {
+          activeGesture.track.style.transform = '';
+          activeGesture.card.classList.remove('is-peeking');
+        }
+        activeGesture = null;
+      }
+
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('.gesture-card')) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (isEditingLayout) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        if (e.target.closest('.gesture-edit-circle') || e.target.closest('[data-contribute-goal]')) return;
+        const card = e.target.closest('.gesture-card');
+        if (!card) {
+          closeOpenGestureCard(null);
+          return;
+        }
+        closeOpenGestureCard(card);
+
+        const track = card.querySelector('.gesture-track');
+        if (!track) return;
+
+        const wasOpen = card.classList.contains('is-open');
+        const baseOffset = wasOpen ? -74 : 0;
+        activeGesture = {
+          card,
+          track,
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          wasOpen,
+          baseOffset,
+          currentOffset: baseOffset,
+          isHorizontalDrag: false,
+          rafPending: false,
+          holdFired: false,
+          holdVisualTimer: setTimeout(() => {
+            if (!activeGesture || activeGesture.card !== card || activeGesture.isHorizontalDrag) return;
+            card.classList.add('is-holding');
+          }, 160),
+          holdTimer: setTimeout(() => {
+            if (!activeGesture || activeGesture.card !== card || activeGesture.isHorizontalDrag) return;
+            activeGesture.holdFired = true;
+            card.classList.remove('is-holding');
+            if (navigator.vibrate) {
+              try { navigator.vibrate(25); } catch (err) {}
+            }
+            const kind = card.dataset.gestureKind;
+            const itemId = card.dataset.itemId;
+            if (kind === 'tx') deleteTransactionWithAnimation(itemId);
+            else if (kind === 'budget') deleteBudgetWithAnimation(itemId);
+            else if (kind === 'goal') deleteGoalWithAnimation(itemId);
+          }, 1000)
+        };
+      }, { passive: true });
+
+      document.addEventListener('pointermove', (e) => {
+        if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
+        const dx = e.clientX - activeGesture.startX;
+        const dy = e.clientY - activeGesture.startY;
+
+        if (!activeGesture.isHorizontalDrag) {
+          if (Math.abs(dy) > 16 && Math.abs(dy) > Math.abs(dx)) {
+            cancelActiveGesture();
+            return;
+          }
+          if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+            activeGesture.isHorizontalDrag = true;
+            clearTimeout(activeGesture.holdVisualTimer);
+            clearTimeout(activeGesture.holdTimer);
+            activeGesture.card.classList.remove('is-holding');
+            activeGesture.card.classList.add('is-dragging');
+          } else {
+            return;
+          }
+        }
+
+        const rawTarget = activeGesture.baseOffset + dx;
+        activeGesture.currentOffset = Math.max(-92, Math.min(0, rawTarget));
+
+        if (!activeGesture.rafPending) {
+          activeGesture.rafPending = true;
+          requestAnimationFrame(() => {
+            if (!activeGesture) return;
+            activeGesture.rafPending = false;
+            activeGesture.track.style.transform = `translate3d(${activeGesture.currentOffset}px, 0, 0)`;
+            activeGesture.card.classList.toggle('is-peeking', activeGesture.currentOffset < -16);
+          });
+        }
+      }, { passive: true });
+
+      function finishActiveGesture(e) {
+        if (!activeGesture) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== activeGesture.pointerId) return;
+        const g = activeGesture;
+        activeGesture = null;
+
+        clearTimeout(g.holdVisualTimer);
+        clearTimeout(g.holdTimer);
+        g.card.classList.remove('is-holding', 'is-dragging');
+
+        if (g.holdFired) return;
+
+        if (g.isHorizontalDrag) {
+          g.track.style.transform = '';
+          if (g.currentOffset <= -28) {
+            g.card.classList.add('is-open');
+            g.card.classList.remove('is-peeking');
+            openGestureCard = g.card;
+          } else {
+            g.card.classList.remove('is-open', 'is-peeking');
+            if (openGestureCard === g.card) openGestureCard = null;
+          }
+        } else if (g.wasOpen) {
+          g.track.style.transform = '';
+          g.card.classList.remove('is-open', 'is-peeking');
+          if (openGestureCard === g.card) openGestureCard = null;
+        }
+      }
+
+      document.addEventListener('pointerup', finishActiveGesture, { passive: true });
+      document.addEventListener('pointercancel', finishActiveGesture, { passive: true });
 
       /* =====================================================================
          EXPORT MONTHLY REPORT (EXCEL CSV & PDF / PRINT)
@@ -5294,150 +5529,6 @@
         }, 280);
       }
 
-      function openMonthlyPdfReport() {
-        const rep = buildMonthlyReportSnapshot();
-        const txRowsHtml = rep.monthTxs.length === 0
-          ? `<tr><td colspan="4" style="text-align:center;color:#475569;">No transactions recorded for ${escapeHtml(rep.monthLabel)}.</td></tr>`
-          : rep.monthTxs.map((tx) => {
-              const cat = rep.catMap[tx.categoryId];
-              const isInc = tx.type === 'income';
-              return `
-                <tr>
-                  <td>${escapeHtml(formatDisplayDate(tx.date))}</td>
-                  <td><strong>${escapeHtml(tx.title)}</strong></td>
-                  <td>${escapeHtml(cat ? cat.name : (isInc ? 'Income' : 'Expense'))}</td>
-                  <td style="text-align:right;font-weight:700;color:${isInc ? '#059669' : '#dc2626'};">
-                    ${isInc ? '+' : '-'}${formatShortMAD(tx.amount)} MAD
-                  </td>
-                </tr>
-              `;
-            }).join('');
-
-        const budgetRowsHtml = rep.budgets.length === 0
-          ? `<tr><td colspan="5" style="text-align:center;color:#475569;">No monthly budgets configured.</td></tr>`
-          : rep.budgets.map((b) => `
-              <tr>
-                <td>${escapeHtml(b.type)}</td>
-                <td><strong>${escapeHtml(b.name)}</strong></td>
-                <td style="text-align:right;">${formatShortMAD(b.planned)} MAD</td>
-                <td style="text-align:right;">${formatShortMAD(b.actual)} MAD</td>
-                <td style="text-align:right;font-weight:700;">${b.pct}%</td>
-              </tr>
-            `).join('');
-
-        const goalRowsHtml = rep.goals.length === 0
-          ? `<tr><td colspan="4" style="text-align:center;color:#475569;">No savings goals yet.</td></tr>`
-          : rep.goals.map((g) => {
-              const pct = g.target > 0 ? Math.min(100, Math.round((Number(g.saved) / Number(g.target)) * 100)) : 0;
-              return `
-                <tr>
-                  <td><strong>${escapeHtml(g.name)}</strong></td>
-                  <td style="text-align:right;">${formatShortMAD(g.saved)} MAD</td>
-                  <td style="text-align:right;">${formatShortMAD(g.target)} MAD</td>
-                  <td style="text-align:right;font-weight:700;">${pct}%</td>
-                </tr>
-              `;
-            }).join('');
-
-        const reportHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>S&amp;R Statement — ${escapeHtml(rep.ownerName)} (${escapeHtml(rep.monthLabel)})</title>
-  <style>
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; margin: 0; padding: 28px; background: #ffffff; }
-    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1d4ed8; padding-bottom: 16px; margin-bottom: 22px; }
-    .brand { font-size: 24px; font-weight: 800; color: #1d4ed8; letter-spacing: -0.03em; }
-    .sub { font-size: 13px; color: #334155; margin-top: 4px; }
-    .print-btn { padding: 10px 18px; border: none; border-radius: 999px; background: #1d4ed8; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
-    .kpi { padding: 14px; border-radius: 14px; border: 1px solid #cbd5e1; background: #f8fafc; }
-    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #475569; }
-    .kpi-val { font-size: 18px; font-weight: 800; margin-top: 6px; color: #0f172a; }
-    .kpi-note { font-size: 11px; color: #475569; margin-top: 4px; }
-    h2 { font-size: 15px; font-weight: 800; color: #1e3a8a; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.04em; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    th { background: #eff6ff; color: #1e3a8a; font-weight: 800; }
-    @media print { .no-print { display: none !important; } body { padding: 12px; } }
-    @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-  </style>
-</head>
-<body>
-  <div class="header">
-    <div>
-      <div class="brand">S&amp;R — Monthly Cashflow Statement</div>
-      <div class="sub">Account: <strong>${escapeHtml(rep.ownerName)}</strong> · Period: <strong>${escapeHtml(rep.monthLabel)}</strong> · Currency: <strong>MAD</strong></div>
-    </div>
-    <button class="print-btn no-print" onclick="window.print()">Print / Save as PDF</button>
-  </div>
-
-  <div class="kpi-grid">
-    <div class="kpi">
-      <div class="kpi-label">Total Net Balance</div>
-      <div class="kpi-val">${formatMAD(rep.netBalance)} MAD</div>
-      <div class="kpi-note">Available cashflow</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Monthly Income</div>
-      <div class="kpi-val" style="color:#059669;">+${formatShortMAD(rep.curIncome)} MAD</div>
-      <div class="kpi-note">${escapeHtml(rep.monthLabel)}</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Monthly Expense</div>
-      <div class="kpi-val" style="color:#dc2626;">-${formatShortMAD(rep.curExpense)} MAD</div>
-      <div class="kpi-note">${rep.expenseSharePct}% of income</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Sunk Fund (Saved)</div>
-      <div class="kpi-val" style="color:#d97706;">${formatShortMAD(rep.totalSunkFund)} MAD</div>
-      <div class="kpi-note">+${formatShortMAD(rep.curSaved)} MAD this month</div>
-    </div>
-  </div>
-
-  <h2>Transactions (${rep.monthTxs.length})</h2>
-  <table>
-    <thead><tr><th>Date</th><th>Title</th><th>Category</th><th style="text-align:right;">Amount</th></tr></thead>
-    <tbody>${txRowsHtml}</tbody>
-  </table>
-
-  <h2>Monthly Budgets</h2>
-  <table>
-    <thead><tr><th>Type</th><th>Category</th><th style="text-align:right;">Planned</th><th style="text-align:right;">Actual</th><th style="text-align:right;">Usage</th></tr></thead>
-    <tbody>${budgetRowsHtml}</tbody>
-  </table>
-
-  <h2>Savings Goals (Sunk Fund)</h2>
-  <table>
-    <thead><tr><th>Goal</th><th style="text-align:right;">Saved</th><th style="text-align:right;">Target</th><th style="text-align:right;">Progress</th></tr></thead>
-    <tbody>${goalRowsHtml}</tbody>
-  </table>
-
-  <script>
-    setTimeout(function () { window.print(); }, 450);
-  <\/script>
-</body>
-</html>`;
-
-        closeModal('exportReportModal');
-        const printWin = window.open('', '_blank');
-        if (printWin) {
-          printWin.document.open();
-          printWin.document.write(reportHtml);
-          printWin.document.close();
-          showToast(`Opened ${rep.monthLabel} PDF statement`);
-        } else {
-          const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8;' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `SR-Statement-${rep.ownerName}-${rep.ym}.html`;
-          a.click();
-          URL.revokeObjectURL(url);
-          showToast('Downloaded printable statement (allow pop-ups for instant PDF)');
-        }
-      }
-
       /* =====================================================================
          SLIDE-OUT DELETE + SLIDE-IN UNDO HANDLERS
          ===================================================================== */
@@ -5463,7 +5554,35 @@
 
         if (cardEl) {
           cardEl.classList.add('sliding-out');
-          setTimeout(finalizeRemoval, 310);
+          setTimeout(finalizeRemoval, 280);
+        } else {
+          finalizeRemoval();
+        }
+      }
+
+      function deleteBudgetWithAnimation(catId) {
+        const index = state.categories.findIndex((c) => c.id === catId);
+        if (index === -1) return;
+
+        const removedCat = state.categories[index];
+        const cardEl = document.querySelector(`.category-card[data-cat-id="${catId}"]`);
+
+        const finalizeRemoval = () => {
+          state.categories = state.categories.filter((c) => c.id !== catId);
+          saveState();
+          renderAll();
+
+          showToast(`Deleted budget "${removedCat.name}"`, () => {
+            lastRestoredBudgetId = removedCat.id;
+            state.categories.splice(Math.min(index, state.categories.length), 0, removedCat);
+            saveState();
+            renderAll();
+          });
+        };
+
+        if (cardEl) {
+          cardEl.classList.add('sliding-out');
+          setTimeout(finalizeRemoval, 280);
         } else {
           finalizeRemoval();
         }
@@ -5491,7 +5610,7 @@
 
         if (cardEl) {
           cardEl.classList.add('sliding-out');
-          setTimeout(finalizeRemoval, 310);
+          setTimeout(finalizeRemoval, 280);
         } else {
           finalizeRemoval();
         }
@@ -5501,11 +5620,28 @@
          MODALS & FORMS LOGIC
          ===================================================================== */
       function openModal(id) {
-        document.getElementById(id).classList.add('open');
+        closeOpenGestureCard(null);
+        document.getElementById('moreDropdown')?.classList.remove('open');
+        document.getElementById('monthDropdown')?.classList.remove('open');
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
       }
 
       function closeModal(id) {
-        document.getElementById(id).classList.remove('open');
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function getDefaultDateForSelectedMonth() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const todayYm = `${yyyy}-${mm}`;
+        if (state.selectedMonth === todayYm) {
+          return `${todayYm}-${dd}`;
+        }
+        return `${state.selectedMonth}-15`;
       }
 
       function syncEntryCategoryChips(selectedId) {
@@ -5516,12 +5652,15 @@
         });
       }
 
-      function configureEntryPageMode(type, preserveInputs = false) {
+      function configureEntryPageMode(type, preserveInputs = false, isEditingTx = false) {
         const normalizedType = type === 'income' ? 'income' : 'expense';
         document.getElementById('txTypeInput').value = normalizedType;
-        document.getElementById('txModalTitle').textContent = normalizedType === 'income' ? 'New Income' : 'New Expense';
+        document.getElementById('txModalTitle').textContent = isEditingTx
+          ? (normalizedType === 'income' ? 'Edit Income' : 'Edit Expense')
+          : (normalizedType === 'income' ? 'New Income' : 'New Expense');
 
-        document.querySelectorAll('.entry-type-pill').forEach((pill) => {
+        document.querySelectorAll('.entry-type-pill[data-entry-mode]').forEach((pill) => {
+          if (pill.closest('#catTypePills') || pill.closest('#profilePinTogglePills')) return;
           const isMatch = pill.dataset.entryMode === normalizedType;
           pill.classList.toggle('active', isMatch);
           pill.setAttribute('aria-selected', isMatch ? 'true' : 'false');
@@ -5534,7 +5673,9 @@
         }
 
         const submitBtn = document.getElementById('txSubmitBtn');
-        submitBtn.textContent = normalizedType === 'income' ? 'Save Income (MAD)' : 'Save Expense (MAD)';
+        submitBtn.textContent = isEditingTx
+          ? 'Update Transaction (MAD)'
+          : (normalizedType === 'income' ? 'Save Income (MAD)' : 'Save Expense (MAD)');
         submitBtn.className = `primary-submit-btn ${normalizedType}-mode`;
 
         const titleInput = document.getElementById('txTitleInput');
@@ -5543,7 +5684,7 @@
         if (!preserveInputs) {
           document.getElementById('txAmountInput').value = '';
           titleInput.value = '';
-          document.getElementById('txDateInput').value = `${state.selectedMonth}-27`;
+          document.getElementById('txDateInput').value = getDefaultDateForSelectedMonth();
         }
 
         const select = document.getElementById('txCategorySelect');
@@ -5570,8 +5711,26 @@
         }
       }
 
-      function openTxModal(type) {
-        configureEntryPageMode(type, false);
+      function openTxModal(type, editTxId = null) {
+        const editIdInput = document.getElementById('editTxIdInput');
+        if (editTxId) {
+          const existing = state.transactions.find((t) => t.id === editTxId);
+          if (!existing) return;
+          editIdInput.value = existing.id;
+          configureEntryPageMode(existing.type, true, true);
+          document.getElementById('txAmountInput').value = existing.amount;
+          document.getElementById('txTitleInput').value = existing.title;
+          document.getElementById('txDateInput').value = existing.date;
+          const select = document.getElementById('txCategorySelect');
+          if (Array.from(select.options).some((o) => o.value === existing.categoryId)) {
+            select.value = existing.categoryId;
+            syncEntryCategoryChips(existing.categoryId);
+          }
+        } else {
+          editIdInput.value = '';
+          configureEntryPageMode(type, false, false);
+        }
+
         const entryPage = document.getElementById('entryPageView');
         entryPage.classList.add('open');
         entryPage.setAttribute('aria-hidden', 'false');
@@ -5580,7 +5739,7 @@
         setTimeout(() => {
           const amountInput = document.getElementById('txAmountInput');
           if (amountInput) amountInput.focus();
-        }, 320);
+        }, 300);
       }
 
       function closeEntryPage() {
@@ -5589,15 +5748,30 @@
         entryPage.classList.remove('open');
         entryPage.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('entry-page-active');
+        document.getElementById('editTxIdInput').value = '';
+        if (dockWrapperEl) dockWrapperEl.classList.remove('dock-hidden');
         setActiveDockTab('overview');
       }
 
+      function syncCategoryTypePills(flowType) {
+        const normalized = flowType === 'income' ? 'income' : 'expense';
+        document.getElementById('catTypeSelect').value = normalized;
+        document.querySelectorAll('[data-cat-flow]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.catFlow === normalized);
+        });
+      }
+
+      document.querySelectorAll('[data-cat-flow]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          syncCategoryTypePills(btn.dataset.catFlow);
+        });
+      });
+
       function openCategoryModal(editCatId = null) {
         const titleEl = document.getElementById('categoryModalTitle');
-        const idInput = document.getElementById('editCatIdInput');
+        const editIdInput = document.getElementById('editCatIdInput');
         const typeSelect = document.getElementById('catTypeSelect');
         const nameInput = document.getElementById('catNameInput');
-        const iconGroup = document.getElementById('catIconFieldGroup');
         const iconInput = document.getElementById('catIconInput');
         const plannedInput = document.getElementById('catPlannedInput');
 
@@ -5605,19 +5779,20 @@
           const cat = state.categories.find((c) => c.id === editCatId);
           if (!cat) return;
           titleEl.textContent = 'Edit Monthly Budget';
-          idInput.value = cat.id;
-          typeSelect.value = cat.type;
+          editIdInput.value = cat.id;
+          typeSelect.value = cat.type || 'expense';
+          syncCategoryTypePills(cat.type || 'expense');
           nameInput.value = cat.name;
+          iconInput.value = cat.icon || '';
           plannedInput.value = cat.planned;
-          iconGroup.style.display = 'none';
         } else {
           titleEl.textContent = 'Add Monthly Budget';
-          idInput.value = '';
+          editIdInput.value = '';
           typeSelect.value = 'expense';
+          syncCategoryTypePills('expense');
           nameInput.value = '';
           iconInput.value = '';
           plannedInput.value = '';
-          iconGroup.style.display = 'block';
         }
 
         openModal('categoryModal');
@@ -5625,9 +5800,8 @@
 
       function openGoalModal(editGoalId = null) {
         const titleEl = document.getElementById('goalModalTitle');
-        const idInput = document.getElementById('editGoalIdInput');
+        const editIdInput = document.getElementById('editGoalIdInput');
         const nameInput = document.getElementById('goalNameInput');
-        const iconGroup = document.getElementById('goalIconFieldGroup');
         const iconInput = document.getElementById('goalIconInput');
         const savedInput = document.getElementById('goalSavedInput');
         const targetInput = document.getElementById('goalTargetInput');
@@ -5637,129 +5811,337 @@
           const goal = state.goals.find((g) => g.id === editGoalId);
           if (!goal) return;
           titleEl.textContent = 'Edit Savings Goal';
-          idInput.value = goal.id;
+          editIdInput.value = goal.id;
           nameInput.value = goal.name;
+          iconInput.value = goal.icon || '🎯';
           savedInput.value = goal.saved;
           targetInput.value = goal.target;
-          deadlineInput.value = goal.deadline;
-          iconGroup.style.display = 'none';
+          deadlineInput.value = goal.deadline || '2027-06-30';
         } else {
           titleEl.textContent = 'New Savings Goal';
-          idInput.value = '';
+          editIdInput.value = '';
           nameInput.value = '';
-          iconInput.value = '';
+          iconInput.value = '🎯';
           savedInput.value = '0';
           targetInput.value = '';
           deadlineInput.value = '2027-06-30';
-          iconGroup.style.display = 'block';
         }
 
         openModal('goalModal');
       }
 
       /* =====================================================================
-         2. BOTTOM NAVIGATION PILL DOCK SLIDER (#navHighlight)
+         BOTTOM NAVIGATION DOCK & SMOOTH SCROLL SYNC
          ===================================================================== */
-      const navDock = document.getElementById('navDock');
-      const navHighlight = document.getElementById('navHighlight');
-      const dockTabs = Array.from(document.querySelectorAll('.dock-tab'));
+      const dockButtons = Array.from(document.querySelectorAll('.dock-tab'));
+
+      function positionDockSlider() {
+        dockButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.dock === activeDockKey);
+        });
+      }
 
       function setActiveDockTab(key) {
         if (!key) return;
         activeDockKey = key;
-        dockTabs.forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.dock === key);
-        });
         positionDockSlider();
       }
 
-      function positionDockSlider() {
-        const activeBtn = dockTabs.find((btn) => btn.dataset.dock === activeDockKey) || dockTabs[0];
-        if (!activeBtn || !navDock || !navHighlight) return;
-        const dockRect = navDock.getBoundingClientRect();
-        const btnRect = activeBtn.getBoundingClientRect();
-        const offsetLeft = btnRect.left - dockRect.left;
-        navHighlight.style.width = `${btnRect.width}px`;
-        navHighlight.style.transform = `translateX(${offsetLeft}px)`;
-      }
+      function navigateToDockDestination(key) {
+        setActiveDockTab(key);
 
-      window.addEventListener('resize', positionDockSlider);
-
-      window.addEventListener('scroll', () => {
-        if (isProgrammaticScroll) return;
-
-        const scrollY = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight;
-        const winHeight = window.innerHeight;
-        const savingsEl = document.getElementById('section-savings');
-
-        if (scrollY + winHeight >= docHeight - 60) {
-          setActiveDockTab('savings');
+        if (key === 'expense' || key === 'income') {
+          openTxModal(key);
           return;
         }
 
-        if (savingsEl && !state.hiddenSections.includes('savings')) {
-          const rect = savingsEl.getBoundingClientRect();
-          if (rect.top <= winHeight * 0.48) {
-            setActiveDockTab('savings');
-            return;
-          }
+        if (key === 'overview') {
+          isProgrammaticScroll = true;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(() => { isProgrammaticScroll = false; }, 650);
+          return;
         }
 
-        if (scrollY < 260) {
-          setActiveDockTab('overview');
-        }
-      }, { passive: true });
-
-      dockTabs.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.dock;
-          setActiveDockTab(key);
-
-          if (key === 'overview') {
-            isProgrammaticScroll = true;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => { isProgrammaticScroll = false; }, 650);
-          } else if (key === 'expense') {
-            openTxModal('expense');
-          } else if (key === 'income') {
-            openTxModal('income');
-          } else if (key === 'savings') {
+        if (key === 'savings') {
+          const sec = document.getElementById('section-savings');
+          if (sec) {
             if (state.hiddenSections.includes('savings')) {
               state.hiddenSections = state.hiddenSections.filter((k) => k !== 'savings');
               saveState();
               applyLayoutPreferences();
             }
             isProgrammaticScroll = true;
-            document.getElementById('section-savings').scrollIntoView({ behavior: 'smooth' });
+            const y = sec.getBoundingClientRect().top + window.scrollY - 16;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
             setTimeout(() => { isProgrammaticScroll = false; }, 650);
           }
+        }
+      }
+
+      dockButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          navigateToDockDestination(btn.dataset.dock);
         });
       });
+
+      window.addEventListener('resize', positionDockSlider);
 
       /* =====================================================================
          EVENT WIRING
          ===================================================================== */
-      document.getElementById('heroIncomeBtn').addEventListener('click', () => {
-        setActiveDockTab('income');
-        openTxModal('income');
+      document.querySelectorAll('[data-select-login]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const chosenPid = card.dataset.selectLogin;
+          const wasAlreadySelected = pendingLoginProfileId === chosenPid;
+          pendingLoginProfileId = chosenPid;
+          updateLoginGateSelection();
+
+          const meta = profilesMeta[chosenPid] || getDefaultProfileMeta()[chosenPid];
+          if (isPinRequiredForProfile(meta)) {
+            document.getElementById('loginPinInput').focus();
+          } else if (wasAlreadySelected) {
+            switchProfile(chosenPid);
+            hideLoginGate();
+            showToast(`Welcome back, ${meta.name}!`);
+          }
+        });
       });
 
-      document.getElementById('heroExpenseBtn').addEventListener('click', () => {
-        setActiveDockTab('expense');
-        openTxModal('expense');
-      });
+      document.getElementById('loginPinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pinInput = document.getElementById('loginPinInput');
+        const meta = profilesMeta[pendingLoginProfileId] || getDefaultProfileMeta()[pendingLoginProfileId];
+        const needsPin = isPinRequiredForProfile(meta);
 
-      document.getElementById('heroSavingsBtn').addEventListener('click', () => {
-        setActiveDockTab('savings');
-        if (state.hiddenSections.includes('savings')) {
-          state.hiddenSections = state.hiddenSections.filter((k) => k !== 'savings');
-          saveState();
-          applyLayoutPreferences();
+        if (needsPin) {
+          const enteredPin = pinInput.value.trim();
+          const expectedPin = String(meta.pin || (pendingLoginProfileId === 'jouri' ? '2222' : '1111'));
+
+          if (enteredPin !== expectedPin) {
+            showToast('Incorrect PIN — try again');
+            pinInput.classList.remove('pin-shake');
+            void pinInput.offsetWidth;
+            pinInput.classList.add('pin-shake');
+            pinInput.value = '';
+            pinInput.focus();
+            return;
+          }
         }
-        isProgrammaticScroll = true;
-        document.getElementById('section-savings').scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => { isProgrammaticScroll = false; }, 650);
+
+        pinInput.classList.remove('pin-shake');
+        switchProfile(pendingLoginProfileId);
+        hideLoginGate();
+        showToast(`Welcome back, ${meta.name}!`);
+      });
+
+      document.getElementById('signOutBtn').addEventListener('click', () => {
+        moreDropdown.classList.remove('open');
+        pendingLoginProfileId = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
+        activeProfileId = '';
+        safeSessionRemove(ACTIVE_PROFILE_KEY);
+        showLoginGate();
+      });
+
+      function syncProfilePinToggle(requirePin) {
+        const enabled = Boolean(requirePin);
+        document.getElementById('profileRequirePinInput').value = enabled ? 'true' : 'false';
+        document.querySelectorAll('[data-pin-req]').forEach((btn) => {
+          btn.classList.toggle('active', (btn.dataset.pinReq === 'true') === enabled);
+        });
+        const pinGroup = document.getElementById('profilePinFieldGroup');
+        const pinInput = document.getElementById('profilePinInput');
+        const noPinNote = document.getElementById('profileNoPinNote');
+        if (pinGroup) pinGroup.style.display = enabled ? 'block' : 'none';
+        if (pinInput) {
+          pinInput.required = enabled;
+          if (enabled && !pinInput.value.trim()) {
+            const currentPid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
+            const meta = profilesMeta[currentPid] || getDefaultProfileMeta()[currentPid];
+            pinInput.value = meta.pin || (currentPid === 'jouri' ? '2222' : '1111');
+          }
+        }
+        if (noPinNote) noPinNote.style.display = enabled ? 'none' : 'block';
+      }
+
+      document.querySelectorAll('[data-pin-req]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          syncProfilePinToggle(btn.dataset.pinReq === 'true');
+        });
+      });
+
+      function openProfileModal() {
+        const currentPid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
+        const meta = profilesMeta[currentPid] || getDefaultProfileMeta()[currentPid];
+        const needsPin = isPinRequiredForProfile(meta);
+        document.getElementById('profileModalTitle').textContent = `Edit ${meta.name}'s Profile`;
+        document.getElementById('profileNameInput').value = meta.name;
+        document.getElementById('profileAvatarInput').value = meta.avatar;
+        document.getElementById('profilePinInput').value = meta.pin || (currentPid === 'jouri' ? '2222' : '1111');
+        syncProfilePinToggle(needsPin);
+        openModal('profileModal');
+      }
+
+      document.getElementById('headerAvatarBtn').addEventListener('click', openProfileModal);
+      document.getElementById('editProfileMenuBtn').addEventListener('click', () => {
+        moreDropdown.classList.remove('open');
+        openProfileModal();
+      });
+
+      document.querySelectorAll('[data-pick-avatar]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.getElementById('profileAvatarInput').value = chip.dataset.pickAvatar;
+        });
+      });
+
+      document.getElementById('profileForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const currentPid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
+        const existingMeta = profilesMeta[currentPid] || getDefaultProfileMeta()[currentPid];
+        const newName = document.getElementById('profileNameInput').value.trim();
+        const newAvatar = document.getElementById('profileAvatarInput').value.trim();
+        const requirePin = document.getElementById('profileRequirePinInput').value === 'true';
+        const rawPin = document.getElementById('profilePinInput').value.trim();
+
+        if (!newName || !newAvatar) return;
+        if (requirePin && rawPin.length < 4) {
+          showToast('PIN must be 4 to 6 digits');
+          return;
+        }
+
+        const savedPin = rawPin.length >= 4
+          ? rawPin
+          : (existingMeta.pin || (currentPid === 'jouri' ? '2222' : '1111'));
+
+        profilesMeta[currentPid] = {
+          name: newName,
+          avatar: newAvatar,
+          pin: savedPin,
+          requirePin
+        };
+        closeModal('profileModal');
+        await saveProfilesMetaToCloud();
+        showToast(requirePin ? `Updated ${newName} (PIN active)` : `Updated ${newName} (No PIN)`);
+      });
+
+      const manualSyncBtn = document.getElementById('manualSyncBtn');
+      manualSyncBtn.addEventListener('click', async () => {
+        manualSyncBtn.classList.remove('syncing');
+        void manualSyncBtn.offsetWidth;
+        manualSyncBtn.classList.add('syncing');
+        await syncNowWithCloud(false);
+        setTimeout(() => manualSyncBtn.classList.remove('syncing'), 700);
+      });
+
+      function applyCardAnimPreference(mode) {
+        const validModes = ['subtle', 'dynamic', 'off'];
+        const chosen = validModes.includes(mode) ? mode : 'subtle';
+        document.documentElement.dataset.cardAnim = chosen;
+        safeLocalSet(CARD_ANIM_KEY, chosen);
+
+        const labels = { subtle: 'Subtle', dynamic: 'Dynamic', off: 'Off' };
+        const menuTag = document.getElementById('cardAnimMenuTag');
+        if (menuTag) menuTag.textContent = labels[chosen];
+
+        document.querySelectorAll('[data-anim-badge]').forEach((badge) => {
+          badge.style.display = badge.dataset.animBadge === chosen ? 'inline-flex' : 'none';
+        });
+      }
+
+      applyCardAnimPreference(safeLocalGet(CARD_ANIM_KEY) || 'subtle');
+
+      document.getElementById('cardAnimMenuBtn').addEventListener('click', () => {
+        moreDropdown.classList.remove('open');
+        openModal('cardAnimModal');
+      });
+
+      document.querySelectorAll('[data-choose-anim]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.dataset.chooseAnim;
+          applyCardAnimPreference(chosen);
+          closeModal('cardAnimModal');
+          renderAll();
+          const labels = { subtle: 'Subtle', dynamic: 'Dynamic', off: 'Off' };
+          showToast(`Card animations set to ${labels[chosen]}`);
+        });
+      });
+
+      document.getElementById('cloudSetupMenuBtn').addEventListener('click', () => {
+        moreDropdown.classList.remove('open');
+        document.getElementById('customSpaceIdInput').value = safeLocalGet(CUSTOM_SPACE_KEY) || BUILTIN_SPACE_ID;
+        document.getElementById('customFirebaseConfigInput').value = safeLocalGet(CUSTOM_FIREBASE_KEY) || '';
+        openModal('cloudSetupModal');
+      });
+
+      document.getElementById('cloudSetupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const spaceId = document.getElementById('customSpaceIdInput').value.trim();
+        const raw = document.getElementById('customFirebaseConfigInput').value.trim();
+
+        if (spaceId) {
+          safeLocalSet(CUSTOM_SPACE_KEY, spaceId);
+        } else {
+          safeLocalRemove(CUSTOM_SPACE_KEY);
+        }
+
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (!parsed.apiKey || !parsed.projectId) {
+              showToast('Config must include apiKey and projectId');
+              return;
+            }
+            safeLocalSet(CUSTOM_FIREBASE_KEY, JSON.stringify(parsed));
+          } catch (err) {
+            showToast('Invalid JSON format');
+            return;
+          }
+        } else {
+          safeLocalRemove(CUSTOM_FIREBASE_KEY);
+        }
+
+        closeModal('cloudSetupModal');
+        db = null;
+        currentUser = null;
+        unsubMeta = null;
+        delete unsubAccounts.mohammed;
+        delete unsubAccounts.jouri;
+        initializedFromCloud.mohammed = false;
+        initializedFromCloud.jouri = false;
+        await initCloudSync();
+        await syncNowWithCloud(false);
+      });
+
+      document.getElementById('clearCloudConfigBtn').addEventListener('click', async () => {
+        safeLocalRemove(CUSTOM_FIREBASE_KEY);
+        safeLocalRemove(CUSTOM_SPACE_KEY);
+        document.getElementById('customSpaceIdInput').value = BUILTIN_SPACE_ID;
+        document.getElementById('customFirebaseConfigInput').value = '';
+        closeModal('cloudSetupModal');
+        db = null;
+        currentUser = null;
+        unsubMeta = null;
+        delete unsubAccounts.mohammed;
+        delete unsubAccounts.jouri;
+        await initCloudSync();
+        await syncNowWithCloud(false);
+      });
+
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeToggleBtn.innerHTML = isDark
+          ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
+          : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+      }
+
+      const savedTheme = safeLocalGet(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        applyTheme(nextDark);
+        safeLocalSet(THEME_KEY, nextDark ? 'dark' : 'light');
       });
 
       const moreMenuBtn = document.getElementById('moreMenuBtn');
@@ -5779,11 +6161,6 @@
         monthDropdown.classList.toggle('open');
       });
 
-      document.addEventListener('click', () => {
-        moreDropdown.classList.remove('open');
-        monthDropdown.classList.remove('open');
-      });
-
       monthDropdown.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-select-month]');
         if (!btn) return;
@@ -5795,88 +6172,29 @@
 
       document.getElementById('prevMonthBtn').addEventListener('click', () => {
         state.selectedMonth = getPreviousMonthKey(state.selectedMonth);
-        monthDropdown.classList.remove('open');
         saveState();
         renderAll();
       });
 
       document.getElementById('nextMonthBtn').addEventListener('click', () => {
         state.selectedMonth = getNextMonthKey(state.selectedMonth);
-        monthDropdown.classList.remove('open');
         saveState();
         renderAll();
       });
 
-      // Edit Layout Controls
+      document.addEventListener('click', () => {
+        moreDropdown.classList.remove('open');
+        monthDropdown.classList.remove('open');
+      });
+
       document.getElementById('editLayoutMenuBtn').addEventListener('click', () => {
         moreDropdown.classList.remove('open');
         setEditLayoutMode(!isEditingLayout);
-        if (isEditingLayout) {
-          document.getElementById('mainSheetContainer').scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-
-      document.getElementById('cloudSetupMenuBtn').addEventListener('click', () => {
-        moreDropdown.classList.remove('open');
-        document.getElementById('customSpaceIdInput').value = localStorage.getItem(CUSTOM_SPACE_KEY) || BUILTIN_SPACE_ID;
-        document.getElementById('customFirebaseConfigInput').value = localStorage.getItem(CUSTOM_FIREBASE_KEY) || JSON.stringify(BUILTIN_FIREBASE_CONFIG, null, 2);
-        openModal('cloudSetupModal');
-      });
-
-      document.getElementById('clearCloudConfigBtn').addEventListener('click', async () => {
-        localStorage.removeItem(CUSTOM_FIREBASE_KEY);
-        localStorage.removeItem(CUSTOM_SPACE_KEY);
-        if (unsubMeta) { unsubMeta(); unsubMeta = null; }
-        Object.keys(unsubAccounts).forEach((k) => { if (unsubAccounts[k]) { unsubAccounts[k](); delete unsubAccounts[k]; } });
-        db = null;
-        currentUser = null;
-        initializedFromCloud.mohammed = false;
-        initializedFromCloud.jouri = false;
-        closeModal('cloudSetupModal');
-        await syncNowWithCloud(false);
-      });
-
-      document.getElementById('cloudSetupForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const rawConfig = document.getElementById('customFirebaseConfigInput').value.trim();
-        const spaceId = document.getElementById('customSpaceIdInput').value.trim();
-
-        if (!rawConfig) {
-          localStorage.removeItem(CUSTOM_FIREBASE_KEY);
-        } else {
-          try {
-            const parsed = JSON.parse(rawConfig);
-            if (!parsed.apiKey || !parsed.projectId) {
-              showToast('Config must include apiKey and projectId');
-              return;
-            }
-            localStorage.setItem(CUSTOM_FIREBASE_KEY, JSON.stringify(parsed));
-          } catch (err) {
-            showToast('Invalid JSON format — check brackets and quotes');
-            return;
-          }
-        }
-
-        if (spaceId) {
-          localStorage.setItem(CUSTOM_SPACE_KEY, spaceId);
-        } else {
-          localStorage.removeItem(CUSTOM_SPACE_KEY);
-        }
-
-        if (unsubMeta) { unsubMeta(); unsubMeta = null; }
-        Object.keys(unsubAccounts).forEach((k) => { if (unsubAccounts[k]) { unsubAccounts[k](); delete unsubAccounts[k]; } });
-        db = null;
-        currentUser = null;
-        initializedFromCloud.mohammed = false;
-        initializedFromCloud.jouri = false;
-
-        closeModal('cloudSetupModal');
-        await syncNowWithCloud(false);
       });
 
       document.getElementById('doneLayoutBtn').addEventListener('click', () => {
         setEditLayoutMode(false);
-        showToast('Dashboard layout saved');
+        showToast('Layout saved');
       });
 
       document.getElementById('resetLayoutBtn').addEventListener('click', () => {
@@ -5887,7 +6205,7 @@
         showToast('Default layout restored');
       });
 
-      document.getElementById('mainSheetContainer').addEventListener('click', (e) => {
+      document.addEventListener('click', (e) => {
         const moveBtn = e.target.closest('[data-move-section]');
         if (moveBtn) {
           const key = moveBtn.dataset.moveSection;
@@ -5910,10 +6228,6 @@
           if (state.hiddenSections.includes(key)) {
             state.hiddenSections = state.hiddenSections.filter((k) => k !== key);
           } else {
-            if (state.hiddenSections.length >= state.layoutOrder.length - 1) {
-              showToast('Keep at least one section visible');
-              return;
-            }
             state.hiddenSections.push(key);
           }
           saveState();
@@ -5921,50 +6235,42 @@
         }
       });
 
-      // Export Report (PDF / Excel CSV) Modal Triggers
       document.getElementById('exportReportMenuBtn').addEventListener('click', () => {
         moreDropdown.classList.remove('open');
-        const monthLabel = formatEnglishMonth(state.selectedMonth);
-        const subEl = document.getElementById('exportReportSubtitle');
-        if (subEl) {
-          subEl.innerHTML = `Generate a clean statement in <strong>MAD</strong> for <strong>${escapeHtml(monthLabel)}</strong> including Summary, Transactions, Budgets &amp; Sunk Fund.`;
+        const sub = document.getElementById('exportReportSubtitle');
+        if (sub) {
+          sub.innerHTML = `Generate a clean statement in <strong>MAD</strong> for <strong>${escapeHtml(formatEnglishMonth(state.selectedMonth))}</strong> including Summary, Transactions, Budgets &amp; Sunk Fund.`;
         }
         openModal('exportReportModal');
       });
 
-      document.getElementById('downloadCsvReportBtn').addEventListener('click', () => {
-        downloadMonthlyCsvReport();
-      });
-
-      document.getElementById('downloadPdfReportBtn').addEventListener('click', () => {
-        openMonthlyPdfReport();
-      });
-
+      document.getElementById('downloadCsvReportBtn').addEventListener('click', downloadMonthlyCsvReport);
+      document.getElementById('downloadPdfReportBtn').addEventListener('click', openMonthlyPdfReport);
       document.getElementById('triggerWindowPrintBtn').addEventListener('click', () => {
         try { window.print(); } catch (e) {}
       });
-
       document.getElementById('closePdfOverlayBtn').addEventListener('click', () => {
-        document.getElementById('pdfPrintOverlay').classList.remove('open');
+        const overlay = document.getElementById('pdfPrintOverlay');
+        if (overlay) overlay.classList.remove('open');
       });
 
-      // Export / Import JSON Backup
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
         moreDropdown.classList.remove('open');
+        const currentPid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
+        const activeMeta = profilesMeta[currentPid] || getDefaultProfileMeta()[currentPid];
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `sr-cashflow-mad-backup-${state.selectedMonth}.json`;
+        a.download = `SR-Cashflow-${activeMeta.name}-${state.selectedMonth}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast('Exported MAD JSON backup');
+        showToast('Backup exported');
       });
 
       const jsonFileInput = document.getElementById('jsonFileInput');
       document.getElementById('importJsonBtn').addEventListener('click', () => {
         moreDropdown.classList.remove('open');
-        jsonFileInput.value = '';
         jsonFileInput.click();
       });
 
@@ -5972,176 +6278,52 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = (ev) => {
+        reader.onload = () => {
           try {
-            const parsed = JSON.parse(ev.target.result);
-            if (!Array.isArray(parsed.transactions) || !Array.isArray(parsed.categories)) {
-              showToast('Invalid JSON backup file');
-              return;
-            }
-            state = normalizeState(parsed, activeProfileId || 'mohammed');
+            const parsed = JSON.parse(String(reader.result));
+            state = normalizeState(parsed, activeProfileId);
             saveState();
             renderAll();
-            showToast('Imported MAD JSON backup');
+            showToast('Backup imported successfully');
           } catch (err) {
-            showToast('Could not parse JSON file');
+            showToast('Invalid JSON backup file');
           }
         };
         reader.readAsText(file);
+        jsonFileInput.value = '';
       });
 
-      // Reset Current Month Confirmation Flow
       document.getElementById('resetAllBtn').addEventListener('click', () => {
         moreDropdown.classList.remove('open');
-        const monthLabel = formatEnglishMonth(state.selectedMonth);
+        const monthName = formatEnglishMonth(state.selectedMonth);
         const titleEl = document.getElementById('resetModalTitle');
         const descEl = document.getElementById('resetModalDesc');
-        if (titleEl) titleEl.textContent = `Reset ${monthLabel}?`;
+        if (titleEl) titleEl.textContent = `Reset ${monthName}?`;
         if (descEl) {
-          descEl.innerHTML = `This will clear all transactions and monthly savings entries for <strong>${escapeHtml(monthLabel)}</strong> only. Your other months, monthly budgets, and savings goals will remain intact.`;
+          descEl.innerHTML = `This will clear all transactions and savings entries for <strong>${escapeHtml(monthName)}</strong> only. Your other months, monthly budgets, and savings goals will stay untouched.`;
         }
         openModal('resetConfirmModal');
       });
 
       document.getElementById('confirmResetBtn').addEventListener('click', () => {
-        closeModal('resetConfirmModal');
-        const previousSnapshot = JSON.parse(JSON.stringify(state));
         const targetMonth = state.selectedMonth;
-        const monthLabel = formatEnglishMonth(targetMonth);
-
-        const monthSavings = (state.savingsEntries || []).filter((s) => (s.date || '').startsWith(targetMonth));
-        monthSavings.forEach((entry) => {
-          const g = state.goals.find((goal) => goal.id === entry.goalId);
-          if (g) {
-            g.saved = Math.max(0, (Number(g.saved) || 0) - (Number(entry.amount) || 0));
-          }
-        });
-
-        state.transactions = (state.transactions || []).filter((tx) => !(tx.date || '').startsWith(targetMonth));
-        state.savingsEntries = (state.savingsEntries || []).filter((s) => !(s.date || '').startsWith(targetMonth));
-
+        const monthName = formatEnglishMonth(targetMonth);
+        state.transactions = state.transactions.filter(
+          (tx) => !(tx.date || '').startsWith(targetMonth)
+        );
+        state.savingsEntries = (state.savingsEntries || []).filter(
+          (entry) => !(entry.date || '').startsWith(targetMonth)
+        );
         saveState();
         renderAll();
-
-        showToast(`Reset ${monthLabel} data`, () => {
-          state = previousSnapshot;
-          saveState();
-          renderAll();
-        });
+        closeModal('resetConfirmModal');
+        showToast(`Cleared ${monthName} entries`);
       });
 
-      // Private Login Screen & Customize Name/Avatar/PIN Modal
-      document.querySelectorAll('[data-select-login]').forEach((card) => {
-        card.addEventListener('click', () => {
-          pendingLoginProfileId = card.dataset.selectLogin;
-          updateLoginGateSelection();
-          document.getElementById('loginPinInput').focus();
-        });
-      });
+      document.getElementById('heroIncomeBtn').addEventListener('click', () => navigateToDockDestination('income'));
+      document.getElementById('heroExpenseBtn').addEventListener('click', () => navigateToDockDestination('expense'));
+      document.getElementById('heroSavingsBtn').addEventListener('click', () => navigateToDockDestination('savings'));
 
-      document.getElementById('loginPinForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const pinInput = document.getElementById('loginPinInput');
-        const enteredPin = pinInput.value.trim();
-        const meta = profilesMeta[pendingLoginProfileId] || getDefaultProfileMeta()[pendingLoginProfileId];
-        const expectedPin = String(meta.pin || (pendingLoginProfileId === 'jouri' ? '2222' : '1111'));
-
-        if (enteredPin !== expectedPin) {
-          showToast('Incorrect PIN — try again');
-          pinInput.classList.remove('pin-shake');
-          void pinInput.offsetWidth;
-          pinInput.classList.add('pin-shake');
-          pinInput.value = '';
-          pinInput.focus();
-          return;
-        }
-
-        pinInput.classList.remove('pin-shake');
-        switchProfile(pendingLoginProfileId);
-        hideLoginGate();
-        showToast(`Welcome back, ${meta.name}!`);
-      });
-
-      document.getElementById('signOutBtn').addEventListener('click', () => {
-        moreDropdown.classList.remove('open');
-        pendingLoginProfileId = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
-        activeProfileId = '';
-        sessionStorage.removeItem(ACTIVE_PROFILE_KEY);
-        showLoginGate();
-      });
-
-      function openProfileModal() {
-        const currentPid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
-        const meta = profilesMeta[currentPid] || getDefaultProfileMeta()[currentPid];
-        document.getElementById('profileModalTitle').textContent = `Edit ${meta.name}'s Profile`;
-        document.getElementById('profileNameInput').value = meta.name;
-        document.getElementById('profileAvatarInput').value = meta.avatar;
-        document.getElementById('profilePinInput').value = meta.pin || (currentPid === 'jouri' ? '2222' : '1111');
-        openModal('profileModal');
-      }
-
-      document.getElementById('headerAvatarBtn').addEventListener('click', openProfileModal);
-      document.getElementById('editProfileMenuBtn').addEventListener('click', () => {
-        moreDropdown.classList.remove('open');
-        openProfileModal();
-      });
-
-      document.querySelectorAll('[data-pick-avatar]').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          document.getElementById('profileAvatarInput').value = chip.dataset.pickAvatar;
-        });
-      });
-
-      document.getElementById('profileForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const currentPid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
-        const newName = document.getElementById('profileNameInput').value.trim();
-        const newAvatar = document.getElementById('profileAvatarInput').value.trim();
-        const newPin = document.getElementById('profilePinInput').value.trim();
-        if (!newName || !newAvatar || newPin.length < 4) {
-          showToast('PIN must be 4 to 6 digits');
-          return;
-        }
-
-        profilesMeta[currentPid] = {
-          name: newName,
-          avatar: newAvatar,
-          pin: newPin
-        };
-        closeModal('profileModal');
-        await saveProfilesMetaToCloud();
-        showToast(`Updated profile: ${newName}`);
-      });
-
-      // Theme Toggle
-      function applyTheme(theme) {
-        const isDark = theme === 'dark';
-        document.documentElement.classList.toggle('dark', isDark);
-        sessionStorage.setItem(THEME_KEY, theme);
-        requestAnimationFrame(positionDockSlider);
-      }
-
-      document.getElementById('manualSyncBtn').addEventListener('click', async () => {
-        const syncBtn = document.getElementById('manualSyncBtn');
-        syncBtn.classList.remove('syncing');
-        void syncBtn.offsetWidth;
-        syncBtn.classList.add('syncing');
-        await syncNowWithCloud(false);
-        setTimeout(() => syncBtn.classList.remove('syncing'), 700);
-      });
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && activeProfileId) {
-          syncNowWithCloud(true);
-        }
-      });
-
-      document.getElementById('themeToggleBtn').addEventListener('click', () => {
-        const nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-        applyTheme(nextTheme);
-      });
-
-      // Search & Filter Chips
       document.getElementById('txSearchInput').addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         renderTransactions();
@@ -6151,81 +6333,70 @@
         const chip = e.target.closest('[data-filter]');
         if (!chip) return;
         state.filter = chip.dataset.filter;
-        document.querySelectorAll('#txFilterRow .filter-chip').forEach((el) => {
-          el.classList.toggle('active', el.dataset.filter === state.filter);
+        document.querySelectorAll('#txFilterRow .filter-chip').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.filter === state.filter);
         });
         renderTransactions();
       });
 
-      // Delegated List Actions
-      document.getElementById('txListContainer').addEventListener('click', (e) => {
-        const delBtn = e.target.closest('[data-delete-tx]');
-        if (delBtn) {
-          deleteTransactionWithAnimation(delBtn.dataset.deleteTx);
-        }
-      });
-
-      document.getElementById('categoryListContainer').addEventListener('click', (e) => {
-        const editBtn = e.target.closest('[data-edit-cat]');
-        if (editBtn) {
-          openCategoryModal(editBtn.dataset.editCat);
-        }
-      });
-
-      document.getElementById('goalsListContainer').addEventListener('click', (e) => {
-        const editBtn = e.target.closest('[data-edit-goal]');
-        if (editBtn) {
-          openGoalModal(editBtn.dataset.editGoal);
+      document.addEventListener('click', (e) => {
+        const gestureEditTxBtn = e.target.closest('[data-gesture-edit-tx]');
+        if (gestureEditTxBtn) {
+          e.stopPropagation();
+          closeOpenGestureCard(null);
+          openTxModal('expense', gestureEditTxBtn.dataset.gestureEditTx);
           return;
         }
-        const delBtn = e.target.closest('[data-delete-goal]');
-        if (delBtn) {
-          deleteGoalWithAnimation(delBtn.dataset.deleteGoal);
+
+        const gestureEditCatBtn = e.target.closest('[data-gesture-edit-cat]');
+        if (gestureEditCatBtn) {
+          e.stopPropagation();
+          closeOpenGestureCard(null);
+          openCategoryModal(gestureEditCatBtn.dataset.gestureEditCat);
           return;
         }
+
+        const gestureEditGoalBtn = e.target.closest('[data-gesture-edit-goal]');
+        if (gestureEditGoalBtn) {
+          e.stopPropagation();
+          closeOpenGestureCard(null);
+          openGoalModal(gestureEditGoalBtn.dataset.gestureEditGoal);
+          return;
+        }
+
         const contribBtn = e.target.closest('[data-contribute-goal]');
         if (contribBtn) {
           const goalId = contribBtn.dataset.contributeGoal;
           const addAmt = Number(contribBtn.dataset.amount) || 0;
           const goal = state.goals.find((g) => g.id === goalId);
-          if (goal && addAmt > 0) {
-            goal.saved = (Number(goal.saved) || 0) + addAmt;
-            if (!Array.isArray(state.savingsEntries)) state.savingsEntries = [];
-            const entryId = `sav-${Date.now()}`;
-            state.savingsEntries.push({
-              id: entryId,
-              goalId: goal.id,
-              amount: addAmt,
-              date: `${state.selectedMonth}-27`
-            });
+          if (!goal) return;
+          goal.saved = (Number(goal.saved) || 0) + addAmt;
+          const entryId = `sav-${Date.now()}`;
+          if (!Array.isArray(state.savingsEntries)) state.savingsEntries = [];
+          state.savingsEntries.push({
+            id: entryId,
+            goalId: goal.id,
+            amount: addAmt,
+            date: `${state.selectedMonth}-27`
+          });
+          saveState();
+          renderAll();
+          showToast(`+${formatShortMAD(addAmt)} MAD added to Sunk Fund (${goal.name})`, () => {
+            goal.saved = Math.max(0, (Number(goal.saved) || 0) - addAmt);
+            state.savingsEntries = (state.savingsEntries || []).filter((s) => s.id !== entryId);
             saveState();
             renderAll();
-            showToast(`Moved +${formatShortMAD(addAmt)} MAD to Sunk Fund (${goal.name})`, () => {
-              goal.saved = Math.max(0, (Number(goal.saved) || 0) - addAmt);
-              state.savingsEntries = (state.savingsEntries || []).filter((s) => s.id !== entryId);
-              saveState();
-              renderAll();
-            });
-          }
+          });
         }
       });
 
-      document.getElementById('addProvisionBtn').addEventListener('click', () => openCategoryModal(null));
-      document.getElementById('addGoalBtn').addEventListener('click', () => openGoalModal(null));
+      document.getElementById('entryBackBtn').addEventListener('click', closeEntryPage);
 
-      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-      });
-
-      document.getElementById('entryBackBtn').addEventListener('click', () => {
-        closeEntryPage();
-      });
-
-      document.querySelectorAll('.entry-type-pill').forEach((pill) => {
+      document.querySelectorAll('.entry-type-pill[data-entry-mode]').forEach((pill) => {
+        if (pill.closest('#catTypePills') || pill.closest('#profilePinTogglePills')) return;
         pill.addEventListener('click', () => {
-          const mode = pill.dataset.entryMode;
-          setActiveDockTab(mode);
-          configureEntryPageMode(mode, true);
+          const isEditingTx = Boolean(document.getElementById('editTxIdInput').value);
+          configureEntryPageMode(pill.dataset.entryMode, true, isEditingTx);
         });
       });
 
@@ -6241,19 +6412,61 @@
         syncEntryCategoryChips(e.target.value);
       });
 
-      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
-        backdrop.addEventListener('click', (e) => {
-          if (e.target === backdrop) backdrop.classList.remove('open');
-        });
-      });
-
       document.querySelectorAll('[data-quick-mad]').forEach((chip) => {
         chip.addEventListener('click', () => {
           const input = document.getElementById('txAmountInput');
           const cur = Number(input.value) || 0;
-          input.value = (cur + Number(chip.dataset.quickMad)).toFixed(2);
+          input.value = (cur + Number(chip.dataset.quickMad)).toFixed(2).replace(/\.00$/, '');
         });
       });
+
+      document.getElementById('txForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editTxId = document.getElementById('editTxIdInput').value.trim();
+        const type = document.getElementById('txTypeInput').value === 'income' ? 'income' : 'expense';
+        const rawAmount = parseFloat(document.getElementById('txAmountInput').value);
+        const amount = Math.round((Number.isFinite(rawAmount) ? rawAmount : 0) * 100) / 100;
+        const categoryId = document.getElementById('txCategorySelect').value;
+        const title = document.getElementById('txTitleInput').value.trim();
+        const date = document.getElementById('txDateInput').value;
+
+        if (!amount || amount <= 0 || !title || !date) return;
+
+        if (editTxId) {
+          const existing = state.transactions.find((t) => t.id === editTxId);
+          if (existing) {
+            existing.type = type;
+            existing.title = title;
+            existing.categoryId = categoryId;
+            existing.amount = amount;
+            existing.date = date;
+          }
+          state.selectedMonth = date.slice(0, 7);
+          saveState();
+          renderAll();
+          closeEntryPage();
+          showToast(`Updated ${type}: ${formatShortMAD(amount)} MAD`);
+          return;
+        }
+
+        const newTx = {
+          id: `tx-${Date.now()}`,
+          type,
+          title,
+          categoryId,
+          amount,
+          date
+        };
+
+        state.transactions.unshift(newTx);
+        state.selectedMonth = date.slice(0, 7);
+        saveState();
+        renderAll();
+        closeEntryPage();
+        showToast(`Saved ${type}: ${formatShortMAD(amount)} MAD`);
+      });
+
+      document.getElementById('addProvisionBtn').addEventListener('click', () => openCategoryModal(null));
 
       document.querySelectorAll('[data-pick-icon]').forEach((chip) => {
         chip.addEventListener('click', () => {
@@ -6261,89 +6474,30 @@
         });
       });
 
-      document.querySelectorAll('[data-pick-goal-icon]').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          document.getElementById('goalIconInput').value = chip.dataset.pickGoalIcon;
-        });
-      });
-
-      document.getElementById('txForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const type = document.getElementById('txTypeInput').value;
-        const amount = parseFloat(document.getElementById('txAmountInput').value);
-        const categoryId = document.getElementById('txCategorySelect').value;
-        const title = document.getElementById('txTitleInput').value.trim();
-        const date = document.getElementById('txDateInput').value;
-
-        if (!amount || amount <= 0 || !title || !date) return;
-
-        state.transactions.unshift({
-          id: `tx-${Date.now()}`,
-          type,
-          title,
-          categoryId,
-          amount,
-          date
-        });
-
-        const txMonth = date.slice(0, 7);
-        state.selectedMonth = txMonth;
-        saveState();
-        closeEntryPage();
-        renderAll();
-
-        let smartAlertToast = null;
-        if (type === 'expense') {
-          const cat = state.categories.find((c) => c.id === categoryId && c.type === 'expense');
-          const planned = cat ? Number(cat.planned) || 0 : 0;
-          if (cat && planned > 0) {
-            const spentThisMonth = state.transactions
-              .filter((t) => t.type === 'expense' && t.categoryId === cat.id && (t.date || '').startsWith(txMonth))
-              .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
-            const pct = Math.round((spentThisMonth / planned) * 100);
-            const diff = planned - spentThisMonth;
-
-            if (pct >= 100) {
-              smartAlertToast = diff < 0
-                ? `🚨 Alert: "${cat.name}" is over budget by ${formatShortMAD(Math.abs(diff))} MAD!`
-                : `🚨 Alert: "${cat.name}" reached 100% of its monthly budget!`;
-            } else if (pct >= 85) {
-              smartAlertToast = `⚠️ Alert: "${cat.name}" reached ${pct}% (${formatShortMAD(Math.max(0, diff))} MAD left)`;
-            }
-          }
-        }
-
-        if (smartAlertToast) {
-          showToast(smartAlertToast);
-        } else {
-          showToast(`${type === 'income' ? 'Income' : 'Expense'} saved (${formatShortMAD(amount)} MAD)`);
-        }
-      });
-
       document.getElementById('categoryForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const editId = document.getElementById('editCatIdInput').value;
-        const type = document.getElementById('catTypeSelect').value;
+        const type = document.getElementById('catTypeSelect').value === 'income' ? 'income' : 'expense';
         const name = document.getElementById('catNameInput').value.trim();
-        const planned = parseFloat(document.getElementById('catPlannedInput').value) || 0;
-        const customIcon = document.getElementById('catIconInput').value.trim();
+        const rawIcon = document.getElementById('catIconInput').value.trim();
+        const planned = Math.max(0, Number(document.getElementById('catPlannedInput').value) || 0);
 
         if (!name) return;
 
         if (editId) {
-          const existing = state.categories.find((c) => c.id === editId);
-          if (existing) {
-            existing.type = type;
-            existing.name = name;
-            existing.planned = planned;
+          const cat = state.categories.find((c) => c.id === editId);
+          if (cat) {
+            cat.type = type;
+            cat.name = name;
+            cat.icon = rawIcon || cat.icon || inferCategoryIcon(name, type);
+            cat.planned = planned;
           }
           showToast(`Updated "${name}" budget`);
         } else {
-          const chosenIcon = customIcon || inferCategoryIcon(name, type);
           state.categories.push({
             id: `cat-${Date.now()}`,
             name,
-            icon: chosenIcon,
+            icon: rawIcon || inferCategoryIcon(name, type),
             type,
             planned
           });
@@ -6351,75 +6505,112 @@
         }
 
         saveState();
-        closeModal('categoryModal');
         renderAll();
+        closeModal('categoryModal');
+      });
+
+      document.getElementById('addGoalBtn').addEventListener('click', () => openGoalModal(null));
+
+      document.querySelectorAll('[data-pick-goal-icon]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.getElementById('goalIconInput').value = chip.dataset.pickGoalIcon;
+        });
       });
 
       document.getElementById('goalForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const editId = document.getElementById('editGoalIdInput').value;
+        const editGoalId = document.getElementById('editGoalIdInput').value.trim();
         const name = document.getElementById('goalNameInput').value.trim();
-        const customIcon = document.getElementById('goalIconInput').value.trim();
-        const saved = parseFloat(document.getElementById('goalSavedInput').value) || 0;
-        const target = Math.max(1, parseFloat(document.getElementById('goalTargetInput').value) || 1);
-        const deadline = document.getElementById('goalDeadlineInput').value;
+        const rawIcon = document.getElementById('goalIconInput').value.trim();
+        const saved = Math.max(0, Number(document.getElementById('goalSavedInput').value) || 0);
+        const target = Math.max(1, Number(document.getElementById('goalTargetInput').value) || 1);
+        const deadline = document.getElementById('goalDeadlineInput').value || '2027-06-30';
 
-        if (!name || !deadline) return;
-        if (!Array.isArray(state.savingsEntries)) state.savingsEntries = [];
+        if (!name) return;
 
-        if (editId) {
-          const existing = state.goals.find((g) => g.id === editId);
-          if (existing) {
-            const deltaSaved = saved - (Number(existing.saved) || 0);
-            existing.name = name;
-            existing.saved = saved;
-            existing.target = target;
-            existing.deadline = deadline;
-            if (deltaSaved !== 0) {
-              state.savingsEntries.push({
-                id: `sav-${Date.now()}`,
-                goalId: existing.id,
-                amount: deltaSaved,
-                date: `${state.selectedMonth}-27`
-              });
-            }
+        if (editGoalId) {
+          const existingGoal = state.goals.find((g) => g.id === editGoalId);
+          if (existingGoal) {
+            existingGoal.name = name;
+            existingGoal.icon = rawIcon || existingGoal.icon || '🎯';
+            existingGoal.saved = saved;
+            existingGoal.target = target;
+            existingGoal.deadline = deadline;
           }
+          saveState();
+          renderAll();
+          closeModal('goalModal');
           showToast(`Updated goal "${name}"`);
-        } else {
-          const newGoalId = `goal-${Date.now()}`;
-          state.goals.push({
-            id: newGoalId,
-            name,
-            icon: customIcon || '🎯',
-            saved,
-            target,
-            deadline
+          return;
+        }
+
+        const newGoalId = `goal-${Date.now()}`;
+        state.goals.push({
+          id: newGoalId,
+          name,
+          icon: rawIcon || '🎯',
+          saved,
+          target,
+          deadline
+        });
+
+        if (saved > 0) {
+          if (!Array.isArray(state.savingsEntries)) state.savingsEntries = [];
+          state.savingsEntries.push({
+            id: `sav-${Date.now()}`,
+            goalId: newGoalId,
+            amount: saved,
+            date: `${state.selectedMonth}-27`
           });
-          if (saved > 0) {
-            state.savingsEntries.push({
-              id: `sav-${Date.now() + 1}`,
-              goalId: newGoalId,
-              amount: saved,
-              date: `${state.selectedMonth}-27`
-            });
-          }
-          showToast(`Created goal "${name}"`);
         }
 
         saveState();
-        closeModal('goalModal');
         renderAll();
+        closeModal('goalModal');
+        showToast(`Created goal "${name}"`);
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) {
+            backdrop.classList.remove('open');
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeOpenGestureCard(null);
+          moreDropdown.classList.remove('open');
+          monthDropdown.classList.remove('open');
+          closeEntryPage();
+          const pdfOverlay = document.getElementById('pdfPrintOverlay');
+          if (pdfOverlay) pdfOverlay.classList.remove('open');
+          document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+        }
+      });
+
+      window.addEventListener('online', () => {
+        if (activeProfileId) syncNowWithCloud(true);
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && activeProfileId) {
+          syncNowWithCloud(true);
+        }
       });
 
       /* =====================================================================
-         INITIALIZE THEME, RENDER, CLOUD SYNC & SPLASH INTRO
+         BOOT APP IMMEDIATELY
          ===================================================================== */
-      const savedTheme = sessionStorage.getItem(THEME_KEY) || 'light';
-      applyTheme(savedTheme);
       renderProfileUI();
       renderAll();
       initSplashScreen();
-      initCloudSync();
+      initCloudSync().then(() => syncNowWithCloud(true));
     })();
   </script>
 </body>
