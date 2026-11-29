@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -238,6 +239,50 @@
       to { opacity: 1; }
     }
 
+    @keyframes heroEntranceUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes balancePopFlash {
+      0% { transform: scale(1); }
+      38% { transform: scale(1.07); text-shadow: 0 6px 24px rgba(37, 99, 235, 0.36); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes progressShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @keyframes cardSpringIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes ringDrawSweep {
+      from {
+        opacity: 0;
+        transform: rotate(-145deg) scale(0.84);
+      }
+      to {
+        opacity: 1;
+        transform: rotate(-90deg) scale(1);
+      }
+    }
+
     .wallet-emblem svg {
       width: 92px;
       height: 64px;
@@ -290,11 +335,14 @@
     }
 
     .top-bar {
+      position: relative;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 22px;
+      animation: heroEntranceUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .user-identity {
@@ -567,19 +615,20 @@
     /* Dropdown Anchor & Menu */
     .dropdown-anchor {
       position: relative;
+      z-index: 50;
     }
 
     .dropdown-menu {
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      min-width: 214px;
+      min-width: 226px;
       padding: 6px;
       border-radius: 18px;
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-float);
-      z-index: 1200;
+      z-index: 3500;
       display: none;
       flex-direction: column;
       gap: 2px;
@@ -637,8 +686,11 @@
 
     /* Balance Showcase */
     .balance-showcase {
+      position: relative;
+      z-index: 1;
       text-align: center;
       margin: 4px 0 22px;
+      animation: heroEntranceUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
     }
 
     .balance-caption {
@@ -658,6 +710,12 @@
       line-height: 1.1;
       color: var(--text-primary);
       text-shadow: 0 2px 14px rgba(37, 99, 235, 0.08);
+      display: inline-block;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .balance-value.balance-pop {
+      animation: balancePopFlash 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .balance-currency {
@@ -704,11 +762,14 @@
 
     /* Hero Action Circles */
     .hero-actions {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       max-width: 420px;
       margin: 0 auto;
+      animation: heroEntranceUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
     }
 
     .hero-action-item {
@@ -1022,25 +1083,29 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.2s ease;
     }
 
     .metric-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px) scale(1.015);
       border-color: var(--border-strong);
       box-shadow: var(--shadow-float);
     }
 
-    /* Scroll-Reveal Animations */
+    /* Scroll-Reveal Animations (Bidirectional Down & Up) */
     .scroll-reveal-widget {
       opacity: 0;
-      transform: translateY(34px) scale(0.965);
+      transform: translateY(38px) scale(0.92);
       transition:
-        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.66s cubic-bezier(0.34, 1.56, 0.64, 1),
         border-color 0.2s ease,
         box-shadow 0.25s ease;
       will-change: opacity, transform;
+    }
+
+    .scroll-reveal-widget.reveal-from-top {
+      transform: translateY(-38px) scale(0.92);
     }
 
     .scroll-reveal-widget.is-revealed {
@@ -1219,16 +1284,18 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, border-color 0.2s ease, box-shadow 0.24s ease;
+      animation: cardSpringIn 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease, border-color 0.2s ease, box-shadow 0.24s ease;
     }
 
     .tx-card:hover {
-      transform: translateY(-1.5px);
+      transform: translateY(-3px) scale(1.01);
       border-color: var(--border-strong);
+      box-shadow: var(--shadow-float);
     }
 
     .tx-card:active {
-      transform: scale(0.988);
+      transform: scale(0.975);
     }
 
     .tx-card.sliding-out,
@@ -1369,12 +1436,126 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
-      transition: border-color 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+      animation: cardSpringIn 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      transition:
+        opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease,
+        transform 0.56s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.26s ease;
     }
 
     .category-card:hover {
-      transform: translateY(-1.5px);
+      transform: translateY(-4px) scale(1.015);
       border-color: var(--border-strong);
+      box-shadow: var(--shadow-float);
+    }
+
+    .category-card:active {
+      transform: scale(0.97);
+    }
+
+    .category-card.scroll-reveal-widget {
+      opacity: 0;
+      transform: translateX(-26px) translateY(22px) scale(0.93);
+    }
+
+    .category-card.scroll-reveal-widget.reveal-from-top {
+      transform: translateX(26px) translateY(-22px) scale(0.93);
+    }
+
+    .category-card.scroll-reveal-widget.is-revealed {
+      opacity: 1;
+      transform: translateX(0) translateY(0) scale(1);
+    }
+
+    .category-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .category-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .category-emoji {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .category-card.is-revealed .category-emoji {
+      animation: badgePopIn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both;
+    }
+
+    .category-card:hover .category-emoji {
+      transform: scale(1.12) rotate(-6deg);
+      border-color: var(--royal-border);
+      background: var(--royal-soft);
+    }
+
+    @keyframes badgePopIn {
+      0% { transform: scale(0.72) rotate(-10deg); }
+      65% { transform: scale(1.12) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .category-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .category-amounts {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .category-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .remaining-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .category-card.is-revealed .remaining-pill {
+      animation: pillSlideSpring 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s both;
+    }
+
+    @keyframes pillSlideSpring {
+      from { opacity: 0; transform: translateX(12px) scale(0.9); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .category-card:hover {
+      transform: translateY(-3px) scale(1.01);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-float);
     }
 
     .category-top {
@@ -1461,7 +1642,18 @@
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
+      background-size: 200% 100%;
+      animation: progressShimmer 2.6s linear infinite;
     }
 
     /* =====================================================================
@@ -1502,6 +1694,7 @@
       height: 100%;
       transform: rotate(-90deg);
       overflow: visible;
+      animation: ringDrawSweep 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
     .donut-segment {
@@ -1657,12 +1850,14 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, border-color 0.2s ease;
+      animation: cardSpringIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease, border-color 0.2s ease, box-shadow 0.24s ease;
     }
 
     .goal-card:hover {
-      transform: translateY(-1.5px);
+      transform: translateY(-3px) scale(1.01);
       border-color: var(--border-strong);
+      box-shadow: var(--shadow-float);
     }
 
     .goal-header {
@@ -1827,17 +2022,18 @@
       white-space: nowrap;
       cursor: pointer;
       touch-action: manipulation;
-      transition: color 0.22s ease, background-color 0.22s ease, transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: color 0.24s ease, background-color 0.24s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
     }
 
     .dock-tab:active {
-      transform: scale(0.92);
+      transform: scale(0.88);
     }
 
     .dock-tab.active {
       background: var(--dock-active-bg);
       color: #ffffff;
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.36);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.44);
     }
 
     .dock-tab.dock-home-tab {
@@ -2053,6 +2249,64 @@
       cursor: pointer;
       touch-action: manipulation;
       box-shadow: 0 8px 18px -4px rgba(220, 38, 38, 0.45);
+    }
+
+    /* Export Report Options Grid */
+    .report-export-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .report-export-card-btn {
+      padding: 16px 12px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .report-export-card-btn:hover {
+      border-color: var(--royal-bright);
+      background: var(--royal-soft);
+      transform: translateY(-2px);
+    }
+
+    .report-export-card-btn:active {
+      transform: scale(0.95);
+    }
+
+    .report-export-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+
+    .report-export-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .report-export-desc {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.35;
     }
 
     /* Dedicated Full-Screen Entry Page (#entryPageView) */
@@ -2289,6 +2543,172 @@
     #toastUndoBtn.hidden {
       display: none;
     }
+
+    /* In-App Printable PDF Statement Overlay */
+    #pdfPrintOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9800;
+      display: none;
+      flex-direction: column;
+      background: #ffffff;
+      color: #0f172a;
+      overflow-y: auto;
+    }
+
+    #pdfPrintOverlay.open {
+      display: flex;
+      animation: fadeBackdrop 0.2s ease-out;
+    }
+
+    .pdf-overlay-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(2, 6, 23, 0.25);
+    }
+
+    .pdf-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-tool-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pdf-tool-btn.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .pdf-sheet-body {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    .pdf-doc-header {
+      border-bottom: 2px solid #1d4ed8;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pdf-doc-brand {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1d4ed8;
+      letter-spacing: -0.03em;
+    }
+
+    .pdf-doc-sub {
+      font-size: 13px;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    .pdf-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 620px) {
+      .pdf-kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .pdf-kpi-box {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .pdf-kpi-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #475569;
+    }
+
+    .pdf-kpi-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 5px;
+      color: #0f172a;
+    }
+
+    .pdf-kpi-note {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    .pdf-sec-heading {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin: 20px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pdf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .pdf-table th,
+    .pdf-table td {
+      padding: 8px 9px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .pdf-table th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 800;
+    }
+
+    @media print {
+      body > *:not(#pdfPrintOverlay) {
+        display: none !important;
+      }
+      #pdfPrintOverlay {
+        position: static !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      .pdf-overlay-toolbar {
+        display: none !important;
+      }
+      .pdf-sheet-body {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2410,6 +2830,9 @@
                 <span>☁️ Cloud Sync Settings</span>
               </button>
               <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" id="exportReportMenuBtn">
+                <span>📄 Export Report (PDF / Excel)</span>
+              </button>
               <button type="button" class="dropdown-item" id="exportJsonBtn">
                 <span>📤 Export JSON Backup</span>
               </button>
@@ -2466,7 +2889,7 @@
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <ellipse cx="10" cy="7" rx="6" ry="2.6" fill="#FEF08A" stroke="#92400E" stroke-width="1.4"/>
               <path d="M4 7V11C4 12.44 6.69 13.6 10 13.6C13.31 13.6 16 12.44 16 11V7" fill="#FDE047" stroke="#92400E" stroke-width="1.4"/>
-              <path d="M4 11V15C4 16.44 6.69 17.6 10 17.6C13.31 17.6 16 16.44 16 15V11" fill="#FACC15" stroke="#92400E" stroke-width="1.4"/>
+              <path d="M4 11V15C4 16.44 6.69 17.6 10 17.6C13.31 17.6 16 12.44 16 15V11" fill="#FACC15" stroke="#92400E" stroke-width="1.4"/>
               <ellipse cx="15.5" cy="14" rx="5.2" ry="2.3" fill="#FEF08A" stroke="#92400E" stroke-width="1.4"/>
               <path d="M10.3 14V18C10.3 19.27 12.63 20.3 15.5 20.3C18.37 20.3 20.7 19.27 20.7 18V14" fill="#FACC15" stroke="#92400E" stroke-width="1.4"/>
             </svg>
@@ -2943,6 +3366,49 @@
         </div>
       </form>
     </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 7: EXPORT MONTHLY REPORT (PDF / PRINT & EXCEL CSV)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="exportReportModal" role="dialog" aria-modal="true" aria-labelledby="exportReportModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="exportReportModalTitle">Export Monthly Report</h3>
+        <button type="button" class="icon-circle-btn" data-close-modal="exportReportModal" aria-label="Close modal">✕</button>
+      </div>
+      <p id="exportReportSubtitle" style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--text-secondary); line-height: 1.5;">
+        Generate a clean statement in <strong>MAD</strong> for <strong>November 2026</strong> including Summary, Transactions, Budgets &amp; Sunk Fund.
+      </p>
+
+      <div class="report-export-grid">
+        <button type="button" class="report-export-card-btn" id="downloadCsvReportBtn">
+          <span class="report-export-icon" style="background: var(--emerald-soft); border: 1px solid var(--emerald-border);">📊</span>
+          <span class="report-export-title">Excel (.CSV)</span>
+          <span class="report-export-desc">Download spreadsheet ready for Excel &amp; Google Sheets</span>
+        </button>
+
+        <button type="button" class="report-export-card-btn" id="downloadPdfReportBtn">
+          <span class="report-export-icon" style="background: var(--royal-soft); border: 1px solid var(--royal-border);">📄</span>
+          <span class="report-export-title">PDF / Print</span>
+          <span class="report-export-desc">Open formatted statement &amp; save as PDF on phone/PC</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       IN-APP PRINTABLE PDF STATEMENT OVERLAY (#pdfPrintOverlay)
+       ===================================================================== -->
+  <div id="pdfPrintOverlay" role="dialog" aria-modal="true" aria-label="Monthly PDF Statement">
+    <div class="pdf-overlay-toolbar">
+      <strong style="font-size: 14px;">S&amp;R Statement Preview</strong>
+      <div class="pdf-toolbar-actions">
+        <button type="button" class="pdf-tool-btn primary" id="triggerWindowPrintBtn">🖨️ Print / Save PDF</button>
+        <button type="button" class="pdf-tool-btn" id="closePdfOverlayBtn">✕ Close</button>
+      </div>
+    </div>
+    <div class="pdf-sheet-body" id="pdfSheetBody"></div>
   </div>
 
   <script type="module">
@@ -3877,12 +4343,24 @@
       }
 
       let widgetRevealObserver = null;
+      let lastScrollY = window.scrollY;
+      let scrollDirection = 'down';
+
+      window.addEventListener('scroll', () => {
+        const currentY = window.scrollY;
+        if (Math.abs(currentY - lastScrollY) > 2) {
+          scrollDirection = currentY >= lastScrollY ? 'down' : 'up';
+          lastScrollY = currentY;
+        }
+      }, { passive: true });
 
       function initScrollRevealWidgets() {
         const widgets = document.querySelectorAll(
-          '.metric-card, .tx-card, .category-card, .donut-widget-card, .goal-card'
+          '.section-header, .metric-card, .tx-card, .category-card, .donut-widget-card, .goal-card, .empty-state'
         );
         if (!widgets.length) return;
+
+        widgets.forEach((w) => w.classList.add('scroll-reveal-widget'));
 
         if (!('IntersectionObserver' in window)) {
           widgets.forEach((w) => w.classList.add('is-revealed'));
@@ -3894,26 +4372,40 @@
         }
 
         let visibleBatchIndex = 0;
+        let batchResetTimer = null;
+
         widgetRevealObserver = new IntersectionObserver(
-          (entries, observer) => {
+          (entries) => {
             entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
               const target = entry.target;
-              const staggerDelay = Math.min(visibleBatchIndex * 90, 450);
-              visibleBatchIndex += 1;
-              target.style.transitionDelay = `${staggerDelay}ms`;
-              target.classList.add('is-revealed');
-              observer.unobserve(target);
-              setTimeout(() => {
-                target.style.transitionDelay = '';
-              }, 950 + staggerDelay);
+              if (entry.isIntersecting) {
+                const staggerDelay = Math.min(visibleBatchIndex * 70, 350);
+                visibleBatchIndex += 1;
+                if (batchResetTimer) clearTimeout(batchResetTimer);
+                batchResetTimer = setTimeout(() => { visibleBatchIndex = 0; }, 140);
+
+                target.style.transitionDelay = `${staggerDelay}ms`;
+                target.classList.remove('reveal-from-top');
+                target.classList.add('is-revealed');
+
+                setTimeout(() => {
+                  target.style.transitionDelay = '';
+                }, 800 + staggerDelay);
+              } else {
+                target.style.transitionDelay = '0ms';
+                target.classList.remove('is-revealed');
+                if (entry.boundingClientRect.top < 0) {
+                  target.classList.add('reveal-from-top');
+                } else {
+                  target.classList.remove('reveal-from-top');
+                }
+              }
             });
           },
-          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+          { threshold: 0.08, rootMargin: '12px 0px 12px 0px' }
         );
 
         widgets.forEach((widget) => {
-          widget.classList.remove('is-revealed');
           widgetRevealObserver.observe(widget);
         });
       }
@@ -3991,7 +4483,15 @@
         const netDelta = curNet - prevNet;
 
         const balanceEl = document.getElementById('totalBalanceDisplay');
-        if (balanceEl) animateNumericDisplay(balanceEl, netBalance, formatMAD, '');
+        if (balanceEl) {
+          const prevBal = Number(balanceEl.dataset.numericValue);
+          animateNumericDisplay(balanceEl, netBalance, formatMAD, '');
+          if (!Number.isNaN(prevBal) && Math.abs(netBalance - prevBal) >= 0.01 && balanceEl.parentElement) {
+            balanceEl.parentElement.classList.remove('balance-pop');
+            void balanceEl.parentElement.offsetWidth;
+            balanceEl.parentElement.classList.add('balance-pop');
+          }
+        }
 
         const momBadge = document.getElementById('momNetBadge');
         if (momBadge) {
@@ -4092,15 +4592,16 @@
         }
 
         container.innerHTML = filtered
-          .map((tx) => {
+          .map((tx, idx) => {
             const cat = catMap[tx.categoryId];
             const icon = cat ? (cat.icon || '📌') : (tx.type === 'income' ? '💼' : '🧾');
             const catLabel = cat ? cat.name : (tx.type === 'income' ? 'Income' : 'Expense');
             const sign = tx.type === 'income' ? '+' : '-';
             const slideInClass = tx.id === lastRestoredTxId ? 'sliding-in' : '';
+            const staggerMs = Math.min(idx * 55, 380);
 
             return `
-              <article class="tx-card ${slideInClass}" data-tx-id="${tx.id}">
+              <article class="tx-card ${slideInClass}" data-tx-id="${tx.id}" style="animation-delay: ${staggerMs}ms;">
                 <div class="tx-left">
                   <div class="tx-icon-box ${tx.type}">${icon}</div>
                   <div class="tx-meta">
@@ -4199,7 +4700,7 @@
         let overCount = 0;
 
         container.innerHTML = state.categories
-          .map((cat) => {
+          .map((cat, idx) => {
             const actual = monthTxs
               .filter((tx) => tx.categoryId === cat.id && tx.type === cat.type)
               .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
@@ -4208,6 +4709,7 @@
             const rawPct = planned > 0 ? Math.round((actual / planned) * 100) : 0;
             const ratio = Math.min(100, rawPct);
             const diff = planned - actual;
+            const staggerMs = Math.min(idx * 65, 390);
 
             let statusClass = 'ok';
             let statusText = `${formatShortMAD(Math.max(0, diff))} MAD left`;
@@ -4233,7 +4735,7 @@
             }
 
             return `
-              <article class="category-card ${cardAlertClass}">
+              <article class="category-card ${cardAlertClass}" style="animation-delay: ${staggerMs}ms;">
                 <div class="category-top">
                   <div class="category-name-wrap">
                     <div class="category-emoji">${cat.icon || '📌'}</div>
@@ -4443,11 +4945,12 @@
         const now = new Date();
 
         container.innerHTML = state.goals
-          .map((goal) => {
+          .map((goal, idx) => {
             const saved = Number(goal.saved) || 0;
             const target = Math.max(1, Number(goal.target) || 1);
             const pct = Math.min(100, Math.round((saved / target) * 100));
             const remaining = Math.max(0, target - saved);
+            const staggerMs = Math.min(idx * 75, 375);
 
             const targetDate = new Date(goal.deadline || '2027-06-01');
             const diffMs = Math.max(7 * 24 * 3600 * 1000, targetDate - now);
@@ -4459,7 +4962,7 @@
             const slideInClass = goal.id === lastRestoredGoalId ? 'sliding-in' : '';
 
             return `
-              <article class="goal-card ${slideInClass}" data-goal-id="${goal.id}">
+              <article class="goal-card ${slideInClass}" data-goal-id="${goal.id}" style="animation-delay: ${staggerMs}ms;">
                 <div class="goal-header">
                   <div class="goal-title-row">
                     <div class="goal-icon">${goal.icon || '🎯'}</div>
@@ -4510,6 +5013,428 @@
 
         if (lastRestoredGoalId) {
           setTimeout(() => { lastRestoredGoalId = null; }, 450);
+        }
+      }
+
+      /* =====================================================================
+         EXPORT MONTHLY REPORT (EXCEL CSV & PDF / PRINT)
+         ===================================================================== */
+      function buildMonthlyReportSnapshot() {
+        const currentPid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
+        const activeMeta = profilesMeta[currentPid] || getDefaultProfileMeta()[currentPid];
+        const ym = state.selectedMonth;
+        const monthLabel = formatEnglishMonth(ym);
+
+        const catMap = {};
+        state.categories.forEach((c) => { catMap[c.id] = c; });
+
+        const monthTxs = state.transactions
+          .filter((tx) => (tx.date || '').startsWith(ym))
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        const curIncome = monthTxs
+          .filter((tx) => tx.type === 'income')
+          .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+
+        const curExpense = monthTxs
+          .filter((tx) => tx.type === 'expense')
+          .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+
+        const curSaved = (state.savingsEntries || [])
+          .filter((s) => (s.date || '').startsWith(ym))
+          .reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+
+        const totalSunkFund = state.goals.reduce((sum, g) => sum + (Number(g.saved) || 0), 0);
+        const totalIncomeAll = state.transactions
+          .filter((tx) => tx.type === 'income')
+          .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+        const totalExpenseAll = state.transactions
+          .filter((tx) => tx.type === 'expense')
+          .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+        const netBalance = totalIncomeAll - totalExpenseAll - totalSunkFund;
+
+        const expenseSharePct = curIncome > 0
+          ? Math.round((curExpense / curIncome) * 100)
+          : (curExpense > 0 ? 100 : 0);
+
+        const budgets = state.categories.map((cat) => {
+          const actual = monthTxs
+            .filter((tx) => tx.categoryId === cat.id && tx.type === cat.type)
+            .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+          const planned = Number(cat.planned) || 0;
+          const pct = planned > 0 ? Math.round((actual / planned) * 100) : 0;
+          return {
+            name: cat.name,
+            icon: cat.icon || '📌',
+            type: cat.type === 'income' ? 'Income' : 'Expense',
+            planned,
+            actual,
+            diff: planned - actual,
+            pct
+          };
+        });
+
+        return {
+          ownerName: activeMeta.name,
+          ym,
+          monthLabel,
+          curIncome,
+          curExpense,
+          curSaved,
+          totalSunkFund,
+          netBalance,
+          expenseSharePct,
+          monthTxs,
+          catMap,
+          budgets,
+          goals: state.goals
+        };
+      }
+
+      function csvCell(val) {
+        const s = String(val ?? '');
+        if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+          return `"${s.replace(/"/g, '""')}"`;
+        }
+        return s;
+      }
+
+      function downloadMonthlyCsvReport() {
+        const rep = buildMonthlyReportSnapshot();
+        const rows = [];
+
+        rows.push(['S&R Personal Cashflow & Savings Report']);
+        rows.push(['Account', rep.ownerName, 'Period', rep.monthLabel, 'Currency', 'MAD']);
+        rows.push([]);
+        rows.push(['SUMMARY METRIC', 'AMOUNT (MAD)', 'NOTES']);
+        rows.push(['Total Net Balance', rep.netBalance.toFixed(2), 'All-time available balance after Sunk Fund']);
+        rows.push(['Monthly Income', rep.curIncome.toFixed(2), rep.monthLabel]);
+        rows.push(['Monthly Expense', rep.curExpense.toFixed(2), `${rep.expenseSharePct}% of monthly income`]);
+        rows.push(['Monthly Sunk Fund Added', rep.curSaved.toFixed(2), `Total Sunk Fund: ${rep.totalSunkFund.toFixed(2)} MAD`]);
+        rows.push([]);
+
+        rows.push(['MONTHLY TRANSACTIONS']);
+        rows.push(['Date', 'Type', 'Title', 'Category', 'Amount (MAD)']);
+        if (rep.monthTxs.length === 0) {
+          rows.push(['-', '-', 'No transactions for this month', '-', '0.00']);
+        } else {
+          rep.monthTxs.forEach((tx) => {
+            const cat = rep.catMap[tx.categoryId];
+            const signedAmt = tx.type === 'income' ? Number(tx.amount) : -Number(tx.amount);
+            rows.push([
+              tx.date,
+              tx.type === 'income' ? 'Income' : 'Expense',
+              tx.title,
+              cat ? cat.name : (tx.type === 'income' ? 'Income' : 'Expense'),
+              signedAmt.toFixed(2)
+            ]);
+          });
+        }
+        rows.push([]);
+
+        rows.push(['MONTHLY BUDGETS']);
+        rows.push(['Type', 'Category', 'Planned (MAD)', 'Actual (MAD)', 'Remaining / Variance (MAD)', 'Usage %']);
+        rep.budgets.forEach((b) => {
+          rows.push([
+            b.type,
+            b.name,
+            b.planned.toFixed(2),
+            b.actual.toFixed(2),
+            b.diff.toFixed(2),
+            `${b.pct}%`
+          ]);
+        });
+        rows.push([]);
+
+        rows.push(['SAVINGS GOALS (SUNK FUND)']);
+        rows.push(['Goal Name', 'Saved (MAD)', 'Target (MAD)', 'Progress %', 'Target Date']);
+        rep.goals.forEach((g) => {
+          const pct = g.target > 0 ? Math.min(100, Math.round((Number(g.saved) / Number(g.target)) * 100)) : 0;
+          rows.push([
+            g.name,
+            Number(g.saved).toFixed(2),
+            Number(g.target).toFixed(2),
+            `${pct}%`,
+            g.deadline || ''
+          ]);
+        });
+
+        const csvString = '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
+        const fileName = `SR-Report-${rep.ownerName}-${rep.ym}.csv`;
+        closeModal('exportReportModal');
+
+        try {
+          const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }, 1200);
+          showToast(`Exported ${fileName}`);
+        } catch (err) {
+          const dataUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvString);
+          const a = document.createElement('a');
+          a.href = dataUri;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`Exported ${fileName}`);
+        }
+      }
+
+      function openMonthlyPdfReport() {
+        const rep = buildMonthlyReportSnapshot();
+        const txRowsHtml = rep.monthTxs.length === 0
+          ? `<tr><td colspan="4" style="text-align:center;color:#475569;">No transactions recorded for ${escapeHtml(rep.monthLabel)}.</td></tr>`
+          : rep.monthTxs.map((tx) => {
+              const cat = rep.catMap[tx.categoryId];
+              const isInc = tx.type === 'income';
+              return `
+                <tr>
+                  <td>${escapeHtml(formatDisplayDate(tx.date))}</td>
+                  <td><strong>${escapeHtml(tx.title)}</strong></td>
+                  <td>${escapeHtml(cat ? cat.name : (isInc ? 'Income' : 'Expense'))}</td>
+                  <td style="text-align:right;font-weight:700;color:${isInc ? '#059669' : '#dc2626'};">
+                    ${isInc ? '+' : '-'}${formatShortMAD(tx.amount)} MAD
+                  </td>
+                </tr>
+              `;
+            }).join('');
+
+        const budgetRowsHtml = rep.budgets.length === 0
+          ? `<tr><td colspan="5" style="text-align:center;color:#475569;">No monthly budgets configured.</td></tr>`
+          : rep.budgets.map((b) => `
+              <tr>
+                <td>${escapeHtml(b.type)}</td>
+                <td><strong>${escapeHtml(b.name)}</strong></td>
+                <td style="text-align:right;">${formatShortMAD(b.planned)} MAD</td>
+                <td style="text-align:right;">${formatShortMAD(b.actual)} MAD</td>
+                <td style="text-align:right;font-weight:700;">${b.pct}%</td>
+              </tr>
+            `).join('');
+
+        const goalRowsHtml = rep.goals.length === 0
+          ? `<tr><td colspan="4" style="text-align:center;color:#475569;">No savings goals yet.</td></tr>`
+          : rep.goals.map((g) => {
+              const pct = g.target > 0 ? Math.min(100, Math.round((Number(g.saved) / Number(g.target)) * 100)) : 0;
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(g.name)}</strong></td>
+                  <td style="text-align:right;">${formatShortMAD(g.saved)} MAD</td>
+                  <td style="text-align:right;">${formatShortMAD(g.target)} MAD</td>
+                  <td style="text-align:right;font-weight:700;">${pct}%</td>
+                </tr>
+              `;
+            }).join('');
+
+        const sheetBody = document.getElementById('pdfSheetBody');
+        const overlay = document.getElementById('pdfPrintOverlay');
+        if (!sheetBody || !overlay) return;
+
+        sheetBody.innerHTML = `
+          <div class="pdf-doc-header">
+            <div class="pdf-doc-brand">S&amp;R — Monthly Cashflow Statement</div>
+            <div class="pdf-doc-sub">Account: <strong>${escapeHtml(rep.ownerName)}</strong> · Period: <strong>${escapeHtml(rep.monthLabel)}</strong> · Currency: <strong>MAD</strong></div>
+          </div>
+
+          <div class="pdf-kpi-grid">
+            <div class="pdf-kpi-box">
+              <div class="pdf-kpi-lbl">Total Net Balance</div>
+              <div class="pdf-kpi-val">${formatMAD(rep.netBalance)} MAD</div>
+              <div class="pdf-kpi-note">Available cashflow</div>
+            </div>
+            <div class="pdf-kpi-box">
+              <div class="pdf-kpi-lbl">Monthly Income</div>
+              <div class="pdf-kpi-val" style="color:#059669;">+${formatShortMAD(rep.curIncome)} MAD</div>
+              <div class="pdf-kpi-note">${escapeHtml(rep.monthLabel)}</div>
+            </div>
+            <div class="pdf-kpi-box">
+              <div class="pdf-kpi-lbl">Monthly Expense</div>
+              <div class="pdf-kpi-val" style="color:#dc2626;">-${formatShortMAD(rep.curExpense)} MAD</div>
+              <div class="pdf-kpi-note">${rep.expenseSharePct}% of income</div>
+            </div>
+            <div class="pdf-kpi-box">
+              <div class="pdf-kpi-lbl">Sunk Fund (Saved)</div>
+              <div class="pdf-kpi-val" style="color:#d97706;">${formatShortMAD(rep.totalSunkFund)} MAD</div>
+              <div class="pdf-kpi-note">+${formatShortMAD(rep.curSaved)} MAD this month</div>
+            </div>
+          </div>
+
+          <h3 class="pdf-sec-heading">Transactions (${rep.monthTxs.length})</h3>
+          <table class="pdf-table">
+            <thead><tr><th>Date</th><th>Title</th><th>Category</th><th style="text-align:right;">Amount</th></tr></thead>
+            <tbody>${txRowsHtml}</tbody>
+          </table>
+
+          <h3 class="pdf-sec-heading">Monthly Budgets</h3>
+          <table class="pdf-table">
+            <thead><tr><th>Type</th><th>Category</th><th style="text-align:right;">Planned</th><th style="text-align:right;">Actual</th><th style="text-align:right;">Usage</th></tr></thead>
+            <tbody>${budgetRowsHtml}</tbody>
+          </table>
+
+          <h3 class="pdf-sec-heading">Savings Goals (Sunk Fund)</h3>
+          <table class="pdf-table">
+            <thead><tr><th>Goal</th><th style="text-align:right;">Saved</th><th style="text-align:right;">Target</th><th style="text-align:right;">Progress</th></tr></thead>
+            <tbody>${goalRowsHtml}</tbody>
+          </table>
+        `;
+
+        closeModal('exportReportModal');
+        overlay.classList.add('open');
+        overlay.scrollTop = 0;
+        setTimeout(() => {
+          try { window.print(); } catch (e) {}
+        }, 280);
+      }
+
+      function openMonthlyPdfReport() {
+        const rep = buildMonthlyReportSnapshot();
+        const txRowsHtml = rep.monthTxs.length === 0
+          ? `<tr><td colspan="4" style="text-align:center;color:#475569;">No transactions recorded for ${escapeHtml(rep.monthLabel)}.</td></tr>`
+          : rep.monthTxs.map((tx) => {
+              const cat = rep.catMap[tx.categoryId];
+              const isInc = tx.type === 'income';
+              return `
+                <tr>
+                  <td>${escapeHtml(formatDisplayDate(tx.date))}</td>
+                  <td><strong>${escapeHtml(tx.title)}</strong></td>
+                  <td>${escapeHtml(cat ? cat.name : (isInc ? 'Income' : 'Expense'))}</td>
+                  <td style="text-align:right;font-weight:700;color:${isInc ? '#059669' : '#dc2626'};">
+                    ${isInc ? '+' : '-'}${formatShortMAD(tx.amount)} MAD
+                  </td>
+                </tr>
+              `;
+            }).join('');
+
+        const budgetRowsHtml = rep.budgets.length === 0
+          ? `<tr><td colspan="5" style="text-align:center;color:#475569;">No monthly budgets configured.</td></tr>`
+          : rep.budgets.map((b) => `
+              <tr>
+                <td>${escapeHtml(b.type)}</td>
+                <td><strong>${escapeHtml(b.name)}</strong></td>
+                <td style="text-align:right;">${formatShortMAD(b.planned)} MAD</td>
+                <td style="text-align:right;">${formatShortMAD(b.actual)} MAD</td>
+                <td style="text-align:right;font-weight:700;">${b.pct}%</td>
+              </tr>
+            `).join('');
+
+        const goalRowsHtml = rep.goals.length === 0
+          ? `<tr><td colspan="4" style="text-align:center;color:#475569;">No savings goals yet.</td></tr>`
+          : rep.goals.map((g) => {
+              const pct = g.target > 0 ? Math.min(100, Math.round((Number(g.saved) / Number(g.target)) * 100)) : 0;
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(g.name)}</strong></td>
+                  <td style="text-align:right;">${formatShortMAD(g.saved)} MAD</td>
+                  <td style="text-align:right;">${formatShortMAD(g.target)} MAD</td>
+                  <td style="text-align:right;font-weight:700;">${pct}%</td>
+                </tr>
+              `;
+            }).join('');
+
+        const reportHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>S&amp;R Statement — ${escapeHtml(rep.ownerName)} (${escapeHtml(rep.monthLabel)})</title>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; margin: 0; padding: 28px; background: #ffffff; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1d4ed8; padding-bottom: 16px; margin-bottom: 22px; }
+    .brand { font-size: 24px; font-weight: 800; color: #1d4ed8; letter-spacing: -0.03em; }
+    .sub { font-size: 13px; color: #334155; margin-top: 4px; }
+    .print-btn { padding: 10px 18px; border: none; border-radius: 999px; background: #1d4ed8; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .kpi { padding: 14px; border-radius: 14px; border: 1px solid #cbd5e1; background: #f8fafc; }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #475569; }
+    .kpi-val { font-size: 18px; font-weight: 800; margin-top: 6px; color: #0f172a; }
+    .kpi-note { font-size: 11px; color: #475569; margin-top: 4px; }
+    h2 { font-size: 15px; font-weight: 800; color: #1e3a8a; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #eff6ff; color: #1e3a8a; font-weight: 800; }
+    @media print { .no-print { display: none !important; } body { padding: 12px; } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">S&amp;R — Monthly Cashflow Statement</div>
+      <div class="sub">Account: <strong>${escapeHtml(rep.ownerName)}</strong> · Period: <strong>${escapeHtml(rep.monthLabel)}</strong> · Currency: <strong>MAD</strong></div>
+    </div>
+    <button class="print-btn no-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Total Net Balance</div>
+      <div class="kpi-val">${formatMAD(rep.netBalance)} MAD</div>
+      <div class="kpi-note">Available cashflow</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Monthly Income</div>
+      <div class="kpi-val" style="color:#059669;">+${formatShortMAD(rep.curIncome)} MAD</div>
+      <div class="kpi-note">${escapeHtml(rep.monthLabel)}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Monthly Expense</div>
+      <div class="kpi-val" style="color:#dc2626;">-${formatShortMAD(rep.curExpense)} MAD</div>
+      <div class="kpi-note">${rep.expenseSharePct}% of income</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Sunk Fund (Saved)</div>
+      <div class="kpi-val" style="color:#d97706;">${formatShortMAD(rep.totalSunkFund)} MAD</div>
+      <div class="kpi-note">+${formatShortMAD(rep.curSaved)} MAD this month</div>
+    </div>
+  </div>
+
+  <h2>Transactions (${rep.monthTxs.length})</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Title</th><th>Category</th><th style="text-align:right;">Amount</th></tr></thead>
+    <tbody>${txRowsHtml}</tbody>
+  </table>
+
+  <h2>Monthly Budgets</h2>
+  <table>
+    <thead><tr><th>Type</th><th>Category</th><th style="text-align:right;">Planned</th><th style="text-align:right;">Actual</th><th style="text-align:right;">Usage</th></tr></thead>
+    <tbody>${budgetRowsHtml}</tbody>
+  </table>
+
+  <h2>Savings Goals (Sunk Fund)</h2>
+  <table>
+    <thead><tr><th>Goal</th><th style="text-align:right;">Saved</th><th style="text-align:right;">Target</th><th style="text-align:right;">Progress</th></tr></thead>
+    <tbody>${goalRowsHtml}</tbody>
+  </table>
+
+  <script>
+    setTimeout(function () { window.print(); }, 450);
+  <\/script>
+</body>
+</html>`;
+
+        closeModal('exportReportModal');
+        const printWin = window.open('', '_blank');
+        if (printWin) {
+          printWin.document.open();
+          printWin.document.write(reportHtml);
+          printWin.document.close();
+          showToast(`Opened ${rep.monthLabel} PDF statement`);
+        } else {
+          const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `SR-Statement-${rep.ownerName}-${rep.ym}.html`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Downloaded printable statement (allow pop-ups for instant PDF)');
         }
       }
 
@@ -4996,6 +5921,33 @@
         }
       });
 
+      // Export Report (PDF / Excel CSV) Modal Triggers
+      document.getElementById('exportReportMenuBtn').addEventListener('click', () => {
+        moreDropdown.classList.remove('open');
+        const monthLabel = formatEnglishMonth(state.selectedMonth);
+        const subEl = document.getElementById('exportReportSubtitle');
+        if (subEl) {
+          subEl.innerHTML = `Generate a clean statement in <strong>MAD</strong> for <strong>${escapeHtml(monthLabel)}</strong> including Summary, Transactions, Budgets &amp; Sunk Fund.`;
+        }
+        openModal('exportReportModal');
+      });
+
+      document.getElementById('downloadCsvReportBtn').addEventListener('click', () => {
+        downloadMonthlyCsvReport();
+      });
+
+      document.getElementById('downloadPdfReportBtn').addEventListener('click', () => {
+        openMonthlyPdfReport();
+      });
+
+      document.getElementById('triggerWindowPrintBtn').addEventListener('click', () => {
+        try { window.print(); } catch (e) {}
+      });
+
+      document.getElementById('closePdfOverlayBtn').addEventListener('click', () => {
+        document.getElementById('pdfPrintOverlay').classList.remove('open');
+      });
+
       // Export / Import JSON Backup
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
         moreDropdown.classList.remove('open');
@@ -5472,3 +6424,4 @@
   </script>
 </body>
 </html>
+```
