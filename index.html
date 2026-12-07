@@ -512,41 +512,6 @@
       flex-shrink: 0;
     }
 
-    .view-mode-btn {
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      touch-action: manipulation;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .view-mode-btn:hover {
-      background: var(--royal-soft);
-      border-color: var(--royal-border);
-      color: var(--royal);
-    }
-
-    .view-mode-btn:active {
-      transform: scale(0.94);
-    }
-
-    html.laptop-mode .view-mode-btn {
-      background: var(--royal-soft);
-      border-color: var(--royal-border);
-      color: var(--royal);
-    }
-
     .icon-circle-btn {
       width: 38px;
       height: 38px;
@@ -3032,14 +2997,6 @@
         </div>
 
         <div class="top-actions">
-          <button type="button" class="view-mode-btn" id="viewModeToggleBtn" aria-label="Switch between Mobile and Laptop Mode" title="Switch between Mobile and Laptop Mode">
-            <svg id="viewModeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="2" y1="20" x2="22" y2="20"></line>
-            </svg>
-            <span id="viewModeLabel">Laptop</span>
-          </button>
-
           <button type="button" class="icon-circle-btn" id="manualSyncBtn" aria-label="Sync Now" title="Sync Now">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline>
@@ -3072,6 +3029,10 @@
             </button>
 
             <div class="dropdown-menu" id="moreDropdown" role="menu">
+              <button type="button" class="dropdown-item" id="viewModeToggleBtn">
+                <span id="viewModeMenuLabel">💻 Switch to Laptop Mode</span>
+                <span id="viewModeMenuTag" style="font-size: 11px; color: var(--royal);">Mobile</span>
+              </button>
               <button type="button" class="dropdown-item" id="editProfileMenuBtn">
                 <span>👤 Edit Name &amp; Avatar</span>
               </button>
@@ -5473,7 +5434,6 @@
 
                     <div class="goal-pace-bar">
                       <span>${escapeHtml(paceText)}</span>
-                      <span>Slide ← edit · Hold to delete</span>
                     </div>
 
                     <div class="goal-actions">
@@ -6095,15 +6055,13 @@
         document.documentElement.classList.toggle('laptop-mode', isLaptop);
         safeLocalSet(VIEW_MODE_KEY, isLaptop ? 'laptop' : 'mobile');
 
-        const labelEl = document.getElementById('viewModeLabel');
-        const iconEl = document.getElementById('viewModeIcon');
-        if (labelEl) {
-          labelEl.textContent = isLaptop ? 'Mobile' : 'Laptop';
+        const menuLabelEl = document.getElementById('viewModeMenuLabel');
+        const menuTagEl = document.getElementById('viewModeMenuTag');
+        if (menuLabelEl) {
+          menuLabelEl.textContent = isLaptop ? '📱 Switch to Mobile Mode' : '💻 Switch to Laptop Mode';
         }
-        if (iconEl) {
-          iconEl.innerHTML = isLaptop
-            ? '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>'
-            : '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line>';
+        if (menuTagEl) {
+          menuTagEl.textContent = isLaptop ? 'Laptop' : 'Mobile';
         }
         requestAnimationFrame(positionDockSlider);
       }
@@ -6380,6 +6338,7 @@
       });
 
       document.getElementById('viewModeToggleBtn')?.addEventListener('click', () => {
+        moreDropdown?.classList.remove('open');
         const nextMode = document.documentElement.classList.contains('laptop-mode') ? 'mobile' : 'laptop';
         applyViewMode(nextMode);
         showToast(nextMode === 'laptop' ? 'Switched to Laptop Mode' : 'Switched to Mobile Mode');
@@ -7135,3 +7094,4 @@
   </script>
 </body>
 </html>
+```
