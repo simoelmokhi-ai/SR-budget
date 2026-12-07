@@ -8,56 +8,51 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================================
-       HIGH-CONTRAST ZERO-GRAY JEWEL PALETTE
-       Light Mode: Crisp White & Soft Blue/Mint/Amber Surfaces
-       Dark Mode: Deep Midnight Navy Surfaces
-       ===================================================================== */
     :root {
-      --bg-page: #f0f6ff;
-      --bg-surface: #ffffff;
-      --bg-sheet: #e6f0ff;
+      --bg-page: #f1f5fb;
+      --bg-surface: #f8fafc;
+      --bg-sheet: #eef3fb;
       --bg-card: #ffffff;
-      --bg-input: #f4f8ff;
+      --bg-input: #f1f5f9;
 
       --text-primary: #0f172a;
-      --text-secondary: #1e3a8a;
-      --text-muted: #2563eb;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
 
-      --border-subtle: rgba(37, 99, 235, 0.16);
-      --border-strong: rgba(37, 99, 235, 0.34);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(37, 99, 235, 0.22);
 
       --royal: #1d4ed8;
       --royal-bright: #2563eb;
-      --royal-soft: rgba(37, 99, 235, 0.12);
-      --royal-border: rgba(37, 99, 235, 0.32);
+      --royal-soft: rgba(37, 99, 235, 0.11);
+      --royal-border: rgba(37, 99, 235, 0.28);
 
-      --emerald: #059669;
+      --emerald: #047857;
       --emerald-bright: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --emerald-border: rgba(16, 185, 129, 0.36);
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.28);
 
-      --amber: #d97706;
+      --amber: #b45309;
       --amber-bright: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.38);
+      --amber-soft: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(245, 158, 11, 0.30);
 
-      --rose: #dc2626;
+      --rose: #b91c1c;
       --rose-bright: #ef4444;
-      --rose-soft: rgba(220, 38, 38, 0.12);
-      --rose-border: rgba(220, 38, 38, 0.35);
+      --rose-soft: rgba(239, 68, 68, 0.12);
+      --rose-border: rgba(239, 68, 68, 0.28);
 
-      /* Light Mode Bottom Pill Dock (Crisp White) */
-      --dock-bg: #ffffff;
-      --dock-border: rgba(29, 78, 216, 0.22);
-      --dock-idle-bg: #eff6ff;
-      --dock-idle-text: #0f172a;
+      /* Light Mode Bottom Pill Dock */
+      --dock-bg: rgba(255, 255, 255, 0.94);
+      --dock-border: rgba(37, 99, 235, 0.20);
+      --dock-idle-bg: #f1f5f9;
+      --dock-idle-text: #1e293b;
       --dock-active-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       --dock-active-text: #ffffff;
 
-      --shadow-card: 0 10px 26px -8px rgba(15, 23, 42, 0.10);
-      --shadow-float: 0 18px 38px -10px rgba(15, 23, 42, 0.22);
-      --shadow-glow-royal: 0 12px 28px -8px rgba(37, 99, 235, 0.34);
+      --shadow-card: 0 10px 26px -8px rgba(15, 23, 42, 0.08);
+      --shadow-float: 0 20px 40px -10px rgba(15, 23, 42, 0.16);
+      --shadow-glow-royal: 0 14px 30px -8px rgba(37, 99, 235, 0.34);
     }
 
     html.dark {
@@ -261,11 +256,6 @@
       100% { transform: scale(1); }
     }
 
-    @keyframes progressShimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
     @keyframes cardSpringIn {
       from {
         opacity: 0;
@@ -285,17 +275,6 @@
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes ringDrawSweep {
-      from {
-        opacity: 0;
-        transform: rotate(-135deg) scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: rotate(-90deg) scale(1);
       }
     }
 
@@ -1321,7 +1300,7 @@
       color: var(--text-secondary);
     }
 
-    /* 60fps Gesture Card Wrapper (Slide Left -> Circular Edit, Hold 1s -> Delete) */
+    /* 60fps Gesture Card Wrapper */
     .gesture-card {
       position: relative;
       overflow: hidden;
@@ -1364,7 +1343,80 @@
       }
     }
 
-    /* Standalone Circular Edit Action Revealed on Slide Left (No Blue Box) */
+    /* 1-Second Hold-to-Delete Bottom Progress Indicator (Transactions & Goals) */
+    .gesture-hold-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .gesture-card.is-holding {
+      border-color: var(--rose-border);
+      transform: scale(0.985);
+    }
+
+    .gesture-card.is-holding .gesture-hold-bar {
+      width: 100%;
+      transition: width 0.84s linear;
+    }
+
+    /* Hold-to-Reorder Progress Indicator for Budget Cards */
+    .gesture-card.category-card.is-holding {
+      border-color: var(--royal-border);
+      transform: scale(0.985);
+    }
+
+    .gesture-card.category-card.is-holding .gesture-hold-bar {
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      width: 100%;
+      transition: width 0.30s linear;
+    }
+
+    /* Standalone Circular Delete Action Revealed on Slide Right for Budget Cards */
+    .gesture-delete-circle {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px -4px rgba(220, 38, 38, 0.5);
+      cursor: pointer;
+      touch-action: manipulation;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(-16px, -50%, 0) scale(0.8);
+      transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    .gesture-card.is-open-right .gesture-delete-circle,
+    .gesture-card.is-peeking-right .gesture-delete-circle {
+      opacity: 1;
+      transform: translate3d(0, -50%, 0) scale(1);
+    }
+
+    .gesture-card.is-open-right .gesture-delete-circle {
+      pointer-events: auto;
+      z-index: 5;
+    }
+
+    .gesture-delete-circle:active {
+      transform: translate3d(0, -50%, 0) scale(0.92);
+    }
+
+    /* Standalone Circular Edit Action Revealed on Slide Left */
     .gesture-edit-circle {
       position: absolute;
       right: 14px;
@@ -1423,38 +1475,32 @@
       transform: translate3d(-74px, 0, 0);
     }
 
-    /* 1-Second Hold-to-Delete Progress Bar at Bottom of Card */
-    .gesture-hold-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #f59e0b 0%, #ef4444 100%);
-      transform-origin: left center;
-      transform: scaleX(0);
-      pointer-events: none;
-      z-index: 6;
-      border-radius: 0 0 21px 21px;
+    .gesture-card.is-open-right .gesture-track {
+      transform: translate3d(74px, 0, 0);
     }
 
-    .gesture-card.is-holding {
-      border-color: var(--rose-bright);
-      box-shadow: 0 0 0 2px var(--rose-soft), var(--shadow-card);
-      transform: scale(0.985);
+    /* Long-Press Reorder Mode for Planned Budget Cards */
+    .gesture-card.is-reordering {
+      z-index: 30;
+      border-color: var(--royal-bright);
+      box-shadow: 0 18px 36px -8px rgba(37, 99, 235, 0.42);
+      transform: scale(1.025);
+      transition: none !important;
+      touch-action: none !important;
     }
 
-    .gesture-card.is-holding .gesture-hold-bar {
-      transition: transform 0.84s linear;
-      transform: scaleX(1);
+    .gesture-card.is-reordering .gesture-track {
+      background: var(--royal-soft);
+      touch-action: none !important;
     }
 
+    /* Transaction Card Inner Layout */
     .tx-track-inner {
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 13px 15px;
+      gap: 12px;
     }
 
     .tx-left {
@@ -1473,16 +1519,18 @@
       justify-content: center;
       font-size: 19px;
       flex-shrink: 0;
+      background: var(--royal-soft);
+      border: 1px solid var(--royal-border);
     }
 
     .tx-icon-box.income {
       background: var(--emerald-soft);
-      border: 1px solid var(--emerald-border);
+      border-color: var(--emerald-border);
     }
 
     .tx-icon-box.expense {
       background: var(--rose-soft);
-      border: 1px solid var(--rose-border);
+      border-color: var(--rose-border);
     }
 
     .tx-meta {
@@ -1492,7 +1540,7 @@
     .tx-title {
       margin: 0;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
@@ -1504,12 +1552,15 @@
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tx-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
@@ -1520,6 +1571,7 @@
     .tx-amount {
       font-size: 14px;
       font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .tx-amount.income {
@@ -1531,29 +1583,15 @@
     }
 
     .tx-date {
+      margin-top: 2px;
       font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-top: 2px;
     }
 
-    /* Provision / Budget Cards */
+    /* Monthly Budget / Category Card Inner Layout */
     .category-track-inner {
-      padding: 15px;
-    }
-
-    .category-card.scroll-reveal-widget {
-      opacity: 0;
-      transform: translateY(5px) scale(0.995);
-    }
-
-    .category-card.scroll-reveal-widget.reveal-from-top {
-      transform: translateY(-5px) scale(0.995);
-    }
-
-    .category-card.scroll-reveal-widget.is-revealed {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+      padding: 14px 15px;
     }
 
     .category-top {
@@ -1575,8 +1613,8 @@
       width: 40px;
       height: 40px;
       border-radius: 13px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
+      background: var(--royal-soft);
+      border: 1px solid var(--royal-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1587,13 +1625,13 @@
     .category-title {
       margin: 0;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-primary);
     }
 
     .category-amounts {
       margin: 2px 0 0;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
     }
@@ -1601,7 +1639,7 @@
     .category-actions-right {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -1616,16 +1654,19 @@
     .remaining-pill.ok {
       background: var(--emerald-soft);
       color: var(--emerald);
+      border: 1px solid var(--emerald-border);
     }
 
     .remaining-pill.warn {
       background: var(--amber-soft);
       color: var(--amber);
+      border: 1px solid var(--amber-border);
     }
 
     .remaining-pill.over {
       background: var(--rose-soft);
       color: var(--rose);
+      border: 1px solid var(--rose-border);
     }
 
     .progress-track {
@@ -1640,65 +1681,49 @@
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
-      overflow: hidden;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .progress-fill::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
-      background-size: 200% 100%;
-      animation: progressShimmer 2.6s linear infinite;
-    }
-
-    /* =====================================================================
-       EXPENSE BREAKDOWN DONUT CHART & SMART BUDGET ALERTS
-       ===================================================================== */
+    /* Spending Breakdown Donut Chart Card */
     .donut-widget-card {
       padding: 18px 16px;
-      border-radius: 22px;
+      border-radius: 24px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
     }
 
     .donut-layout {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
       gap: 18px;
-      flex-wrap: wrap;
+    }
+
+    @media (min-width: 500px) {
+      .donut-layout {
+        flex-direction: row;
+        align-items: center;
+      }
     }
 
     .donut-svg-wrap {
       position: relative;
       width: 158px;
       height: 158px;
-      margin: 0 auto;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .donut-svg {
-      width: 100%;
-      height: 100%;
+      width: 158px;
+      height: 158px;
       transform: rotate(-90deg);
       overflow: visible;
-      animation: ringDrawSweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .donut-segment {
       cursor: pointer;
-      transition: stroke-width 0.22s ease, opacity 0.22s ease, transform 0.22s ease;
-      transform-origin: center;
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
     }
 
     .donut-segment:hover,
@@ -1708,62 +1733,57 @@
 
     .donut-center-readout {
       position: absolute;
-      inset: 26px;
-      border-radius: 999px;
+      inset: 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 6px;
       pointer-events: none;
     }
 
     .donut-center-label {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--text-secondary);
-      max-width: 92px;
+      max-width: 96px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .donut-center-amount {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: -0.02em;
       color: var(--text-primary);
       margin-top: 2px;
     }
 
     .donut-center-sub {
-      font-size: 10.5px;
-      font-weight: 800;
+      font-size: 10px;
+      font-weight: 600;
       color: var(--royal);
       margin-top: 1px;
     }
 
     .donut-legend {
-      flex: 1;
-      min-width: 190px;
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .donut-legend-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 7px 10px;
+      gap: 10px;
+      padding: 8px 11px;
       border-radius: 13px;
       background: var(--bg-input);
       border: 1px solid transparent;
       cursor: pointer;
-      touch-action: manipulation;
-      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
     }
 
     .donut-legend-row:hover,
@@ -3098,13 +3118,13 @@
             <div class="metric-ratio-pill moderate" id="sunkFundSharePill">0% of income</div>
           </div>
 
-          <div class="metric-card committed-card" id="committedSalaryCard">
+          <div class="metric-card committed-card" id="committedSalaryCard" style="cursor: pointer;" title="Tap to switch between All Sunk Fund and This Month's Sunk">
             <div class="metric-top">
-              <span class="metric-label">Sunk + Planned</span>
-              <span class="flow-badge save" id="committedStatusBadge">PLAN</span>
+              <span class="metric-label" id="committedCardLabel">All Sunk + Planned</span>
+              <span class="flow-badge save" id="committedStatusBadge">ALL</span>
             </div>
             <div class="metric-amount" id="committedTotalDisplay">0 MAD</div>
-            <div class="metric-sub" id="committedBreakdownSub">0 saved + 0 planned</div>
+            <div class="metric-sub" id="committedBreakdownSub">0 sunk + 0 planned</div>
             <div class="metric-ratio-pill healthy" id="committedSalaryPill">0% of salary</div>
           </div>
         </div>
@@ -3293,8 +3313,8 @@
             <div class="mini-calc-grid">
               <button type="button" class="mini-calc-btn clear" data-calc-action="clear">C</button>
               <button type="button" class="mini-calc-btn op" data-calc-action="back">⌫</button>
-              <button type="button" class="mini-calc-val op" data-calc-val="/">÷</button>
-              <button type="button" class="mini-calc-val op" data-calc-val="*">×</button>
+              <button type="button" class="mini-calc-btn op" data-calc-val="/">÷</button>
+              <button type="button" class="mini-calc-btn op" data-calc-val="*">×</button>
 
               <button type="button" class="mini-calc-btn" data-calc-val="7">7</button>
               <button type="button" class="mini-calc-btn" data-calc-val="8">8</button>
@@ -3497,7 +3517,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 4B: CONFIRM DELETE ITEM (1-SECOND HOLD CONFIRMATION)
+       MODAL 4B: CONFIRM DELETE ITEM
        ===================================================================== -->
   <div class="modal-backdrop" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
     <div class="modal-card">
@@ -3511,6 +3531,83 @@
       <div class="modal-btn-row">
         <button type="button" class="secondary-cancel-btn" data-close-modal="deleteConfirmModal">Cancel</button>
         <button type="button" class="danger-confirm-btn" id="confirmDeleteItemBtn">🗑️ Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: CUSTOMIZE PROFILE & OPTIONAL PIN LOCK
+       ===================================================================== -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="profileModalTitle">Customize Profile</h3>
+        <button type="button" class="icon-circle-btn" data-close-modal="profileModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="profileForm">
+        <div class="field-group">
+          <label class="field-label" for="profileNameInput">Display Name</label>
+          <input type="text" id="profileNameInput" class="field-input" maxlength="24" placeholder="e.g. Mohammed" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="profileAvatarInput">Avatar Emoji or Initials</label>
+          <input type="text" id="profileAvatarInput" class="field-input" maxlength="4" placeholder="e.g. M or 🦁" required />
+          <div class="quick-chips">
+            <button type="button" class="emoji-chip" data-pick-avatar="M">M</button>
+            <button type="button" class="emoji-chip" data-pick-avatar="J">J</button>
+            <button type="button" class="emoji-chip" data-pick-avatar="🦁">🦁</button>
+            <button type="button" class="emoji-chip" data-pick-avatar="🌸">🌸</button>
+            <button type="button" class="emoji-chip" data-pick-avatar="🚀">🚀</button>
+            <button type="button" class="emoji-chip" data-pick-avatar="💎">💎</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Profile PIN Lock</label>
+          <input type="hidden" id="profileRequirePinInput" value="true" />
+          <div class="entry-type-switcher" id="profilePinTogglePills">
+            <button type="button" class="entry-type-pill active" data-entry-mode="income" data-pin-req="true">🔒 Require PIN</button>
+            <button type="button" class="entry-type-pill" data-entry-mode="expense" data-pin-req="false">🔓 No PIN</button>
+          </div>
+        </div>
+
+        <div class="field-group" id="profilePinFieldGroup">
+          <label class="field-label" for="profilePinInput">Space PIN (4–6 digits)</label>
+          <input type="text" inputmode="numeric" maxlength="6" id="profilePinInput" class="field-input" placeholder="1111" style="letter-spacing: 0.25em;" />
+        </div>
+
+        <p id="profileNoPinNote" style="display: none; margin: 0 0 12px; font-size: 12px; font-weight: 600; color: var(--text-secondary);">
+          Anyone tapping your profile on the sign-in screen will open your space directly without a PIN.
+        </p>
+
+        <button type="submit" class="primary-submit-btn">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 6: CARD ANIMATION STYLE SELECTOR
+       ===================================================================== -->
+  <div class="modal-backdrop" id="cardAnimModal" role="dialog" aria-modal="true" aria-labelledby="cardAnimModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="cardAnimModalTitle">Card Animations</h3>
+        <button type="button" class="icon-circle-btn" data-close-modal="cardAnimModal" aria-label="Close modal">✕</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button type="button" class="dropdown-item" data-choose-anim="subtle" style="border: 1px solid var(--border-strong); padding: 12px 14px;">
+          <span>✨ Subtle (Gentle Glide)</span>
+          <span data-anim-badge="subtle" style="color: var(--royal); font-weight: 800;">✓ Active</span>
+        </button>
+        <button type="button" class="dropdown-item" data-choose-anim="dynamic" style="border: 1px solid var(--border-strong); padding: 12px 14px;">
+          <span>⚡ Dynamic (Spring Pop)</span>
+          <span data-anim-badge="dynamic" style="display: none; color: var(--royal); font-weight: 800;">✓ Active</span>
+        </button>
+        <button type="button" class="dropdown-item" data-choose-anim="off" style="border: 1px solid var(--border-strong); padding: 12px 14px;">
+          <span>🛑 Off (Instant)</span>
+          <span data-anim-badge="off" style="display: none; color: var(--royal); font-weight: 800;">✓ Active</span>
+        </button>
       </div>
     </div>
   </div>
@@ -3766,7 +3863,7 @@
       let lastRestoredBudgetId = null;
       let lastRestoredGoalId = null;
       let selectedDonutCategoryId = null;
-
+      let committedSunkScope = 'all';
       let db = null;
       let firestoreMod = null;
       let currentUser = null;
@@ -4322,6 +4419,14 @@
           .replace(/'/g, '&#39;');
       }
 
+      function escapeSelectorAttr(str) {
+        const s = String(str ?? '');
+        if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') {
+          return CSS.escape(s);
+        }
+        return s.replace(/["\\]/g, '\\$&');
+      }
+
       function formatEnglishMonth(ym) {
         if (!ym || typeof ym !== 'string' || !ym.includes('-')) return 'November 2026';
         const [yStr, mStr] = ym.split('-');
@@ -4541,10 +4646,24 @@
       const dockWrapperEl = document.getElementById('dockWrapper');
 
       window.addEventListener('scroll', () => {
-        cancelActiveGesture();
+        if (!activeGesture || !activeGesture.isReordering) {
+          cancelActiveGesture();
+        }
 
         const currentY = window.scrollY;
         const delta = currentY - lastScrollY;
+
+        if (!isProgrammaticScroll) {
+          const savingsSec = document.getElementById('section-savings');
+          if (savingsSec && !savingsSec.classList.contains('section-is-hidden')) {
+            const rect = savingsSec.getBoundingClientRect();
+            const inSavings = rect.top <= window.innerHeight * 0.45 && rect.bottom >= 120;
+            const desiredDock = inSavings ? 'savings' : 'overview';
+            if (activeDockKey !== desiredDock && (activeDockKey === 'overview' || activeDockKey === 'savings')) {
+              setActiveDockTab(desiredDock);
+            }
+          }
+        }
 
         if (Math.abs(delta) > 4) {
           scrollDirection = delta > 0 ? 'down' : 'up';
@@ -4687,14 +4806,18 @@
         });
 
         const totalSunkFund = state.goals.reduce((sum, g) => sum + (Number(g.saved) || 0), 0);
+        const activeGoalIds = new Set(state.goals.map((g) => g.id));
         let curSaved = 0;
         let prevSaved = 0;
         (state.savingsEntries || []).forEach((entry) => {
+          if (entry.goalId && !activeGoalIds.has(entry.goalId)) return;
           const amt = Number(entry.amount) || 0;
           const ym = (entry.date || '').slice(0, 7);
           if (ym === state.selectedMonth) curSaved += amt;
           if (ym === prevMonth) prevSaved += amt;
         });
+        curSaved = Math.min(totalSunkFund, Math.max(0, curSaved));
+        prevSaved = Math.min(totalSunkFund, Math.max(0, prevSaved));
 
         const totalPlannedIncome = state.categories
           .filter((cat) => cat.type === 'income')
@@ -4705,7 +4828,8 @@
           .reduce((sum, cat) => sum + (Number(cat.planned) || 0), 0);
 
         const monthlySunkAdded = Math.max(0, curSaved);
-        const committedTotal = monthlySunkAdded + totalPlannedExpense;
+        const activeSunkForCheck = committedSunkScope === 'month' ? monthlySunkAdded : totalSunkFund;
+        const committedTotal = activeSunkForCheck + totalPlannedExpense;
 
         const netBalance = totalIncomeAll - totalExpenseAll - totalSunkFund;
         const balEl = document.getElementById('totalBalanceDisplay');
@@ -4746,6 +4870,7 @@
         const sunkSubEl = document.getElementById('sunkFundMonthlySub');
         const sunkSharePill = document.getElementById('sunkFundSharePill');
         const committedCardEl = document.getElementById('committedSalaryCard');
+        const committedLabelEl = document.getElementById('committedCardLabel');
         const committedTotalEl = document.getElementById('committedTotalDisplay');
         const committedBreakdownEl = document.getElementById('committedBreakdownSub');
         const committedBadgeEl = document.getElementById('committedStatusBadge');
@@ -4761,8 +4886,12 @@
         if (incSub) incSub.textContent = `vs last mo: ${incDiff >= 0 ? '+' : '-'}${formatShortMAD(Math.abs(incDiff))} MAD`;
         if (expSub) expSub.textContent = `vs last mo: ${expDiff >= 0 ? '+' : '-'}${formatShortMAD(Math.abs(expDiff))} MAD`;
         if (sunkSubEl) sunkSubEl.textContent = `${curSaved >= 0 ? '+' : '-'}${formatShortMAD(Math.abs(curSaved))} MAD this month`;
+        if (committedLabelEl) {
+          committedLabelEl.textContent = committedSunkScope === 'month' ? 'Month Sunk + Planned' : 'All Sunk + Planned';
+        }
         if (committedBreakdownEl) {
-          committedBreakdownEl.textContent = `${formatShortMAD(monthlySunkAdded)} saved + ${formatShortMAD(totalPlannedExpense)} planned`;
+          const scopeWord = committedSunkScope === 'month' ? 'this mo' : 'sunk';
+          committedBreakdownEl.textContent = `${formatShortMAD(activeSunkForCheck)} ${scopeWord} + ${formatShortMAD(totalPlannedExpense)} planned · Tap to switch`;
         }
 
         const expPctOfInc = curIncome > 0 ? Math.round((curExpense / curIncome) * 100) : (curExpense > 0 ? 100 : 0);
@@ -4995,7 +5124,16 @@
             const slideInCls = lastRestoredBudgetId === cat.id ? ' sliding-in' : '';
 
             return `
-              <div class="gesture-card category-card${cardAlertCls}${slideInCls}" data-gesture-kind="budget" data-item-id="${escapeHtml(cat.id)}" style="animation-delay: ${Math.min(idx * 12, 80)}ms;">
+              <div class="gesture-card category-card has-right-delete${cardAlertCls}${slideInCls}" data-gesture-kind="budget" data-item-id="${escapeHtml(cat.id)}" style="animation-delay: ${Math.min(idx * 12, 80)}ms;">
+                <button type="button" class="gesture-delete-circle" data-gesture-delete="budget" data-item-id="${escapeHtml(cat.id)}" aria-label="Delete budget" title="Delete">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                  </svg>
+                </button>
                 <button type="button" class="gesture-edit-circle" data-gesture-edit="budget" data-item-id="${escapeHtml(cat.id)}" aria-label="Edit budget" title="Edit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 20h9"></path>
@@ -5047,81 +5185,87 @@
           if ((tx.date || '').slice(0, 7) !== state.selectedMonth) return;
           const amt = Number(tx.amount) || 0;
           if (amt <= 0) return;
-          const cid = tx.categoryId || 'uncategorized';
-          totalsByCat[cid] = (totalsByCat[cid] || 0) + amt;
+          const key = tx.categoryId || 'uncategorized';
+          totalsByCat[key] = (totalsByCat[key] || 0) + amt;
           totalExpense += amt;
         });
 
         if (totalExpense <= 0) {
+          selectedDonutCategoryId = null;
           container.innerHTML = `<div class="empty-state">No expenses recorded in ${escapeHtml(formatEnglishMonth(state.selectedMonth))} yet.</div>`;
           return;
         }
 
         const palette = ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899'];
-        const slices = Object.keys(totalsByCat)
-          .map((cid, idx) => {
+        const entries = Object.entries(totalsByCat)
+          .map(([cid, amount], i) => {
             const cat = catMap[cid];
-            const amount = totalsByCat[cid];
             return {
               id: cid,
-              name: cat ? `${cat.icon || ''} ${cat.name}`.trim() : 'Other Expense',
+              name: cat ? `${cat.icon || ''} ${cat.name}`.trim() : 'General Expense',
               amount,
               pct: Math.round((amount / totalExpense) * 100),
-              color: palette[idx % palette.length]
+              color: palette[i % palette.length]
             };
           })
           .sort((a, b) => b.amount - a.amount);
 
-        if (selectedDonutCategoryId && !slices.some((s) => s.id === selectedDonutCategoryId)) {
+        if (selectedDonutCategoryId && !entries.some((e) => e.id === selectedDonutCategoryId)) {
           selectedDonutCategoryId = null;
         }
 
-        const activeSlice = slices.find((s) => s.id === selectedDonutCategoryId) || null;
-        const centerLabel = activeSlice ? activeSlice.name : 'Total Spent';
-        const centerAmount = activeSlice ? `${formatShortMAD(activeSlice.amount)} MAD` : `${formatShortMAD(totalExpense)} MAD`;
-        const centerSub = activeSlice ? `${activeSlice.pct}% of spend` : `${slices.length} categories`;
+        const activeEntry = selectedDonutCategoryId
+          ? entries.find((e) => e.id === selectedDonutCategoryId)
+          : null;
 
         const radius = 56;
         const circumference = 2 * Math.PI * radius;
-        let offset = 0;
+        let cumulativeOffset = 0;
 
-        const circlesHtml = slices
-          .map((s) => {
-            const dash = (s.amount / totalExpense) * circumference;
-            const seg = `
+        const segmentsSvg = entries
+          .map((item) => {
+            const fraction = item.amount / totalExpense;
+            const dashLen = Math.max(0, fraction * circumference - (entries.length > 1 ? 2 : 0));
+            const dashOffset = -cumulativeOffset;
+            cumulativeOffset += fraction * circumference;
+            const isSelected = selectedDonutCategoryId === item.id;
+            const dimmed = selectedDonutCategoryId && !isSelected;
+
+            return `
               <circle
-                class="donut-segment${selectedDonutCategoryId === s.id ? ' active' : ''}"
-                data-donut-cat="${escapeHtml(s.id)}"
+                class="donut-segment${isSelected ? ' active' : ''}"
+                data-donut-cat="${escapeHtml(item.id)}"
                 cx="79"
                 cy="79"
                 r="${radius}"
                 fill="none"
-                stroke="${s.color}"
-                stroke-width="20"
-                stroke-dasharray="${dash.toFixed(2)} ${circumference.toFixed(2)}"
-                stroke-dashoffset="${(-offset).toFixed(2)}"
+                stroke="${item.color}"
+                stroke-width="${isSelected ? 24 : 20}"
+                stroke-dasharray="${dashLen.toFixed(2)} ${circumference.toFixed(2)}"
+                stroke-dashoffset="${dashOffset.toFixed(2)}"
+                stroke-linecap="round"
+                style="opacity: ${dimmed ? 0.35 : 1};"
               />
             `;
-            offset += dash;
-            return seg;
           })
           .join('');
 
-        const legendHtml = slices
-          .map(
-            (s) => `
-              <div class="donut-legend-row${selectedDonutCategoryId === s.id ? ' active' : ''}" data-donut-cat="${escapeHtml(s.id)}">
+        const legendHtml = entries
+          .map((item) => {
+            const isSelected = selectedDonutCategoryId === item.id;
+            return `
+              <div class="donut-legend-row${isSelected ? ' active' : ''}" data-donut-cat="${escapeHtml(item.id)}">
                 <div class="donut-legend-left">
-                  <span class="donut-color-dot" style="background: ${s.color};"></span>
-                  <span class="donut-legend-name">${escapeHtml(s.name)}</span>
+                  <span class="donut-color-dot" style="background: ${item.color};"></span>
+                  <span class="donut-legend-name">${escapeHtml(item.name)}</span>
                 </div>
                 <div class="donut-legend-right">
-                  <span>${formatShortMAD(s.amount)} MAD</span>
-                  <span class="donut-legend-pct">${s.pct}%</span>
+                  <span>${formatShortMAD(item.amount)} MAD</span>
+                  <span class="donut-legend-pct">${item.pct}%</span>
                 </div>
               </div>
-            `
-          )
+            `;
+          })
           .join('');
 
         container.innerHTML = `
@@ -5129,12 +5273,13 @@
             <div class="donut-layout">
               <div class="donut-svg-wrap">
                 <svg class="donut-svg" viewBox="0 0 158 158" aria-label="Expense breakdown donut chart">
-                  ${circlesHtml}
+                  <circle cx="79" cy="79" r="${radius}" fill="none" stroke="var(--bg-input)" stroke-width="20" />
+                  ${segmentsSvg}
                 </svg>
                 <div class="donut-center-readout">
-                  <div class="donut-center-label">${escapeHtml(centerLabel)}</div>
-                  <div class="donut-center-amount">${escapeHtml(centerAmount)}</div>
-                  <div class="donut-center-sub">${escapeHtml(centerSub)}</div>
+                  <span class="donut-center-label">${escapeHtml(activeEntry ? activeEntry.name : 'Total Spent')}</span>
+                  <span class="donut-center-amount">${formatShortMAD(activeEntry ? activeEntry.amount : totalExpense)} MAD</span>
+                  <span class="donut-center-sub">${activeEntry ? `${activeEntry.pct}% of total` : `${entries.length} categories`}</span>
                 </div>
               </div>
               <div class="donut-legend">${legendHtml}</div>
@@ -5148,32 +5293,37 @@
         if (!container) return;
 
         if (!state.goals.length) {
-          container.innerHTML = `<div class="empty-state">No savings goals yet. Tap <strong>+ New Goal</strong> to start building your Sunk Fund!</div>`;
+          container.innerHTML = `<div class="empty-state">No savings goals yet. Tap <strong>+ New Goal</strong> to build your Sunk Fund!</div>`;
           return;
         }
 
         const now = new Date();
-
         container.innerHTML = state.goals
           .map((goal, idx) => {
             const saved = Number(goal.saved) || 0;
             const target = Math.max(1, Number(goal.target) || 1);
             const pct = Math.min(100, Math.round((saved / target) * 100));
             const remaining = Math.max(0, target - saved);
+            const isComplete = saved >= target;
 
-            let paceText = 'Goal reached!';
-            if (remaining > 0 && goal.deadline) {
-              const dl = new Date(goal.deadline + 'T00:00:00');
-              const monthsLeft = Math.max(1, (dl.getFullYear() - now.getFullYear()) * 12 + (dl.getMonth() - now.getMonth()));
-              const perMonth = Math.ceil(remaining / monthsLeft);
-              paceText = `Save ~${formatShortMAD(perMonth)} MAD/mo (${monthsLeft} mo left)`;
+            let paceText = isComplete ? '🎉 Goal reached!' : `${formatShortMAD(remaining)} MAD left to target`;
+            if (!isComplete && goal.deadline) {
+              const targetDate = new Date(goal.deadline + 'T00:00:00');
+              if (!Number.isNaN(targetDate.getTime())) {
+                const monthsLeft = Math.max(
+                  1,
+                  (targetDate.getFullYear() - now.getFullYear()) * 12 + (targetDate.getMonth() - now.getMonth())
+                );
+                const perMonth = Math.ceil(remaining / monthsLeft);
+                paceText = `Pace: ~${formatShortMAD(perMonth)} MAD / mo (${monthsLeft} mo left)`;
+              }
             }
 
             const slideInCls = lastRestoredGoalId === goal.id ? ' sliding-in' : '';
 
             return `
               <div class="gesture-card${slideInCls}" data-gesture-kind="goal" data-item-id="${escapeHtml(goal.id)}" style="animation-delay: ${Math.min(idx * 12, 80)}ms;">
-                <button type="button" class="gesture-edit-circle" data-gesture-edit="goal" data-item-id="${escapeHtml(goal.id)}" aria-label="Edit goal" title="Edit">
+                <button type="button" class="gesture-edit-circle" data-gesture-edit="goal" data-item-id="${escapeHtml(goal.id)}" aria-label="Edit savings goal" title="Edit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 20h9"></path>
                     <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
@@ -5189,21 +5339,21 @@
                           <p class="goal-deadline">Target: ${escapeHtml(formatDisplayDate(goal.deadline))}</p>
                         </div>
                       </div>
-                      <span class="remaining-pill ${pct >= 100 ? 'ok' : 'warn'}">${pct}%</span>
+                      <span class="remaining-pill ${isComplete ? 'ok' : 'warn'}">${pct}%</span>
                     </div>
 
                     <div class="goal-stats">
                       <span>${formatShortMAD(saved)} MAD saved</span>
-                      <span>${formatShortMAD(target)} MAD</span>
+                      <span>Goal: ${formatShortMAD(target)} MAD</span>
                     </div>
 
                     <div class="progress-track">
-                      <div class="progress-fill" style="width: ${pct}%; background: linear-gradient(90deg, #f59e0b, #10b981);"></div>
+                      <div class="progress-fill" style="width: ${pct}%; background: ${isComplete ? 'linear-gradient(90deg, #10b981, #059669)' : 'linear-gradient(90deg, #f59e0b, #d97706)'};"></div>
                     </div>
 
                     <div class="goal-pace-bar">
                       <span>${escapeHtml(paceText)}</span>
-                      <span>${formatShortMAD(remaining)} MAD left</span>
+                      <span>Slide ← edit · Hold to delete</span>
                     </div>
 
                     <div class="goal-actions">
@@ -5223,14 +5373,14 @@
       }
 
       /* =====================================================================
-         60FPS SLIDE-TO-EDIT & 1-SECOND HOLD-TO-DELETE GESTURE CONTROLLER
+         60FPS SLIDE-TO-EDIT / DELETE & REORDER GESTURE CONTROLLER
          ===================================================================== */
       let activeGesture = null;
 
       function closeOpenGestureCard(exceptCard = null) {
-        document.querySelectorAll('.gesture-card.is-open, .gesture-card.is-peeking').forEach((card) => {
+        document.querySelectorAll('.gesture-card.is-open, .gesture-card.is-open-right, .gesture-card.is-peeking, .gesture-card.is-peeking-right').forEach((card) => {
           if (card === exceptCard) return;
-          card.classList.remove('is-open', 'is-peeking', 'is-dragging');
+          card.classList.remove('is-open', 'is-open-right', 'is-peeking', 'is-peeking-right', 'is-dragging');
           const track = card.querySelector('.gesture-track');
           if (track) track.style.transform = '';
         });
@@ -5240,56 +5390,19 @@
         if (!activeGesture) return;
         if (activeGesture.holdIntentTimer) clearTimeout(activeGesture.holdIntentTimer);
         if (activeGesture.holdDeleteTimer) clearTimeout(activeGesture.holdDeleteTimer);
-        const { card, track, wasOpen } = activeGesture;
+        const { card, track, wasOpenLeft, wasOpenRight, isReordering } = activeGesture;
         if (card) {
-          card.classList.remove('is-dragging', 'is-holding', 'is-peeking');
+          card.classList.remove('is-dragging', 'is-holding', 'is-peeking', 'is-peeking-right', 'is-reordering');
+          card.style.transform = '';
           if (track) {
-            track.style.transform = wasOpen ? 'translate3d(-74px, 0, 0)' : '';
+            if (wasOpenLeft) track.style.transform = 'translate3d(-74px, 0, 0)';
+            else if (wasOpenRight) track.style.transform = 'translate3d(74px, 0, 0)';
+            else track.style.transform = '';
           }
         }
         activeGesture = null;
-      }
-
-      function handleDeleteByKind(kind, itemId) {
-        if (kind === 'tx') {
-          const idx = state.transactions.findIndex((t) => t.id === itemId);
-          if (idx === -1) return;
-          const removed = state.transactions[idx];
-          state.transactions.splice(idx, 1);
-          renderAll();
-          saveState();
-          showToast(`Deleted "${removed.title}"`, () => {
-            lastRestoredTxId = removed.id;
-            state.transactions.splice(Math.min(idx, state.transactions.length), 0, removed);
-            renderAll();
-            saveState();
-          });
-        } else if (kind === 'budget') {
-          const idx = state.categories.findIndex((c) => c.id === itemId);
-          if (idx === -1) return;
-          const removed = state.categories[idx];
-          state.categories.splice(idx, 1);
-          renderAll();
-          saveState();
-          showToast(`Deleted "${removed.name}"`, () => {
-            lastRestoredBudgetId = removed.id;
-            state.categories.splice(Math.min(idx, state.categories.length), 0, removed);
-            renderAll();
-            saveState();
-          });
-        } else if (kind === 'goal') {
-          const idx = state.goals.findIndex((g) => g.id === itemId);
-          if (idx === -1) return;
-          const removed = state.goals[idx];
-          state.goals.splice(idx, 1);
-          renderAll();
-          saveState();
-          showToast(`Deleted "${removed.name}"`, () => {
-            lastRestoredGoalId = removed.id;
-            state.goals.splice(Math.min(idx, state.goals.length), 0, removed);
-            renderAll();
-            saveState();
-          });
+        if (isReordering) {
+          renderProvisions();
         }
       }
 
@@ -5304,6 +5417,56 @@
         } else if (kind === 'goal') {
           const goal = state.goals.find((g) => g.id === itemId);
           if (goal) openGoalModal(goal);
+        }
+      }
+
+      function handleDeleteByKind(kind, itemId) {
+        closeOpenGestureCard(null);
+
+        if (kind === 'tx') {
+          const idx = state.transactions.findIndex((t) => t.id === itemId);
+          if (idx === -1) return;
+          const [removed] = state.transactions.splice(idx, 1);
+          renderAll();
+          saveState();
+          showToast(`Deleted "${removed.title}"`, () => {
+            lastRestoredTxId = removed.id;
+            state.transactions.splice(Math.min(idx, state.transactions.length), 0, removed);
+            renderAll();
+            saveState();
+            showToast('Transaction restored');
+          });
+        } else if (kind === 'budget') {
+          const idx = state.categories.findIndex((c) => c.id === itemId);
+          if (idx === -1) return;
+          const [removed] = state.categories.splice(idx, 1);
+          renderAll();
+          saveState();
+          showToast(`Deleted budget "${removed.name}"`, () => {
+            lastRestoredBudgetId = removed.id;
+            state.categories.splice(Math.min(idx, state.categories.length), 0, removed);
+            renderAll();
+            saveState();
+            showToast('Budget restored');
+          });
+        } else if (kind === 'goal') {
+          const idx = state.goals.findIndex((g) => g.id === itemId);
+          if (idx === -1) return;
+          const [removed] = state.goals.splice(idx, 1);
+          const removedEntries = (state.savingsEntries || []).filter((e) => e.goalId === itemId);
+          state.savingsEntries = (state.savingsEntries || []).filter((e) => e.goalId !== itemId);
+          renderAll();
+          saveState();
+          showToast(`Deleted goal "${removed.name}"`, () => {
+            lastRestoredGoalId = removed.id;
+            state.goals.splice(Math.min(idx, state.goals.length), 0, removed);
+            if (removedEntries.length) {
+              state.savingsEntries = (state.savingsEntries || []).concat(removedEntries);
+            }
+            renderAll();
+            saveState();
+            showToast('Savings goal restored');
+          });
         }
       }
 
@@ -5340,7 +5503,8 @@
 
       document.addEventListener('pointerdown', (e) => {
         const editBtn = e.target.closest('[data-gesture-edit]');
-        if (editBtn) return;
+        const delBtn = e.target.closest('[data-gesture-delete]');
+        if (editBtn || delBtn) return;
 
         if (e.target.closest('button, input, select, textarea, a')) return;
 
@@ -5354,9 +5518,11 @@
         const track = card.querySelector('.gesture-track');
         if (!track) return;
 
-        const wasOpen = card.classList.contains('is-open');
+        const wasOpenLeft = card.classList.contains('is-open');
+        const wasOpenRight = card.classList.contains('is-open-right');
         const kind = card.dataset.gestureKind;
         const itemId = card.dataset.itemId;
+        const allowRightDelete = card.classList.contains('has-right-delete');
 
         const gesture = {
           card,
@@ -5366,30 +5532,90 @@
           pointerId: e.pointerId,
           startX: e.clientX,
           startY: e.clientY,
-          currentDx: wasOpen ? -74 : 0,
-          wasOpen,
+          lastY: e.clientY,
+          currentDx: wasOpenLeft ? -74 : (wasOpenRight ? 74 : 0),
+          wasOpenLeft,
+          wasOpenRight,
+          allowRightDelete,
           isHorizontal: false,
+          isReordering: false,
+          reorderChanged: false,
           moved: false,
           holdIntentTimer: null,
           holdDeleteTimer: null
         };
 
-        gesture.holdIntentTimer = setTimeout(() => {
-          if (!activeGesture || activeGesture !== gesture || gesture.isHorizontal || gesture.moved) return;
+        if (kind === 'budget') {
           card.classList.add('is-holding');
-          gesture.holdDeleteTimer = setTimeout(() => {
-            if (!activeGesture || activeGesture !== gesture) return;
-            activeGesture = null;
-            card.classList.remove('is-holding');
-            promptDeleteConfirmation(kind, itemId);
-          }, 840);
-        }, 160);
+          gesture.holdIntentTimer = setTimeout(() => {
+            if (!activeGesture || activeGesture !== gesture || gesture.isHorizontal || gesture.moved) return;
+            gesture.isReordering = true;
+            gesture.lastY = gesture.startY;
+            card.classList.remove('is-open', 'is-open-right', 'is-peeking', 'is-peeking-right', 'is-holding');
+            track.style.transform = '';
+            card.classList.add('is-reordering');
+            try { card.setPointerCapture(gesture.pointerId); } catch (err) {}
+            if (navigator.vibrate) {
+              try { navigator.vibrate(25); } catch (err) {}
+            }
+            showToast('Drag up or down to reorder budget');
+          }, 320);
+        } else {
+          gesture.holdIntentTimer = setTimeout(() => {
+            if (!activeGesture || activeGesture !== gesture || gesture.isHorizontal || gesture.moved) return;
+            card.classList.add('is-holding');
+            gesture.holdDeleteTimer = setTimeout(() => {
+              if (!activeGesture || activeGesture !== gesture) return;
+              activeGesture = null;
+              card.classList.remove('is-holding');
+              promptDeleteConfirmation(kind, itemId);
+            }, 840);
+          }, 160);
+        }
 
         activeGesture = gesture;
       });
 
+      document.addEventListener('touchmove', (e) => {
+        if (activeGesture && activeGesture.isReordering && e.cancelable) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
       document.addEventListener('pointermove', (e) => {
         if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
+
+        if (activeGesture.isReordering) {
+          if (e.cancelable) e.preventDefault();
+          const dragDy = e.clientY - activeGesture.lastY;
+          activeGesture.card.style.transform = `translate3d(0, ${dragDy.toFixed(1)}px, 0) scale(1.025)`;
+
+          const listContainer = document.getElementById('categoryListContainer');
+          if (listContainer) {
+            const siblings = Array.from(listContainer.querySelectorAll('.category-card'));
+            const currentIdx = siblings.indexOf(activeGesture.card);
+            for (let i = 0; i < siblings.length; i++) {
+              const sib = siblings[i];
+              if (sib === activeGesture.card) continue;
+              const rect = sib.getBoundingClientRect();
+              const midY = rect.top + rect.height / 2;
+              if (i < currentIdx && e.clientY < midY) {
+                listContainer.insertBefore(activeGesture.card, sib);
+                activeGesture.lastY = e.clientY;
+                activeGesture.card.style.transform = 'translate3d(0, 0, 0) scale(1.025)';
+                activeGesture.reorderChanged = true;
+                break;
+              } else if (i > currentIdx && e.clientY > midY) {
+                listContainer.insertBefore(activeGesture.card, sib.nextSibling);
+                activeGesture.lastY = e.clientY;
+                activeGesture.card.style.transform = 'translate3d(0, 0, 0) scale(1.025)';
+                activeGesture.reorderChanged = true;
+                break;
+              }
+            }
+          }
+          return;
+        }
 
         const dx = e.clientX - activeGesture.startX;
         const dy = e.clientY - activeGesture.startY;
@@ -5420,31 +5646,62 @@
         }
 
         if (activeGesture.isHorizontal) {
-          const base = activeGesture.wasOpen ? -74 : 0;
+          const base = activeGesture.wasOpenLeft ? -74 : (activeGesture.wasOpenRight ? 74 : 0);
+          const maxLeft = -92;
+          const maxRight = activeGesture.allowRightDelete ? 92 : 0;
           let targetX = base + dx;
-          if (targetX > 0) targetX = targetX * 0.2;
-          if (targetX < -92) targetX = -92 - (-92 - targetX) * 0.25;
+          if (targetX > maxRight) {
+            targetX = maxRight + (targetX - maxRight) * 0.2;
+          }
+          if (targetX < maxLeft) {
+            targetX = maxLeft - (maxLeft - targetX) * 0.25;
+          }
           activeGesture.currentDx = targetX;
           activeGesture.track.style.transform = `translate3d(${targetX.toFixed(1)}px, 0, 0)`;
           activeGesture.card.classList.toggle('is-peeking', targetX < -16);
+          activeGesture.card.classList.toggle('is-peeking-right', activeGesture.allowRightDelete && targetX > 16);
         }
-      }, { passive: true });
+      }, { passive: false });
 
       function finishPointerGesture(e) {
         if (!activeGesture || e.pointerId !== activeGesture.pointerId) return;
         const g = activeGesture;
         activeGesture = null;
 
+        try { g.card.releasePointerCapture(g.pointerId); } catch (err) {}
         if (g.holdIntentTimer) clearTimeout(g.holdIntentTimer);
         if (g.holdDeleteTimer) clearTimeout(g.holdDeleteTimer);
-        g.card.classList.remove('is-dragging', 'is-holding', 'is-peeking');
+        g.card.classList.remove('is-dragging', 'is-holding', 'is-peeking', 'is-peeking-right', 'is-reordering');
+        g.card.style.transform = '';
+
+        if (g.isReordering) {
+          const listContainer = document.getElementById('categoryListContainer');
+          if (listContainer && g.reorderChanged) {
+            const orderedIds = Array.from(listContainer.querySelectorAll('.category-card')).map((el) => el.dataset.itemId);
+            const catMap = {};
+            state.categories.forEach((c) => { catMap[c.id] = c; });
+            const reordered = orderedIds.map((id) => catMap[id]).filter(Boolean);
+            state.categories.forEach((c) => {
+              if (!orderedIds.includes(c.id)) reordered.push(c);
+            });
+            state.categories = reordered;
+            renderProvisions();
+            saveState();
+            showToast('Budget order saved');
+          } else {
+            renderProvisions();
+          }
+          return;
+        }
 
         if (g.isHorizontal) {
-          const shouldOpen = g.currentDx <= -28;
-          g.card.classList.toggle('is-open', shouldOpen);
+          const shouldOpenLeft = g.currentDx <= -28;
+          const shouldOpenRight = g.allowRightDelete && g.currentDx >= 28;
+          g.card.classList.toggle('is-open', shouldOpenLeft);
+          g.card.classList.toggle('is-open-right', shouldOpenRight);
           g.track.style.transform = '';
-        } else if (!g.moved && g.wasOpen) {
-          g.card.classList.remove('is-open');
+        } else if (!g.moved && (g.wasOpenLeft || g.wasOpenRight)) {
+          g.card.classList.remove('is-open', 'is-open-right');
           g.track.style.transform = '';
         }
       }
@@ -5484,6 +5741,7 @@
         } else if (dockKey === 'savings') {
           const sec = document.getElementById('section-savings');
           if (sec) {
+            sec.classList.remove('section-is-hidden');
             isProgrammaticScroll = true;
             sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
             setTimeout(() => { isProgrammaticScroll = false; }, 550);
@@ -5597,6 +5855,15 @@
         page.classList.remove('open');
         page.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('entry-page-active');
+
+        const calcBox = document.getElementById('entryMiniCalc');
+        const toggleBtn = document.getElementById('toggleMiniCalcBtn');
+        if (calcBox) calcBox.classList.remove('open');
+        if (toggleBtn) {
+          toggleBtn.classList.remove('active');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+
         setActiveDockTab('overview');
         if (dockWrapperEl) dockWrapperEl.classList.remove('dock-hidden');
       }
@@ -6125,7 +6392,7 @@
         const { kind, itemId } = pendingDeleteTarget;
         pendingDeleteTarget = null;
         closeModal('deleteConfirmModal');
-        const card = document.querySelector(`.gesture-card[data-gesture-kind="${CSS.escape(kind)}"][data-item-id="${CSS.escape(itemId)}"]`);
+        const card = document.querySelector(`.gesture-card[data-gesture-kind="${escapeSelectorAttr(kind)}"][data-item-id="${escapeSelectorAttr(itemId)}"]`);
         if (card) {
           card.classList.add('sliding-out');
           setTimeout(() => handleDeleteByKind(kind, itemId), 180);
@@ -6214,6 +6481,13 @@
           return;
         }
 
+        const gestureDeleteBtn = e.target.closest('[data-gesture-delete]');
+        if (gestureDeleteBtn) {
+          closeOpenGestureCard(null);
+          promptDeleteConfirmation(gestureDeleteBtn.dataset.gestureDelete, gestureDeleteBtn.dataset.itemId);
+          return;
+        }
+
         const goalAddBtn = e.target.closest('[data-goal-add]');
         if (goalAddBtn) {
           addAmountToGoal(goalAddBtn.dataset.goalAdd, Number(goalAddBtn.dataset.addAmt));
@@ -6231,6 +6505,13 @@
           const cid = donutTarget.dataset.donutCat;
           selectedDonutCategoryId = selectedDonutCategoryId === cid ? null : cid;
           renderExpenseDonutChart();
+          return;
+        }
+
+        const committedCard = e.target.closest('#committedSalaryCard');
+        if (committedCard) {
+          committedSunkScope = committedSunkScope === 'all' ? 'month' : 'all';
+          renderMetricsAndBalance();
         }
       });
 
@@ -6655,6 +6936,12 @@
       });
 
       window.addEventListener('resize', positionDockSlider);
+      window.addEventListener('online', () => {
+        syncNowWithCloud(true);
+      });
+      window.addEventListener('offline', () => {
+        updateSavedIndicator('Offline · Saved on device', 'syncing');
+      });
 
       /* Boot Sequence */
       renderProfileUI();
@@ -6665,4 +6952,3 @@
   </script>
 </body>
 </html>
-```
