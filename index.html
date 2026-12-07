@@ -318,6 +318,12 @@
       max-width: 680px;
       margin: 0 auto;
       padding-bottom: 106px;
+      transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.laptop-mode .app-shell {
+      max-width: 1220px;
+      padding: 18px 24px 110px;
     }
 
     .hero-panel {
@@ -327,6 +333,84 @@
         radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.14), transparent 48%),
         var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
+      transition: border-radius 0.3s ease, padding 0.3s ease;
+    }
+
+    html.laptop-mode .hero-panel {
+      border-radius: 30px;
+      border: 1px solid var(--border-subtle);
+      padding: 24px 32px 30px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    html.laptop-mode .main-sheet {
+      margin-top: 0;
+      border-radius: 30px;
+      border: 1px solid var(--border-subtle);
+      padding: 24px 28px 32px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+      box-shadow: var(--shadow-card);
+    }
+
+    html.laptop-mode .sheet-handle {
+      display: none;
+    }
+
+    html.laptop-mode .layout-banner {
+      grid-column: 1 / -1;
+    }
+
+    html.laptop-mode #section-transactions {
+      grid-column: 1 / -1;
+    }
+
+    html.laptop-mode #section-savings {
+      grid-column: 1 / -1;
+    }
+
+    html.laptop-mode #section-provisions,
+    html.laptop-mode #sec-donut {
+      min-width: 0;
+    }
+
+    html.laptop-mode .donut-layout {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @media (min-width: 1120px) {
+      html.laptop-mode .donut-layout {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    html.laptop-mode .dock-wrapper {
+      bottom: 72px;
+    }
+
+    html.laptop-mode .app-shell {
+      padding-bottom: 148px;
+    }
+
+    html.laptop-mode .summary-strip.three-up {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    html.laptop-mode .tx-list,
+    html.laptop-mode .goals-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    html.laptop-mode .empty-state {
+      grid-column: 1 / -1;
     }
 
     .top-bar {
@@ -336,14 +420,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       animation: heroEntranceUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .user-identity {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
 
@@ -351,8 +435,10 @@
       width: 44px;
       height: 44px;
       border-radius: 15px;
+      border: 1.5px solid rgba(147, 197, 253, 0.42);
       background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
       color: #ffffff;
+      font-family: inherit;
       font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -361,31 +447,27 @@
       justify-content: center;
       flex-shrink: 0;
       cursor: pointer;
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      padding: 0;
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      touch-action: manipulation;
+      box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.36);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
     }
 
     .avatar-badge:hover {
-      transform: scale(1.04);
-      box-shadow: var(--shadow-glow-royal);
+      transform: scale(1.06);
+      box-shadow: 0 10px 22px -4px rgba(37, 99, 235, 0.48);
     }
 
     .avatar-badge:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
     .greeting-block {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
       min-width: 0;
     }
 
     .greeting-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -398,6 +480,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      margin-top: 2px;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
@@ -407,30 +490,61 @@
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: var(--emerald-bright);
-      box-shadow: 0 0 0 3px var(--emerald-soft);
+      background-color: var(--emerald-bright);
       flex-shrink: 0;
-      transition: background-color 0.25s ease, box-shadow 0.25s ease;
-      animation: subtlePulseGlow 2.4s ease-in-out infinite;
+      animation: subtlePulseGlow 2.4s infinite;
     }
 
     .sync-dot.syncing {
-      background: var(--amber-bright);
-      box-shadow: 0 0 0 3px var(--amber-soft);
-      animation: none;
+      background-color: var(--amber-bright);
     }
 
     .sync-dot.error {
-      background: var(--rose-bright);
-      box-shadow: 0 0 0 3px var(--rose-soft);
-      animation: none;
+      background-color: var(--rose-bright);
     }
 
     .top-actions {
+      position: relative;
+      z-index: 45;
       display: flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+    }
+
+    .view-mode-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .view-mode-btn:hover {
+      background: var(--royal-soft);
+      border-color: var(--royal-border);
+      color: var(--royal);
+    }
+
+    .view-mode-btn:active {
+      transform: scale(0.94);
+    }
+
+    html.laptop-mode .view-mode-btn {
+      background: var(--royal-soft);
+      border-color: var(--royal-border);
+      color: var(--royal);
     }
 
     .icon-circle-btn {
@@ -443,8 +557,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
@@ -452,9 +564,8 @@
     }
 
     .icon-circle-btn:hover {
+      border-color: var(--royal-bright);
       background: var(--royal-soft);
-      border-color: var(--royal-border);
-      color: var(--royal);
     }
 
     .icon-circle-btn:active {
@@ -2921,6 +3032,14 @@
         </div>
 
         <div class="top-actions">
+          <button type="button" class="view-mode-btn" id="viewModeToggleBtn" aria-label="Switch between Mobile and Laptop Mode" title="Switch between Mobile and Laptop Mode">
+            <svg id="viewModeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="2" y1="20" x2="22" y2="20"></line>
+            </svg>
+            <span id="viewModeLabel">Laptop</span>
+          </button>
+
           <button type="button" class="icon-circle-btn" id="manualSyncBtn" aria-label="Sync Now" title="Sync Now">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline>
@@ -3713,6 +3832,7 @@
       const CUSTOM_SPACE_KEY = 'sr_cashflow_custom_space_v1';
       const THEME_KEY = 'sr_cashflow_mad_theme_v1';
       const CARD_ANIM_KEY = 'sr_cashflow_card_anim_v1';
+      const VIEW_MODE_KEY = 'sr_cashflow_view_mode_v1';
       const BUILTIN_SPACE_ID = 'mohammed-jouri-home';
       const BUILTIN_FIREBASE_CONFIG = {
         apiKey: "AIzaSyAhG3pCL4Q52AP95aUYQZCL4482MRU616g",
@@ -5970,42 +6090,98 @@
         safeLocalSet(THEME_KEY, dark ? 'dark' : 'light');
       }
 
-      /* =====================================================================
-         EXPORT REPORTS (CSV & PRINTABLE PDF STATEMENT)
-         ===================================================================== */
+      function applyViewMode(mode) {
+        const isLaptop = mode === 'laptop';
+        document.documentElement.classList.toggle('laptop-mode', isLaptop);
+        safeLocalSet(VIEW_MODE_KEY, isLaptop ? 'laptop' : 'mobile');
+
+        const labelEl = document.getElementById('viewModeLabel');
+        const iconEl = document.getElementById('viewModeIcon');
+        if (labelEl) {
+          labelEl.textContent = isLaptop ? 'Mobile' : 'Laptop';
+        }
+        if (iconEl) {
+          iconEl.innerHTML = isLaptop
+            ? '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>'
+            : '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line>';
+        }
+        requestAnimationFrame(positionDockSlider);
+      }
+
       function downloadCsvReport() {
         const ym = state.selectedMonth;
+        const pid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
+        const profileName = (profilesMeta[pid] || getDefaultProfileMeta()[pid]).name;
         const catMap = {};
-        state.categories.forEach((c) => { catMap[c.id] = c.name; });
+        state.categories.forEach((c) => { catMap[c.id] = c; });
 
-        const rows = [
-          ['Date', 'Type', 'Title', 'Category', 'Amount (MAD)']
-        ];
-        state.transactions
+        const monthTxs = state.transactions
           .filter((tx) => (tx.date || '').slice(0, 7) === ym)
-          .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-          .forEach((tx) => {
-            rows.push([
-              tx.date,
-              tx.type.toUpperCase(),
-              `"${String(tx.title || '').replace(/"/g, '""')}"`,
-              `"${String(catMap[tx.categoryId] || 'General').replace(/"/g, '""')}"`,
-              (tx.type === 'income' ? '' : '-') + Number(tx.amount || 0).toFixed(2)
-            ]);
-          });
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-        const csvContent = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
+        let inc = 0;
+        let exp = 0;
+        const actualByCat = {};
+        monthTxs.forEach((tx) => {
+          const amt = Number(tx.amount) || 0;
+          actualByCat[tx.categoryId] = (actualByCat[tx.categoryId] || 0) + amt;
+          if (tx.type === 'income') inc += amt;
+          else exp += amt;
+        });
+
+        const totalSunk = state.goals.reduce((s, g) => s + (Number(g.saved) || 0), 0);
+        const monthSaved = (state.savingsEntries || [])
+          .filter((e) => (e.date || '').slice(0, 7) === ym)
+          .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const plannedExp = state.categories
+          .filter((c) => c.type !== 'income')
+          .reduce((s, c) => s + (Number(c.planned) || 0), 0);
+
+        const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = [
+          ['S&R Monthly Cashflow Statement (MAD)'],
+          ['Account', profileName, 'Period', formatEnglishMonth(ym)],
+          [],
+          ['SUMMARY', 'Amount (MAD)'],
+          ['Monthly Income', inc.toFixed(2)],
+          ['Monthly Expense', exp.toFixed(2)],
+          ['Sunk Fund (All-Time)', totalSunk.toFixed(2)],
+          ['Sunk Added This Month', monthSaved.toFixed(2)],
+          ['Planned Expense Total', plannedExp.toFixed(2)],
+          [],
+          ['TRANSACTIONS', 'Date', 'Title', 'Category', 'Type', 'Amount (MAD)'],
+          ...monthTxs.map((tx) => [
+            '',
+            tx.date,
+            tx.title,
+            catMap[tx.categoryId]?.name || 'General',
+            tx.type === 'income' ? 'Income' : 'Expense',
+            (tx.type === 'income' ? tx.amount : -tx.amount).toFixed(2)
+          ]),
+          [],
+          ['MONTHLY BUDGETS', 'Category', 'Flow', 'Actual (MAD)', 'Planned (MAD)'],
+          ...state.categories.map((c) => [
+            '',
+            c.name,
+            c.type === 'income' ? 'Income' : 'Expense',
+            (actualByCat[c.id] || 0).toFixed(2),
+            (Number(c.planned) || 0).toFixed(2)
+          ])
+        ];
+
+        const csvContent = '\uFEFF' + rows.map((r) => r.map(csvEscape).join(',')).join('\r\n');
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `SR_Cashflow_${ym}.csv`;
+        a.download = `SR_Statement_${profileName}_${ym}.csv`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
+
         closeModal('exportReportModal');
-        showToast(`Downloaded SR_Cashflow_${ym}.csv`);
+        showToast('Excel CSV report downloaded');
       }
 
       function openPdfStatementPreview() {
@@ -6125,6 +6301,9 @@
          ===================================================================== */
       applyTheme(safeLocalGet(THEME_KEY) === 'dark');
       applyCardAnimationMode(safeLocalGet(CARD_ANIM_KEY) || 'subtle');
+      applyViewMode(safeLocalGet(VIEW_MODE_KEY) || 'mobile');
+
+      const moreDropdown = document.getElementById('moreDropdown');
 
       /* Login Gate Events */
       document.querySelectorAll('[data-select-login]').forEach((btn) => {
@@ -6200,9 +6379,13 @@
         applyTheme(nextDark);
       });
 
-      const moreMenuBtn = document.getElementById('moreMenuBtn');
-      const moreDropdown = document.getElementById('moreDropdown');
-      moreMenuBtn?.addEventListener('click', (e) => {
+      document.getElementById('viewModeToggleBtn')?.addEventListener('click', () => {
+        const nextMode = document.documentElement.classList.contains('laptop-mode') ? 'mobile' : 'laptop';
+        applyViewMode(nextMode);
+        showToast(nextMode === 'laptop' ? 'Switched to Laptop Mode' : 'Switched to Mobile Mode');
+      });
+
+      document.getElementById('moreMenuBtn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         document.getElementById('monthDropdown')?.classList.remove('open');
         moreDropdown?.classList.toggle('open');
