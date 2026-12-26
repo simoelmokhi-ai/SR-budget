@@ -3831,6 +3831,12 @@
 
       function getDefaultSeedState(profileId = 'mohammed') {
         if (profileId === 'jouri') {
+          const cats = [
+            { id: 'cat-j-salary', name: 'Monthly Income', icon: '💼', type: 'income', planned: 14000 },
+            { id: 'cat-j-shopping', name: 'Shopping & Style', icon: '🛍️', type: 'expense', planned: 2500 },
+            { id: 'cat-j-wellness', name: 'Wellness & Care', icon: '🌸', type: 'expense', planned: 1500 },
+            { id: 'cat-j-dining', name: 'Cafes & Outings', icon: '☕', type: 'expense', planned: 1200 }
+          ];
           return {
             selectedMonth: '2026-11',
             filter: 'all',
@@ -3838,12 +3844,8 @@
             lastSavedAt: new Date().toISOString(),
             layoutOrder: ['transactions', 'provisions', 'donut', 'savings'],
             hiddenSections: [],
-            categories: [
-              { id: 'cat-j-salary', name: 'Monthly Income', icon: '💼', type: 'income', planned: 14000 },
-              { id: 'cat-j-shopping', name: 'Shopping & Style', icon: '🛍️', type: 'expense', planned: 2500 },
-              { id: 'cat-j-wellness', name: 'Wellness & Care', icon: '🌸', type: 'expense', planned: 1500 },
-              { id: 'cat-j-dining', name: 'Cafes & Outings', icon: '☕', type: 'expense', planned: 1200 }
-            ],
+            categories: cats,
+            categoriesByMonth: { '2026-11': cats.map((c) => Object.assign({}, c)) },
             transactions: [
               { id: 'tx-j-101', type: 'income', title: 'Monthly Income', categoryId: 'cat-j-salary', amount: 14000, date: '2026-11-25' },
               { id: 'tx-j-102', type: 'expense', title: 'Specialty Coffee & Brunch', categoryId: 'cat-j-dining', amount: 240, date: '2026-11-21' }
@@ -3855,6 +3857,14 @@
           };
         }
 
+        const defaultCats = [
+          { id: 'cat-salary', name: 'Monthly Salary', icon: '💼', type: 'income', planned: 18500 },
+          { id: 'cat-freelance', name: 'Consulting & Bonus', icon: '💻', type: 'income', planned: 3500 },
+          { id: 'cat-housing', name: 'Rent & Utilities', icon: '🏠', type: 'expense', planned: 4800 },
+          { id: 'cat-groceries', name: 'Groceries & Market', icon: '🛒', type: 'expense', planned: 2600 },
+          { id: 'cat-dining', name: 'Cafes & Dining', icon: '☕', type: 'expense', planned: 1200 },
+          { id: 'cat-transport', name: 'Fuel & Transport', icon: '⛽', type: 'expense', planned: 1100 }
+        ];
         return {
           selectedMonth: '2026-11',
           filter: 'all',
@@ -3862,14 +3872,11 @@
           lastSavedAt: new Date().toISOString(),
           layoutOrder: ['transactions', 'provisions', 'donut', 'savings'],
           hiddenSections: [],
-          categories: [
-            { id: 'cat-salary', name: 'Monthly Salary', icon: '💼', type: 'income', planned: 18500 },
-            { id: 'cat-freelance', name: 'Consulting & Bonus', icon: '💻', type: 'income', planned: 3500 },
-            { id: 'cat-housing', name: 'Rent & Utilities', icon: '🏠', type: 'expense', planned: 4800 },
-            { id: 'cat-groceries', name: 'Groceries & Market', icon: '🛒', type: 'expense', planned: 2600 },
-            { id: 'cat-dining', name: 'Cafes & Dining', icon: '☕', type: 'expense', planned: 1200 },
-            { id: 'cat-transport', name: 'Fuel & Transport', icon: '⛽', type: 'expense', planned: 1100 }
-          ],
+          categories: defaultCats,
+          categoriesByMonth: {
+            '2026-11': defaultCats.map((c) => Object.assign({}, c)),
+            '2026-10': defaultCats.map((c) => Object.assign({}, c))
+          },
           transactions: [
             { id: 'tx-101', type: 'income', title: 'Monthly Net Salary', categoryId: 'cat-salary', amount: 18500, date: '2026-11-25' },
             { id: 'tx-102', type: 'expense', title: 'Apartment Rent — Fès', categoryId: 'cat-housing', amount: 4200, date: '2026-11-22' },
@@ -3887,6 +3894,62 @@
           ],
           savingsEntries: []
         };
+      }
+
+      function cloneCategories(list) {
+        return Array.isArray(list) ? list.map((c) => Object.assign({}, c)) : [];
+      }
+
+      function ensureCategoriesForMonth(ym, targetState = state) {
+        if (!targetState) return [];
+        const key = ym || targetState.selectedMonth || '2026-11';
+        if (!targetState.categoriesByMonth || typeof targetState.categoriesByMonth !== 'object') {
+          targetState.categoriesByMonth = {};
+        }
+        if (Array.isArray(targetState.categoriesByMonth[key])) {
+          return targetState.categoriesByMonth[key];
+        }
+        const existingMonths = Object.keys(targetState.categoriesByMonth)
+          .filter((m) => Array.isArray(targetState.categoriesByMonth[m]))
+          .sort((a, b) => a.localeCompare(b));
+        const prevMonths = existingMonths.filter((m) => m < key);
+        const sourceMonth = prevMonths.length
+          ? prevMonths[prevMonths.length - 1]
+          : (existingMonths.length ? existingMonths[0] : null);
+        const baseCats = sourceMonth
+          ? targetState.categoriesByMonth[sourceMonth]
+          : (Array.isArray(targetState.categories) ? targetState.categories : []);
+        targetState.categoriesByMonth[key] = cloneCategories(baseCats);
+        return targetState.categoriesByMonth[key];
+      }
+
+      function getMonthCategories(ym = state?.selectedMonth, targetState = state) {
+        return ensureCategoriesForMonth(ym, targetState);
+      }
+
+      function setMonthCategories(cats, ym = state?.selectedMonth, targetState = state) {
+        if (!targetState) return;
+        const key = ym || targetState.selectedMonth || '2026-11';
+        if (!targetState.categoriesByMonth || typeof targetState.categoriesByMonth !== 'object') {
+          targetState.categoriesByMonth = {};
+        }
+        targetState.categoriesByMonth[key] = cats;
+      }
+
+      function findCategoryAcrossMonths(catId, preferredMonth = state?.selectedMonth, targetState = state) {
+        if (!catId || !targetState) return null;
+        const prefCats = getMonthCategories(preferredMonth, targetState);
+        const found = prefCats.find((c) => c.id === catId);
+        if (found) return found;
+        const map = targetState.categoriesByMonth || {};
+        for (const m of Object.keys(map)) {
+          const hit = (map[m] || []).find((c) => c.id === catId);
+          if (hit) return hit;
+        }
+        if (Array.isArray(targetState.categories)) {
+          return targetState.categories.find((c) => c.id === catId) || null;
+        }
+        return null;
       }
 
       function loadLocalProfilesMeta() {
@@ -4074,6 +4137,18 @@
         if (!Array.isArray(merged.savingsEntries)) {
           merged.savingsEntries = [];
         }
+        if (!merged.categoriesByMonth || typeof merged.categoriesByMonth !== 'object') {
+          merged.categoriesByMonth = {};
+        }
+        const monthKeys = new Set([merged.selectedMonth || '2026-11']);
+        (merged.transactions || []).forEach((tx) => {
+          if (tx.date && tx.date.length >= 7) monthKeys.add(tx.date.slice(0, 7));
+        });
+        monthKeys.forEach((mk) => {
+          if (!Array.isArray(merged.categoriesByMonth[mk])) {
+            merged.categoriesByMonth[mk] = cloneCategories(merged.categories || []);
+          }
+        });
         return merged;
       }
 
@@ -4086,7 +4161,8 @@
           lastSavedAt: targetState.lastSavedAt || new Date().toISOString(),
           layoutOrderJson: JSON.stringify(targetState.layoutOrder),
           hiddenSectionsJson: JSON.stringify(targetState.hiddenSections),
-          categoriesJson: JSON.stringify(targetState.categories),
+          categoriesJson: JSON.stringify(getMonthCategories(targetState.selectedMonth, targetState)),
+          categoriesByMonthJson: JSON.stringify(targetState.categoriesByMonth || {}),
           transactionsJson: JSON.stringify(targetState.transactions),
           goalsJson: JSON.stringify(targetState.goals),
           savingsEntriesJson: JSON.stringify(targetState.savingsEntries || [])
@@ -4102,6 +4178,7 @@
           layoutOrder: data.layoutOrderJson ? JSON.parse(data.layoutOrderJson) : ['transactions', 'provisions', 'donut', 'savings'],
           hiddenSections: data.hiddenSectionsJson ? JSON.parse(data.hiddenSectionsJson) : [],
           categories: data.categoriesJson ? JSON.parse(data.categoriesJson) : [],
+          categoriesByMonth: data.categoriesByMonthJson ? JSON.parse(data.categoriesByMonthJson) : {},
           transactions: data.transactionsJson ? JSON.parse(data.transactionsJson) : [],
           goals: data.goalsJson ? JSON.parse(data.goalsJson) : [],
           savingsEntries: data.savingsEntriesJson ? JSON.parse(data.savingsEntriesJson) : []
@@ -4900,11 +4977,12 @@
         curSaved = Math.min(totalSunkFund, Math.max(0, curSaved));
         prevSaved = Math.min(totalSunkFund, Math.max(0, prevSaved));
 
-        const totalPlannedIncome = state.categories
+        const monthCats = getMonthCategories(state.selectedMonth);
+        const totalPlannedIncome = monthCats
           .filter((cat) => cat.type === 'income')
           .reduce((sum, cat) => sum + (Number(cat.planned) || 0), 0);
 
-        const totalPlannedExpense = state.categories
+        const totalPlannedExpense = monthCats
           .filter((cat) => cat.type !== 'income')
           .reduce((sum, cat) => sum + (Number(cat.planned) || 0), 0);
 
@@ -5029,9 +5107,6 @@
         const container = document.getElementById('txListContainer');
         if (!container) return;
 
-        const catMap = {};
-        state.categories.forEach((c) => { catMap[c.id] = c; });
-
         const q = (state.searchQuery || '').trim().toLowerCase();
         const filtered = state.transactions
           .filter((tx) => {
@@ -5039,7 +5114,8 @@
             if (state.filter === 'income' && tx.type !== 'income') return false;
             if (state.filter === 'expense' && tx.type !== 'expense') return false;
             if (q) {
-              const catName = (catMap[tx.categoryId]?.name || '').toLowerCase();
+              const cat = findCategoryAcrossMonths(tx.categoryId, state.selectedMonth);
+              const catName = (cat?.name || '').toLowerCase();
               const title = (tx.title || '').toLowerCase();
               if (!title.includes(q) && !catName.includes(q)) return false;
             }
@@ -5058,7 +5134,7 @@
 
         container.innerHTML = filtered
           .map((tx, idx) => {
-            const cat = catMap[tx.categoryId];
+            const cat = findCategoryAcrossMonths(tx.categoryId, state.selectedMonth);
             const icon = cat?.icon || inferCategoryIcon(tx.title, tx.type);
             const catLabel = cat?.name || (tx.type === 'income' ? 'Income' : 'Expense');
             const sign = tx.type === 'income' ? '+' : '-';
@@ -5119,7 +5195,8 @@
         let warnCount = 0;
         let overCount = 0;
 
-        state.categories.forEach((cat) => {
+        const monthCats = getMonthCategories(state.selectedMonth);
+        monthCats.forEach((cat) => {
           const p = Number(cat.planned) || 0;
           const act = actualByCat[cat.id] || 0;
           if (cat.type === 'income') {
@@ -5164,12 +5241,12 @@
           pExpShare.textContent = `${pct}% of planned income`;
         }
 
-        if (!state.categories.length) {
-          container.innerHTML = `<div class="empty-state">No budgets set yet. Tap <strong>+ Add Budget</strong> to plan your monthly income and expense limits!</div>`;
+        if (!monthCats.length) {
+          container.innerHTML = `<div class="empty-state">No budgets set for ${escapeHtml(formatEnglishMonth(state.selectedMonth))}. Tap <strong>+ Add Budget</strong> to plan this month's limits!</div>`;
           return;
         }
 
-        container.innerHTML = state.categories
+        container.innerHTML = monthCats
           .map((cat, idx) => {
             const planned = Number(cat.planned) || 0;
             const actual = actualByCat[cat.id] || 0;
@@ -5255,9 +5332,6 @@
         if (monthTag) monthTag.textContent = formatEnglishMonth(state.selectedMonth);
         if (!container) return;
 
-        const catMap = {};
-        state.categories.forEach((c) => { catMap[c.id] = c; });
-
         const totalsByCat = {};
         let totalExpense = 0;
 
@@ -5280,7 +5354,7 @@
         const palette = ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899'];
         const entries = Object.entries(totalsByCat)
           .map(([cid, amount], i) => {
-            const cat = catMap[cid];
+            const cat = findCategoryAcrossMonths(cid, state.selectedMonth);
             return {
               id: cid,
               name: cat ? `${cat.icon || ''} ${cat.name}`.trim() : 'General Expense',
@@ -5492,7 +5566,7 @@
           const tx = state.transactions.find((t) => t.id === itemId);
           if (tx) openTxEntryPage(tx.type, tx);
         } else if (kind === 'budget') {
-          const cat = state.categories.find((c) => c.id === itemId);
+          const cat = getMonthCategories(state.selectedMonth).find((c) => c.id === itemId);
           if (cat) openCategoryModal(cat);
         } else if (kind === 'goal') {
           const goal = state.goals.find((g) => g.id === itemId);
@@ -5517,14 +5591,19 @@
             showToast('Transaction restored');
           });
         } else if (kind === 'budget') {
-          const idx = state.categories.findIndex((c) => c.id === itemId);
+          const monthKey = state.selectedMonth;
+          const monthCats = getMonthCategories(monthKey);
+          const idx = monthCats.findIndex((c) => c.id === itemId);
           if (idx === -1) return;
-          const [removed] = state.categories.splice(idx, 1);
+          const [removed] = monthCats.splice(idx, 1);
+          setMonthCategories(monthCats, monthKey);
           renderAll();
           saveState();
-          showToast(`Deleted budget "${removed.name}"`, () => {
+          showToast(`Deleted "${removed.name}" from ${formatEnglishMonth(monthKey)}`, () => {
             lastRestoredBudgetId = removed.id;
-            state.categories.splice(Math.min(idx, state.categories.length), 0, removed);
+            const targetCats = getMonthCategories(monthKey);
+            targetCats.splice(Math.min(idx, targetCats.length), 0, removed);
+            setMonthCategories(targetCats, monthKey);
             renderAll();
             saveState();
             showToast('Budget restored');
@@ -5562,10 +5641,10 @@
           titleText = 'Delete Transaction?';
           descText = `Delete "${tx.title}" (${tx.type === 'income' ? '+' : '-'}${formatMAD(tx.amount)} MAD)?`;
         } else if (kind === 'budget') {
-          const cat = state.categories.find((c) => c.id === itemId);
+          const cat = getMonthCategories(state.selectedMonth).find((c) => c.id === itemId);
           if (!cat) return;
-          titleText = 'Delete Monthly Budget?';
-          descText = `Delete budget "${cat.name}" (${formatShortMAD(cat.planned)} MAD)?`;
+          titleText = `Delete Budget from ${formatEnglishMonth(state.selectedMonth)}?`;
+          descText = `Delete "${cat.name}" (${formatShortMAD(cat.planned)} MAD) from ${formatEnglishMonth(state.selectedMonth)} only? Other months will remain untouched.`;
         } else if (kind === 'goal') {
           const goal = state.goals.find((g) => g.id === itemId);
           if (!goal) return;
@@ -5758,13 +5837,14 @@
           const listContainer = document.getElementById('categoryListContainer');
           if (listContainer && g.reorderChanged) {
             const orderedIds = Array.from(listContainer.querySelectorAll('.category-card')).map((el) => el.dataset.itemId);
+            const monthCats = getMonthCategories(state.selectedMonth);
             const catMap = {};
-            state.categories.forEach((c) => { catMap[c.id] = c; });
+            monthCats.forEach((c) => { catMap[c.id] = c; });
             const reordered = orderedIds.map((id) => catMap[id]).filter(Boolean);
-            state.categories.forEach((c) => {
+            monthCats.forEach((c) => {
               if (!orderedIds.includes(c.id)) reordered.push(c);
             });
-            state.categories = reordered;
+            setMonthCategories(reordered, state.selectedMonth);
             renderProvisions();
             saveState();
             showToast('Budget order saved');
@@ -5851,8 +5931,9 @@
         const chipsEl = document.getElementById('entryCatChipsContainer');
         if (!selectEl || !chipsEl) return;
 
-        const matching = state.categories.filter((c) => (mode === 'income' ? c.type === 'income' : c.type !== 'income'));
-        const list = matching.length ? matching : state.categories;
+        const monthCats = getMonthCategories(state.selectedMonth);
+        const matching = monthCats.filter((c) => (mode === 'income' ? c.type === 'income' : c.type !== 'income'));
+        const list = matching.length ? matching : monthCats;
 
         if (!list.length) {
           selectEl.innerHTML = `<option value="">General</option>`;
@@ -6070,8 +6151,7 @@
         const ym = state.selectedMonth;
         const pid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
         const profileName = (profilesMeta[pid] || getDefaultProfileMeta()[pid]).name;
-        const catMap = {};
-        state.categories.forEach((c) => { catMap[c.id] = c; });
+        const monthCats = getMonthCategories(ym);
 
         const monthTxs = state.transactions
           .filter((tx) => (tx.date || '').slice(0, 7) === ym)
@@ -6091,7 +6171,7 @@
         const monthSaved = (state.savingsEntries || [])
           .filter((e) => (e.date || '').slice(0, 7) === ym)
           .reduce((s, e) => s + (Number(e.amount) || 0), 0);
-        const plannedExp = state.categories
+        const plannedExp = monthCats
           .filter((c) => c.type !== 'income')
           .reduce((s, c) => s + (Number(c.planned) || 0), 0);
 
@@ -6112,13 +6192,13 @@
             '',
             tx.date,
             tx.title,
-            catMap[tx.categoryId]?.name || 'General',
+            findCategoryAcrossMonths(tx.categoryId, ym)?.name || 'General',
             tx.type === 'income' ? 'Income' : 'Expense',
             (tx.type === 'income' ? tx.amount : -tx.amount).toFixed(2)
           ]),
           [],
           ['MONTHLY BUDGETS', 'Category', 'Flow', 'Actual (MAD)', 'Planned (MAD)'],
-          ...state.categories.map((c) => [
+          ...monthCats.map((c) => [
             '',
             c.name,
             c.type === 'income' ? 'Income' : 'Expense',
@@ -6146,8 +6226,7 @@
         const ym = state.selectedMonth;
         const pid = activeProfileId === 'jouri' ? 'jouri' : 'mohammed';
         const profileName = (profilesMeta[pid] || getDefaultProfileMeta()[pid]).name;
-        const catMap = {};
-        state.categories.forEach((c) => { catMap[c.id] = c; });
+        const monthCats = getMonthCategories(ym);
 
         const monthTxs = state.transactions
           .filter((tx) => (tx.date || '').slice(0, 7) === ym)
@@ -6167,7 +6246,7 @@
         const monthSaved = (state.savingsEntries || [])
           .filter((e) => (e.date || '').slice(0, 7) === ym)
           .reduce((s, e) => s + (Number(e.amount) || 0), 0);
-        const plannedExp = state.categories
+        const plannedExp = monthCats
           .filter((c) => c.type !== 'income')
           .reduce((s, c) => s + (Number(c.planned) || 0), 0);
 
@@ -6219,7 +6298,7 @@
                 <tr>
                   <td>${escapeHtml(tx.date)}</td>
                   <td>${escapeHtml(tx.title)}</td>
-                  <td>${escapeHtml(catMap[tx.categoryId]?.name || 'General')}</td>
+                  <td>${escapeHtml(findCategoryAcrossMonths(tx.categoryId, ym)?.name || 'General')}</td>
                   <td>${tx.type === 'income' ? 'Income' : 'Expense'}</td>
                   <td style="text-align: right; font-weight: 700;">${tx.type === 'income' ? '+' : '-'}${formatMAD(tx.amount)}</td>
                 </tr>
@@ -6238,7 +6317,7 @@
               </tr>
             </thead>
             <tbody>
-              ${state.categories.map((c) => `
+              ${monthCats.map((c) => `
                 <tr>
                   <td>${escapeHtml(c.icon || '')} ${escapeHtml(c.name)}</td>
                   <td>${c.type === 'income' ? 'Income' : 'Expense'}</td>
@@ -6908,8 +6987,9 @@
 
         if (!name) return;
 
+        const monthCats = getMonthCategories(state.selectedMonth);
         if (editId) {
-          const existing = state.categories.find((c) => c.id === editId);
+          const existing = monthCats.find((c) => c.id === editId);
           if (existing) {
             existing.type = type;
             existing.name = name;
@@ -6917,7 +6997,7 @@
             existing.planned = planned;
           }
         } else {
-          state.categories.push({
+          monthCats.push({
             id: `cat-${Date.now()}`,
             type,
             name,
@@ -6925,11 +7005,12 @@
             planned
           });
         }
+        setMonthCategories(monthCats, state.selectedMonth);
 
         closeModal('categoryModal');
         renderAll();
         saveState();
-        showToast(editId ? 'Budget updated' : 'Monthly budget added');
+        showToast(editId ? 'Budget updated' : `Added to ${formatEnglishMonth(state.selectedMonth)}`);
       });
 
       /* Savings Goal Modal Events */
