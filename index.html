@@ -3246,7 +3246,7 @@
           <button type="button" class="small-action-btn" id="addProvisionBtn">+ Add Budget</button>
         </div>
 
-        <!-- Total Planned Budget Summary Strip (Income & Expense) -->
+        <!-- Total Planned Budget Summary Strip (Income & Expense + Monthly Savings) -->
         <div class="summary-strip" id="budgetTotalsStrip">
           <div class="metric-card">
             <div class="metric-top">
@@ -3259,7 +3259,7 @@
 
           <div class="metric-card">
             <div class="metric-top">
-              <span class="metric-label">Planned Expense</span>
+              <span class="metric-label">Planned Expense + Savings</span>
               <span class="flow-badge out">BUDGET</span>
             </div>
             <div class="metric-amount" id="totalPlannedExpenseDisplay">0 MAD</div>
@@ -4062,7 +4062,10 @@
         const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/${docPath}?key=${encodeURIComponent(apiKey)}`;
         const res = await fetch(url, { method: 'GET' });
         if (res.status === 404) return { exists: false };
-        if (!res.ok) throw new Error(`REST GET ${res.status}`);
+        if (!res.ok) {
+          const errText = res.status === 403 ? '403 Permission Denied' : `REST GET ${res.status}`;
+          throw new Error(errText);
+        }
         const json = await res.json();
         const fields = json.fields || {};
         const plain = {};
@@ -4109,7 +4112,10 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ fields })
         });
-        if (!res.ok) throw new Error(`REST PATCH ${res.status}`);
+        if (!res.ok) {
+          const errText = res.status === 403 ? '403 Permission Denied' : `REST PATCH ${res.status}`;
+          throw new Error(errText);
+        }
         return true;
       }
 
@@ -4382,10 +4388,11 @@
         const effectiveAppId = getEffectiveAppId();
         const cfg = getFirebaseConfigObject();
         let anySuccess = false;
+        let lastCloudError = null;
 
         try {
           const metaPath = `artifacts/${effectiveAppId}/public/data/sr_couple_profiles/profiles_meta`;
-          const metaRes = await withTimeout(firestoreRestGet(cfg.projectId, cfg.apiKey, metaPath), 4500, null);
+          const metaRes = await firestoreRestGet(cfg.projectId, cfg.apiKey, metaPath);
           if (metaRes && metaRes.exists && metaRes.data) {
             if (metaRes.data.mohammed) {
               profilesMeta.mohammed = Object.assign(getDefaultProfileMeta().mohammed, metaRes.data.mohammed);
@@ -4397,12 +4404,14 @@
             renderProfileUI();
             anySuccess = true;
           }
-        } catch (e) {}
+        } catch (e) {
+          lastCloudError = e?.message || 'Cloud error';
+        }
 
         for (const pid of ['mohammed', 'jouri']) {
           try {
             const accPath = `artifacts/${effectiveAppId}/public/data/sr_couple_accounts/${pid}`;
-            const accRes = await withTimeout(firestoreRestGet(cfg.projectId, cfg.apiKey, accPath), 4500, null);
+            const accRes = await firestoreRestGet(cfg.projectId, cfg.apiKey, accPath);
             if (accRes && accRes.exists && accRes.data) {
               const cloudState = parseAccountPayload(accRes.data, pid);
               const localState = accountStates[pid];
@@ -4422,7 +4431,9 @@
               initializedFromCloud[pid] = true;
               anySuccess = true;
             }
-          } catch (e) {}
+          } catch (e) {
+            lastCloudError = e?.message || 'Cloud error';
+          }
         }
 
         if (activeProfileId) {
@@ -4431,11 +4442,15 @@
         if (anySuccess) {
           recordLastSync(new Date());
           updateSavedIndicator('Cloud synced', 'ok');
+        } else if (lastCloudError) {
+          updateSavedIndicator(`Cloud error: ${lastCloudError}`, 'error');
         } else {
           updateSavedIndicator('Saved on device', 'ok');
         }
         if (!silent && anySuccess) {
           showToast('Cloud synced');
+        } else if (!silent && lastCloudError) {
+          showToast(`Sync failed: ${lastCloudError}`);
         }
         return anySuccess;
       }
@@ -4481,11 +4496,13 @@
             const payload = serializeAccountPayload(pidSnapshot, targetState);
             const docPath = `artifacts/${effectiveAppId}/public/data/sr_couple_accounts/${pidSnapshot}`;
 
-            const restOk = await withTimeout(
-              firestoreRestPatch(cfg.projectId, cfg.apiKey, docPath, payload),
-              4500,
-              false
-            );
+            let restErrMsg = null;
+            let restOk = false;
+            try {
+              restOk = await firestoreRestPatch(cfg.projectId, cfg.apiKey, docPath, payload);
+            } catch (err) {
+              restErrMsg = err?.message || 'Cloud save error';
+            }
 
             if (restOk) {
               initializedFromCloud[pidSnapshot] = true;
@@ -4497,7 +4514,11 @@
 
             await initCloudSync();
             if (!db || !currentUser || !firestoreMod) {
-              updateSavedIndicator('Saved on device', 'ok');
+              if (restErrMsg) {
+                updateSavedIndicator(`Cloud error: ${restErrMsg}`, 'error');
+              } else {
+                updateSavedIndicator('Saved on device', 'ok');
+              }
               resolve(true);
               return;
             }
@@ -4512,10 +4533,15 @@
                 resolve(true);
                 return;
               }
-              updateSavedIndicator('Saved on device', 'ok');
+              if (restErrMsg) {
+                updateSavedIndicator(`Cloud error: ${restErrMsg}`, 'error');
+              } else {
+                updateSavedIndicator('Saved on device', 'ok');
+              }
               resolve(false);
             } catch (err) {
-              updateSavedIndicator('Saved on device', 'ok');
+              const sdkErrMsg = err?.message || restErrMsg || 'Cloud save error';
+              updateSavedIndicator(`Cloud error: ${sdkErrMsg}`, 'error');
               resolve(false);
             }
           }, 220);
@@ -5190,6 +5216,18 @@
           else totalSpentExpense += amt;
         });
 
+        /* Sum savings added in the currently selected month (active goals only) */
+        const totalSunkFund = state.goals.reduce((sum, g) => sum + (Number(g.saved) || 0), 0);
+        const activeGoalIds = new Set(state.goals.map((g) => g.id));
+        let curMonthSaved = 0;
+        (state.savingsEntries || []).forEach((entry) => {
+          if (entry.goalId && !activeGoalIds.has(entry.goalId)) return;
+          if ((entry.date || '').slice(0, 7) === state.selectedMonth) {
+            curMonthSaved += Number(entry.amount) || 0;
+          }
+        });
+        curMonthSaved = Math.min(totalSunkFund, Math.max(0, curMonthSaved));
+
         let plannedIncome = 0;
         let plannedExpense = 0;
         let warnCount = 0;
@@ -5228,17 +5266,31 @@
         const pExpSub = document.getElementById('totalPlannedExpenseSub');
         const pExpShare = document.getElementById('plannedExpenseSharePill');
 
+        const plannedPlusSavings = plannedExpense + curMonthSaved;
+        const totalOutPlusSavings = totalSpentExpense + curMonthSaved;
+        const incomeRefForLeft = plannedIncome > 0 ? plannedIncome : totalReceivedIncome;
+        const projectedLeftAtEnd = incomeRefForLeft - plannedPlusSavings;
+
         if (pIncEl) animateNumericDisplay(pIncEl, plannedIncome, formatShortMAD, ' MAD');
         if (pIncSub) pIncSub.textContent = `${formatShortMAD(totalReceivedIncome)} MAD received`;
-        if (pExpEl) animateNumericDisplay(pExpEl, plannedExpense, formatShortMAD, ' MAD');
-        const leftBudget = plannedExpense - totalSpentExpense;
+        if (pExpEl) animateNumericDisplay(pExpEl, plannedPlusSavings, formatShortMAD, ' MAD');
         if (pExpSub) {
-          pExpSub.textContent = `${formatShortMAD(totalSpentExpense)} MAD spent · ${leftBudget >= 0 ? formatShortMAD(leftBudget) + ' MAD left' : formatShortMAD(Math.abs(leftBudget)) + ' MAD over'}`;
+          const breakdown = curMonthSaved > 0
+            ? `${formatShortMAD(plannedExpense)} budget + ${formatShortMAD(curMonthSaved)} saved`
+            : `${formatShortMAD(totalSpentExpense)} MAD spent`;
+          const endBalanceText = incomeRefForLeft > 0
+            ? (projectedLeftAtEnd >= 0
+                ? `${formatShortMAD(projectedLeftAtEnd)} MAD left end of mo`
+                : `Over by ${formatShortMAD(Math.abs(projectedLeftAtEnd))} MAD`)
+            : `${formatShortMAD(Math.max(0, plannedPlusSavings - totalOutPlusSavings))} MAD left to spend`;
+          pExpSub.textContent = `${breakdown} · ${endBalanceText}`;
         }
         if (pExpShare) {
-          const pct = plannedIncome > 0 ? Math.round((plannedExpense / plannedIncome) * 100) : 0;
+          const pct = incomeRefForLeft > 0 ? Math.round((plannedPlusSavings / incomeRefForLeft) * 100) : 0;
           pExpShare.className = `metric-ratio-pill${pct <= 75 ? ' healthy' : (pct <= 100 ? ' moderate' : '')}`;
-          pExpShare.textContent = `${pct}% of planned income`;
+          pExpShare.textContent = incomeRefForLeft > 0
+            ? `${pct}% of ${plannedIncome > 0 ? 'planned income' : 'income'}`
+            : 'No income set';
         }
 
         if (!monthCats.length) {
