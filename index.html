@@ -323,7 +323,7 @@
 
     html.laptop-mode .app-shell {
       max-width: 1220px;
-      padding: 18px 24px 110px;
+      padding: 18px 24px 148px;
     }
 
     .hero-panel {
@@ -391,10 +391,6 @@
 
     html.laptop-mode .dock-wrapper {
       bottom: 72px;
-    }
-
-    html.laptop-mode .app-shell {
-      padding-bottom: 148px;
     }
 
     html.laptop-mode .summary-strip.three-up {
@@ -2306,6 +2302,11 @@
       box-shadow: 0 10px 22px -6px rgba(220, 38, 38, 0.45);
     }
 
+    .primary-submit-btn.savings-mode {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 10px 22px -6px rgba(217, 119, 6, 0.45);
+    }
+
     .primary-submit-btn:active {
       transform: scale(0.97);
     }
@@ -2502,6 +2503,11 @@
       color: var(--emerald);
     }
 
+    .entry-type-pill.active[data-entry-mode="savings"] {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
     .entry-amount-hero {
       padding: 20px 18px;
       border-radius: 24px;
@@ -2517,6 +2523,10 @@
 
     .entry-amount-hero.income-accent {
       border-color: var(--emerald-border);
+    }
+
+    .entry-amount-hero.savings-accent {
+      border-color: var(--amber-border);
     }
 
     .entry-amount-caption {
@@ -3222,6 +3232,7 @@
           <button type="button" class="filter-chip active" data-tx-filter="all">All</button>
           <button type="button" class="filter-chip" data-tx-filter="income">Income</button>
           <button type="button" class="filter-chip" data-tx-filter="expense">Expense</button>
+          <button type="button" class="filter-chip" data-tx-filter="savings">Savings</button>
         </div>
 
         <div class="tx-list" id="txListContainer"></div>
@@ -3342,7 +3353,7 @@
   </div>
 
   <!-- =====================================================================
-       DEDICATED FULL-SCREEN PAGE: ADD / EDIT EXPENSE & INCOME (#entryPageView)
+       DEDICATED FULL-SCREEN PAGE: ADD / EDIT EXPENSE, INCOME & SAVINGS (#entryPageView)
        ===================================================================== -->
   <section id="entryPageView" aria-label="Transaction Entry Page" aria-hidden="true">
     <div class="entry-page-inner">
@@ -3357,10 +3368,11 @@
         <div style="width: 42px; height: 42px;" aria-hidden="true"></div>
       </div>
 
-      <!-- Segmented Expense / Income Mode Toggle -->
-      <div class="entry-type-switcher" role="tablist" aria-label="Transaction Type">
+      <!-- Segmented Expense / Income / Savings Mode Toggle -->
+      <div class="entry-type-switcher" role="tablist" aria-label="Transaction Type" style="grid-template-columns: repeat(3, 1fr);">
         <button type="button" class="entry-type-pill active" data-entry-mode="expense" role="tab" aria-selected="true">- Expense</button>
         <button type="button" class="entry-type-pill" data-entry-mode="income" role="tab" aria-selected="false">+ Income</button>
+        <button type="button" class="entry-type-pill" data-entry-mode="savings" role="tab" aria-selected="false">💰 Savings</button>
       </div>
 
       <form id="txForm" style="display: flex; flex-direction: column; flex: 1;">
@@ -3421,12 +3433,12 @@
         <!-- Category / Provision & Transaction Details Card -->
         <div class="entry-details-card">
           <div class="field-group">
-            <label class="field-label" for="txCategorySelect">Category / Provision</label>
+            <label class="field-label" for="txCategorySelect" id="entryCategoryLabel">Category / Provision</label>
             <div class="entry-cat-chips" id="entryCatChipsContainer"></div>
             <select id="txCategorySelect" class="field-select" required></select>
           </div>
 
-          <div class="field-group">
+          <div class="field-group" id="entryTitleFieldGroup">
             <label class="field-label" for="txTitleInput">Title / Note</label>
             <input type="text" id="txTitleInput" class="field-input" placeholder="e.g. Marjane Groceries" required />
           </div>
@@ -4681,29 +4693,23 @@
           return;
         }
 
-        if (el._numAnimFrame) {
-          cancelAnimationFrame(el._numAnimFrame);
-        }
-
-        const duration = animMode === 'dynamic' ? 420 : 240;
+        const duration = animMode === 'dynamic' ? 520 : 320;
         const startTime = performance.now();
-
-        const step = (now) => {
-          const elapsed = now - startTime;
-          const progress = Math.min(1, elapsed / duration);
+        function step(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
           const eased = 1 - Math.pow(1 - progress, 3);
           const current = startVal + (cleanTarget - startVal) * eased;
           el.textContent = `${formatter(current)}${suffix}`;
           if (progress < 1) {
-            el._numAnimFrame = requestAnimationFrame(step);
+            requestAnimationFrame(step);
           } else {
             el.textContent = `${formatter(cleanTarget)}${suffix}`;
-            el._numAnimFrame = null;
           }
-        };
-
-        el._numAnimFrame = requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
       }
+
+      const dockWrapperEl = document.getElementById('dockWrapper');
 
       function showToast(message, onUndo = null) {
         const banner = document.getElementById('toastBanner');
@@ -4711,89 +4717,69 @@
         const undoBtn = document.getElementById('toastUndoBtn');
         if (!banner || !msgEl || !undoBtn) return;
 
-        if (toastTimer) {
-          clearTimeout(toastTimer);
-          toastTimer = null;
-        }
-
         msgEl.textContent = message;
         undoCallback = typeof onUndo === 'function' ? onUndo : null;
-
-        if (undoCallback) {
-          undoBtn.classList.remove('hidden');
-          undoBtn.onclick = () => {
-            const cb = undoCallback;
-            undoCallback = null;
-            banner.classList.remove('visible');
-            if (cb) cb();
-          };
-        } else {
-          undoBtn.classList.add('hidden');
-          undoBtn.onclick = null;
-        }
+        undoBtn.classList.toggle('hidden', !undoCallback);
 
         banner.classList.add('visible');
+        if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           banner.classList.remove('visible');
           undoCallback = null;
         }, undoCallback ? 4800 : 2800);
       }
 
-      function updateSavedIndicator(customLabel = null, status = 'ok', showSyncedToast = false) {
+      document.getElementById('toastUndoBtn')?.addEventListener('click', () => {
+        if (undoCallback) {
+          const cb = undoCallback;
+          undoCallback = null;
+          document.getElementById('toastBanner')?.classList.remove('visible');
+          cb();
+        }
+      });
+
+      function updateSavedIndicator(customText = null, status = 'ok', includeTime = false) {
         const dot = document.getElementById('syncStatusDot');
         const text = document.getElementById('syncStatusText');
         if (!dot || !text) return;
 
         dot.classList.remove('syncing', 'error');
-        if (status === 'syncing') {
-          dot.classList.add('syncing');
-        } else if (status === 'error') {
-          dot.classList.add('error');
-        }
+        if (status === 'syncing') dot.classList.add('syncing');
+        else if (status === 'error') dot.classList.add('error');
 
-        if (customLabel) {
-          text.textContent = customLabel;
-        } else if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-          dot.classList.add('syncing');
-          text.textContent = 'Offline · Saved on device';
+        if (customText) {
+          text.textContent = customText;
+          return;
+        }
+        const timeStr = lastSyncTimestamp ? formatLastSyncTime(lastSyncTimestamp) : '';
+        if (includeTime || timeStr) {
+          text.textContent = timeStr ? `Cloud synced · ${timeStr}` : 'Cloud synced';
         } else {
-          text.textContent = 'Cloud synced';
-        }
-
-        const timeFormatted = formatLastSyncTime(lastSyncTimestamp);
-        if (timeFormatted) {
-          text.textContent = `${text.textContent} · ${timeFormatted}`;
-        }
-
-        if (showSyncedToast && customLabel === 'Synced') {
-          showToast('Synced with cloud');
+          text.textContent = 'Saved on device';
         }
       }
 
       function applyLayoutPreferences() {
-        const mainSheet = document.getElementById('mainSheetContainer');
-        if (!mainSheet) return;
-
-        const order = Array.isArray(state.layoutOrder)
-          ? state.layoutOrder
-          : ['transactions', 'provisions', 'donut', 'savings'];
-        const hiddenSet = new Set(Array.isArray(state.hiddenSections) ? state.hiddenSections : []);
+        const sheet = document.getElementById('mainSheetContainer');
+        if (!sheet) return;
+        const order = Array.isArray(state.layoutOrder) ? state.layoutOrder : ['transactions', 'provisions', 'donut', 'savings'];
+        const hiddenSet = new Set(state.hiddenSections || []);
 
         order.forEach((key, idx) => {
-          const sec = mainSheet.querySelector(`[data-section-key="${key}"]`);
-          if (!sec) return;
-          mainSheet.appendChild(sec);
-          const isHidden = hiddenSet.has(key);
-          sec.classList.toggle('section-is-hidden', isHidden);
+          const section = sheet.querySelector(`[data-section-key="${key}"]`);
+          if (!section) return;
+          sheet.appendChild(section);
+          section.classList.toggle('section-is-hidden', hiddenSet.has(key));
 
-          const upBtn = sec.querySelector('[data-dir="up"]');
-          const downBtn = sec.querySelector('[data-dir="down"]');
-          const toggleBtn = sec.querySelector('[data-toggle-section]');
+          const upBtn = section.querySelector('[data-dir="up"]');
+          const downBtn = section.querySelector('[data-dir="down"]');
+          const toggleBtn = section.querySelector('[data-toggle-section]');
           if (upBtn) upBtn.disabled = idx === 0;
           if (downBtn) downBtn.disabled = idx === order.length - 1;
           if (toggleBtn) {
-            toggleBtn.textContent = isHidden ? 'Show' : 'Hide';
-            toggleBtn.classList.toggle('vis-off', isHidden);
+            const isHid = hiddenSet.has(key);
+            toggleBtn.textContent = isHid ? 'Show' : 'Hide';
+            toggleBtn.classList.toggle('vis-off', isHid);
           }
         });
       }
@@ -4801,365 +4787,256 @@
       function setEditLayoutMode(editing) {
         isEditingLayout = Boolean(editing);
         document.body.classList.toggle('layout-editing', isEditingLayout);
-        closeOpenGestureCard(null);
         applyLayoutPreferences();
       }
 
-      function renderAll() {
-        applyLayoutPreferences();
-        renderMonthSelector();
-        renderMetricsAndBalance();
-        renderTransactions();
-        renderProvisions();
-        renderExpenseDonutChart();
-        renderGoals();
-        updateSavedIndicator();
-        if (dockWrapperEl) {
-          dockWrapperEl.classList.remove('dock-hidden');
-        }
-        requestAnimationFrame(() => {
-          positionDockSlider();
-          initScrollRevealWidgets();
-        });
-      }
-
-      let widgetRevealObserver = null;
-      let widgetRevealSafetyTimer = null;
-      let lastScrollY = window.scrollY;
-      let scrollDirection = 'down';
-      const dockWrapperEl = document.getElementById('dockWrapper');
-
-      window.addEventListener('scroll', () => {
-        if (!activeGesture || !activeGesture.isReordering) {
-          cancelActiveGesture();
-        }
-
-        const currentY = window.scrollY;
-        const delta = currentY - lastScrollY;
-
-        if (!isProgrammaticScroll) {
-          const savingsSec = document.getElementById('section-savings');
-          if (savingsSec && !savingsSec.classList.contains('section-is-hidden')) {
-            const rect = savingsSec.getBoundingClientRect();
-            const inSavings = rect.top <= window.innerHeight * 0.45 && rect.bottom >= 120;
-            const desiredDock = inSavings ? 'savings' : 'overview';
-            if (activeDockKey !== desiredDock && (activeDockKey === 'overview' || activeDockKey === 'savings')) {
-              setActiveDockTab(desiredDock);
-            }
-          }
-        }
-
-        if (Math.abs(delta) > 4) {
-          scrollDirection = delta > 0 ? 'down' : 'up';
-          lastScrollY = currentY;
-
-          if (dockWrapperEl && !isProgrammaticScroll) {
-            const docHeight = document.documentElement.scrollHeight;
-            const winHeight = window.innerHeight;
-            const notScrollable = docHeight <= winHeight + 24;
-            const nearTop = currentY < 45;
-            const nearBottom = currentY + winHeight >= docHeight - 45;
-
-            if (notScrollable || nearTop || nearBottom || scrollDirection === 'up') {
-              dockWrapperEl.classList.remove('dock-hidden');
-            } else if (scrollDirection === 'down' && currentY > 90) {
-              dockWrapperEl.classList.add('dock-hidden');
-            }
-          }
-        }
-      }, { passive: true });
-
-      function initScrollRevealWidgets() {
-        const widgets = document.querySelectorAll(
-          '.section-header, .metric-card, .gesture-card, .donut-widget-card, .empty-state'
-        );
-        if (!widgets.length) return;
-
-        widgets.forEach((w) => w.classList.add('scroll-reveal-widget'));
-
-        const animMode = document.documentElement.dataset.cardAnim || 'subtle';
-        if (animMode === 'off' || !('IntersectionObserver' in window)) {
-          widgets.forEach((w) => w.classList.add('is-revealed'));
-          return;
-        }
-
-        if (widgetRevealObserver) {
-          widgetRevealObserver.disconnect();
-        }
-        if (widgetRevealSafetyTimer) {
-          clearTimeout(widgetRevealSafetyTimer);
-        }
-
-        let visibleBatchIndex = 0;
-        let batchResetTimer = null;
-
-        widgetRevealObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              const target = entry.target;
-              if (!entry.isIntersecting) return;
-
-              const modeNow = document.documentElement.dataset.cardAnim || 'subtle';
-              const stepMs = modeNow === 'off' ? 0 : (modeNow === 'dynamic' ? 45 : 10);
-              const maxMs = modeNow === 'off' ? 0 : (modeNow === 'dynamic' ? 240 : 60);
-              const staggerDelay = Math.min(visibleBatchIndex * stepMs, maxMs);
-              visibleBatchIndex += 1;
-              if (batchResetTimer) clearTimeout(batchResetTimer);
-              batchResetTimer = setTimeout(() => { visibleBatchIndex = 0; }, 120);
-
-              target.style.transitionDelay = `${staggerDelay}ms`;
-              target.classList.remove('reveal-from-top');
-              target.classList.add('is-revealed');
-              widgetRevealObserver.unobserve(target);
-
-              setTimeout(() => {
-                target.style.transitionDelay = '';
-              }, 360 + staggerDelay);
-            });
-          },
-          { threshold: 0.04, rootMargin: '24px 0px 24px 0px' }
-        );
-
-        widgets.forEach((widget) => {
-          if (widget.classList.contains('is-revealed')) return;
-          widgetRevealObserver.observe(widget);
-        });
-
-        widgetRevealSafetyTimer = setTimeout(() => {
-          document.querySelectorAll('.scroll-reveal-widget:not(.is-revealed)').forEach((el) => {
-            el.classList.add('is-revealed');
-          });
-        }, 450);
-      }
-
-      function renderMonthSelector() {
+      function renderMonthDropdown() {
         const label = document.getElementById('selectedMonthLabel');
-        const menu = document.getElementById('monthDropdown');
+        const dd = document.getElementById('monthDropdown');
         if (label) label.textContent = formatEnglishMonth(state.selectedMonth);
-        if (!menu) return;
+        if (!dd) return;
 
-        const monthSet = new Set([
-          state.selectedMonth,
-          getPreviousMonthKey(state.selectedMonth),
-          getNextMonthKey(state.selectedMonth),
-          '2026-11',
-          '2026-10'
-        ]);
-        state.transactions.forEach((tx) => {
-          if (tx.date && tx.date.length >= 7) {
-            monthSet.add(tx.date.slice(0, 7));
-          }
+        const months = new Set([state.selectedMonth, getPreviousMonthKey(state.selectedMonth), getNextMonthKey(state.selectedMonth)]);
+        (state.transactions || []).forEach((tx) => {
+          if (tx.date && tx.date.length >= 7) months.add(tx.date.slice(0, 7));
         });
+        Object.keys(state.categoriesByMonth || {}).forEach((m) => months.add(m));
 
-        const sortedMonths = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
-        menu.innerHTML = sortedMonths
-          .map(
-            (ym) => `
-              <button type="button" class="dropdown-item ${ym === state.selectedMonth ? 'active' : ''}" data-select-month="${ym}">
-                <span>${formatEnglishMonth(ym)}</span>
-                ${ym === state.selectedMonth ? '<span>✓</span>' : ''}
-              </button>
-            `
-          )
+        const sorted = Array.from(months).sort((a, b) => b.localeCompare(a));
+        dd.innerHTML = sorted
+          .map((ym) => `
+            <button type="button" class="dropdown-item${ym === state.selectedMonth ? ' active' : ''}" data-select-month="${escapeHtml(ym)}">
+              <span>${escapeHtml(formatEnglishMonth(ym))}</span>
+              ${ym === state.selectedMonth ? '<span>✓</span>' : ''}
+            </button>
+          `)
           .join('');
       }
 
       function renderMetricsAndBalance() {
-        let totalIncomeAll = 0;
-        let totalExpenseAll = 0;
-        let curIncome = 0;
-        let curExpense = 0;
-        let prevIncome = 0;
-        let prevExpense = 0;
+        const curYm = state.selectedMonth;
+        const prevYm = getPreviousMonthKey(curYm);
+        let allTimeIncome = 0;
+        let allTimeExpense = 0;
+        let curInc = 0;
+        let curExp = 0;
+        let prevInc = 0;
+        let prevExp = 0;
 
-        const prevMonth = getPreviousMonthKey(state.selectedMonth);
-
-        state.transactions.forEach((tx) => {
+        (state.transactions || []).forEach((tx) => {
           const amt = Number(tx.amount) || 0;
           const ym = (tx.date || '').slice(0, 7);
-
           if (tx.type === 'income') {
-            totalIncomeAll += amt;
-            if (ym === state.selectedMonth) curIncome += amt;
-            if (ym === prevMonth) prevIncome += amt;
+            allTimeIncome += amt;
+            if (ym === curYm) curInc += amt;
+            else if (ym === prevYm) prevInc += amt;
           } else {
-            totalExpenseAll += amt;
-            if (ym === state.selectedMonth) curExpense += amt;
-            if (ym === prevMonth) prevExpense += amt;
+            allTimeExpense += amt;
+            if (ym === curYm) curExp += amt;
+            else if (ym === prevYm) prevExp += amt;
           }
         });
 
-        const totalSunkFund = state.goals.reduce((sum, g) => sum + (Number(g.saved) || 0), 0);
-        const activeGoalIds = new Set(state.goals.map((g) => g.id));
+        const totalSunkFund = (state.goals || []).reduce((sum, g) => sum + (Number(g.saved) || 0), 0);
+        const activeGoalIds = new Set((state.goals || []).map((g) => g.id));
         let curSaved = 0;
         let prevSaved = 0;
         (state.savingsEntries || []).forEach((entry) => {
           if (entry.goalId && !activeGoalIds.has(entry.goalId)) return;
-          const amt = Number(entry.amount) || 0;
           const ym = (entry.date || '').slice(0, 7);
-          if (ym === state.selectedMonth) curSaved += amt;
-          if (ym === prevMonth) prevSaved += amt;
+          const amt = Number(entry.amount) || 0;
+          if (ym === curYm) curSaved += amt;
+          else if (ym === prevYm) prevSaved += amt;
         });
         curSaved = Math.min(totalSunkFund, Math.max(0, curSaved));
-        prevSaved = Math.min(totalSunkFund, Math.max(0, prevSaved));
+        prevSaved = Math.max(0, prevSaved);
 
-        const monthCats = getMonthCategories(state.selectedMonth);
-        const totalPlannedIncome = monthCats
-          .filter((cat) => cat.type === 'income')
-          .reduce((sum, cat) => sum + (Number(cat.planned) || 0), 0);
-
-        const totalPlannedExpense = monthCats
-          .filter((cat) => cat.type !== 'income')
-          .reduce((sum, cat) => sum + (Number(cat.planned) || 0), 0);
-
-        const monthlySunkAdded = Math.max(0, curSaved);
-        const activeSunkForCheck = committedSunkScope === 'month' ? monthlySunkAdded : totalSunkFund;
-        const committedTotal = activeSunkForCheck + totalPlannedExpense;
-
-        const netBalance = totalIncomeAll - totalExpenseAll - totalSunkFund;
+        const netBalance = allTimeIncome - allTimeExpense - totalSunkFund;
         const balEl = document.getElementById('totalBalanceDisplay');
-        if (balEl) {
-          const prevBal = Number(balEl.dataset.numericValue);
-          animateNumericDisplay(balEl, netBalance, formatMAD);
-          if (!Number.isNaN(prevBal) && Math.abs(netBalance - prevBal) > 0.01) {
-            balEl.classList.remove('balance-pop');
-            void balEl.offsetWidth;
-            balEl.classList.add('balance-pop');
-          }
-        }
+        if (balEl) animateNumericDisplay(balEl, netBalance, formatMAD, '');
 
-        const curNet = curIncome - curExpense - curSaved;
-        const prevNet = prevIncome - prevExpense - prevSaved;
-        const netDelta = curNet - prevNet;
+        const curNet = curInc - curExp;
+        const prevNet = prevInc - prevExp;
+        const momDiff = curNet - prevNet;
         const momBadge = document.getElementById('momNetBadge');
         if (momBadge) {
-          if (Math.abs(netDelta) < 1) {
-            momBadge.className = 'mom-badge neutral';
-            momBadge.textContent = '• 0 MAD change vs last month';
-          } else if (netDelta > 0) {
-            momBadge.className = 'mom-badge positive';
-            momBadge.textContent = `▲ +${formatShortMAD(netDelta)} MAD vs last month`;
+          momBadge.className = `mom-badge ${momDiff > 0 ? 'positive' : (momDiff < 0 ? 'negative' : 'neutral')}`;
+          const sign = momDiff > 0 ? '▲ +' : (momDiff < 0 ? '▼ -' : '• ');
+          momBadge.textContent = `${sign}${formatShortMAD(Math.abs(momDiff))} MAD vs last month`;
+        }
+
+        const mIncEl = document.getElementById('monthlyIncomeDisplay');
+        const mExpEl = document.getElementById('monthlyExpenseDisplay');
+        const mIncSub = document.getElementById('momIncomeSub');
+        const mExpSub = document.getElementById('momExpenseSub');
+        const incPill = document.getElementById('incomeSavedSharePill');
+        const expPill = document.getElementById('expenseIncomeSharePill');
+
+        if (mIncEl) animateNumericDisplay(mIncEl, curInc, formatShortMAD, ' MAD');
+        if (mExpEl) animateNumericDisplay(mExpEl, curExp, formatShortMAD, ' MAD');
+        if (mIncSub) {
+          const d = curInc - prevInc;
+          mIncSub.textContent = `vs last mo: ${d >= 0 ? '+' : '-'}${formatShortMAD(Math.abs(d))} MAD`;
+        }
+        if (mExpSub) {
+          const d = curExp - prevExp;
+          mExpSub.textContent = `vs last mo: ${d >= 0 ? '+' : '-'}${formatShortMAD(Math.abs(d))} MAD`;
+        }
+        if (incPill) {
+          const availPct = curInc > 0 ? Math.max(0, Math.round(((curInc - curExp) / curInc) * 100)) : 100;
+          incPill.textContent = `${availPct}% available`;
+        }
+        if (expPill) {
+          const pct = curInc > 0 ? Math.round((curExp / curInc) * 100) : 0;
+          expPill.textContent = `${pct}% of income`;
+          expPill.className = `metric-ratio-pill${pct <= 60 ? ' healthy' : (pct <= 90 ? ' moderate' : '')}`;
+        }
+
+        const sunkEl = document.getElementById('sunkFundTotalDisplay');
+        const sunkSub = document.getElementById('sunkFundMonthlySub');
+        const sunkPill = document.getElementById('sunkFundSharePill');
+        if (sunkEl) animateNumericDisplay(sunkEl, totalSunkFund, formatShortMAD, ' MAD');
+        if (sunkSub) sunkSub.textContent = `+${formatShortMAD(curSaved)} MAD this month`;
+        if (sunkPill) {
+          const sPct = curInc > 0 ? Math.round((curSaved / curInc) * 100) : 0;
+          sunkPill.textContent = `${sPct}% of income`;
+        }
+
+        const monthCats = getMonthCategories(curYm);
+        const plannedExp = monthCats.filter((c) => c.type !== 'income').reduce((s, c) => s + (Number(c.planned) || 0), 0);
+        const sunkForCommitted = committedSunkScope === 'all' ? totalSunkFund : curSaved;
+        const committedTotal = sunkForCommitted + plannedExp;
+        const leftOfSalary = curInc - committedTotal;
+
+        const cCard = document.getElementById('committedSalaryCard');
+        const cLabel = document.getElementById('committedCardLabel');
+        const cBadge = document.getElementById('committedStatusBadge');
+        const cTotal = document.getElementById('committedTotalDisplay');
+        const cSub = document.getElementById('committedBreakdownSub');
+        const cPill = document.getElementById('committedSalaryPill');
+
+        if (cLabel) cLabel.textContent = committedSunkScope === 'all' ? 'All Sunk + Planned' : 'Month Sunk + Planned';
+        if (cBadge) cBadge.textContent = committedSunkScope === 'all' ? 'ALL' : 'MONTH';
+        if (cTotal) animateNumericDisplay(cTotal, committedTotal, formatShortMAD, ' MAD');
+        if (cSub) {
+          cSub.textContent = `${formatShortMAD(sunkForCommitted)} ${committedSunkScope === 'all' ? 'sunk' : 'this mo'} + ${formatShortMAD(plannedExp)} planned · Tap to switch`;
+        }
+        if (cPill) {
+          if (curInc > 0) {
+            cPill.textContent = leftOfSalary >= 0
+              ? `${formatShortMAD(leftOfSalary)} MAD left of salary`
+              : `Over salary by ${formatShortMAD(Math.abs(leftOfSalary))} MAD`;
+            cPill.className = `metric-ratio-pill${leftOfSalary >= 0 ? ' healthy' : ''}`;
           } else {
-            momBadge.className = 'mom-badge negative';
-            momBadge.textContent = `▼ -${formatShortMAD(Math.abs(netDelta))} MAD vs last month`;
+            cPill.textContent = 'No income yet';
+            cPill.className = 'metric-ratio-pill moderate';
           }
         }
-
-        const incEl = document.getElementById('monthlyIncomeDisplay');
-        const expEl = document.getElementById('monthlyExpenseDisplay');
-        const incSub = document.getElementById('momIncomeSub');
-        const expSub = document.getElementById('momExpenseSub');
-        const incSavedPill = document.getElementById('incomeSavedSharePill');
-        const expIncPill = document.getElementById('expenseIncomeSharePill');
-        const sunkTotalEl = document.getElementById('sunkFundTotalDisplay');
-        const sunkSubEl = document.getElementById('sunkFundMonthlySub');
-        const sunkSharePill = document.getElementById('sunkFundSharePill');
-        const committedCardEl = document.getElementById('committedSalaryCard');
-        const committedLabelEl = document.getElementById('committedCardLabel');
-        const committedTotalEl = document.getElementById('committedTotalDisplay');
-        const committedBreakdownEl = document.getElementById('committedBreakdownSub');
-        const committedBadgeEl = document.getElementById('committedStatusBadge');
-        const committedPillEl = document.getElementById('committedSalaryPill');
-
-        if (incEl) animateNumericDisplay(incEl, curIncome, formatShortMAD, ' MAD');
-        if (expEl) animateNumericDisplay(expEl, curExpense, formatShortMAD, ' MAD');
-        if (sunkTotalEl) animateNumericDisplay(sunkTotalEl, totalSunkFund, formatShortMAD, ' MAD');
-        if (committedTotalEl) animateNumericDisplay(committedTotalEl, committedTotal, formatShortMAD, ' MAD');
-
-        const incDiff = curIncome - prevIncome;
-        const expDiff = curExpense - prevExpense;
-        if (incSub) incSub.textContent = `vs last mo: ${incDiff >= 0 ? '+' : '-'}${formatShortMAD(Math.abs(incDiff))} MAD`;
-        if (expSub) expSub.textContent = `vs last mo: ${expDiff >= 0 ? '+' : '-'}${formatShortMAD(Math.abs(expDiff))} MAD`;
-        if (sunkSubEl) sunkSubEl.textContent = `${curSaved >= 0 ? '+' : '-'}${formatShortMAD(Math.abs(curSaved))} MAD this month`;
-        if (committedLabelEl) {
-          committedLabelEl.textContent = committedSunkScope === 'month' ? 'Month Sunk + Planned' : 'All Sunk + Planned';
-        }
-        if (committedBreakdownEl) {
-          const scopeWord = committedSunkScope === 'month' ? 'this mo' : 'sunk';
-          committedBreakdownEl.textContent = `${formatShortMAD(activeSunkForCheck)} ${scopeWord} + ${formatShortMAD(totalPlannedExpense)} planned · Tap to switch`;
-        }
-
-        const expPctOfInc = curIncome > 0 ? Math.round((curExpense / curIncome) * 100) : (curExpense > 0 ? 100 : 0);
-        const sunkSharePct = curIncome > 0 ? Math.round((monthlySunkAdded / curIncome) * 100) : 0;
-        const availPct = curIncome > 0 ? Math.max(0, 100 - expPctOfInc - sunkSharePct) : 0;
-
-        if (incSavedPill) {
-          incSavedPill.className = `metric-ratio-pill${availPct >= 20 ? ' healthy' : ' moderate'}`;
-          incSavedPill.textContent = `${availPct}% available`;
-        }
-
-        if (expIncPill) {
-          expIncPill.className = `metric-ratio-pill${expPctOfInc <= 65 ? ' healthy' : (expPctOfInc <= 90 ? ' moderate' : '')}`;
-          expIncPill.textContent = `${expPctOfInc}% of income`;
-        }
-
-        if (sunkSharePill) {
-          sunkSharePill.className = `metric-ratio-pill${sunkSharePct >= 15 ? ' healthy' : ' moderate'}`;
-          sunkSharePill.textContent = `${sunkSharePct}% of income`;
-        }
-
-        /* Sunk + Planned Pre-Payment Salary Check */
-        const salaryRef = curIncome > 0 ? curIncome : totalPlannedIncome;
-        const salaryWord = curIncome > 0 ? 'salary' : 'planned salary';
-        if (committedPillEl && committedBadgeEl) {
-          if (salaryRef <= 0) {
-            if (committedCardEl) committedCardEl.classList.remove('over-salary-alert');
-            committedBadgeEl.className = 'flow-badge save';
-            committedBadgeEl.textContent = 'PLAN';
-            committedPillEl.className = 'metric-ratio-pill moderate';
-            committedPillEl.textContent = 'No salary logged';
-          } else if (committedTotal > salaryRef) {
-            const overBy = committedTotal - salaryRef;
-            const overPct = Math.round((committedTotal / salaryRef) * 100);
-            if (committedCardEl) committedCardEl.classList.add('over-salary-alert');
-            committedBadgeEl.className = 'flow-badge out';
-            committedBadgeEl.textContent = `${overPct}%`;
-            committedPillEl.className = 'metric-ratio-pill';
-            committedPillEl.textContent = `🚨 Over ${salaryWord} by ${formatShortMAD(overBy)} MAD`;
-          } else {
-            const leftOfSalary = salaryRef - committedTotal;
-            const usedPct = Math.round((committedTotal / salaryRef) * 100);
-            const isNearLimit = usedPct >= 85;
-            if (committedCardEl) committedCardEl.classList.remove('over-salary-alert');
-            committedBadgeEl.className = isNearLimit ? 'flow-badge save' : 'flow-badge in';
-            committedBadgeEl.textContent = `${usedPct}%`;
-            committedPillEl.className = `metric-ratio-pill${isNearLimit ? ' moderate' : ' healthy'}`;
-            committedPillEl.textContent = `${formatShortMAD(leftOfSalary)} MAD left of ${salaryWord}`;
-          }
-        }
+        if (cCard) cCard.classList.toggle('over-salary-alert', curInc > 0 && leftOfSalary < 0);
       }
 
       function renderTransactions() {
         const container = document.getElementById('txListContainer');
         if (!container) return;
 
+        document.querySelectorAll('[data-tx-filter]').forEach((chip) => {
+          chip.classList.toggle('active', chip.dataset.txFilter === state.filter);
+        });
+
+        const searchEl = document.getElementById('txSearchInput');
+        if (searchEl && searchEl.value !== (state.searchQuery || '')) {
+          searchEl.value = state.searchQuery || '';
+        }
+
         const q = (state.searchQuery || '').trim().toLowerCase();
-        const filtered = state.transactions
+        const activeGoalIds = new Set((state.goals || []).map((g) => g.id));
+        const goalMap = {};
+        (state.goals || []).forEach((g) => { goalMap[g.id] = g; });
+
+        const filtered = (state.transactions || [])
           .filter((tx) => {
             if ((tx.date || '').slice(0, 7) !== state.selectedMonth) return false;
+            if (state.filter === 'savings') return false;
             if (state.filter === 'income' && tx.type !== 'income') return false;
             if (state.filter === 'expense' && tx.type !== 'expense') return false;
             if (q) {
-              const cat = findCategoryAcrossMonths(tx.categoryId, state.selectedMonth);
-              const catName = (cat?.name || '').toLowerCase();
-              const title = (tx.title || '').toLowerCase();
-              if (!title.includes(q) && !catName.includes(q)) return false;
+              const catName = (findCategoryAcrossMonths(tx.categoryId, state.selectedMonth)?.name || '').toLowerCase();
+              return (tx.title || '').toLowerCase().includes(q) || catName.includes(q);
             }
             return true;
           })
           .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-        document.querySelectorAll('[data-tx-filter]').forEach((chip) => {
-          chip.classList.toggle('active', chip.dataset.txFilter === state.filter);
-        });
+        const combinedItems = filtered.map((tx) => ({
+          kind: 'tx',
+          date: tx.date || '',
+          data: tx
+        }));
 
-        if (!filtered.length) {
-          container.innerHTML = `<div class="empty-state">No transactions for ${escapeHtml(formatEnglishMonth(state.selectedMonth))}. Tap <strong>+ Income</strong> or <strong>- Expense</strong> above to log one!</div>`;
+        if (state.filter === 'all' || state.filter === 'savings') {
+          (state.savingsEntries || []).forEach((entry) => {
+            if (entry.goalId && !activeGoalIds.has(entry.goalId)) return;
+            if ((entry.date || '').slice(0, 7) !== state.selectedMonth) return;
+            if (q) {
+              const goalName = (goalMap[entry.goalId]?.name || 'Savings Goal').toLowerCase();
+              if (!goalName.includes(q) && !'savings'.includes(q)) return;
+            }
+            combinedItems.push({
+              kind: 'savings',
+              date: entry.date || '',
+              data: entry
+            });
+          });
+          combinedItems.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        }
+
+        if (!combinedItems.length) {
+          container.innerHTML = `<div class="empty-state">No transactions for ${escapeHtml(formatEnglishMonth(state.selectedMonth))}. Tap <strong>+ Income</strong>, <strong>- Expense</strong>, or <strong>Savings</strong> above to log one!</div>`;
           return;
         }
 
-        container.innerHTML = filtered
-          .map((tx, idx) => {
+        container.innerHTML = combinedItems
+          .map((item, idx) => {
+            if (item.kind === 'savings') {
+              const entry = item.data;
+              const goal = goalMap[entry.goalId];
+              const icon = goal?.icon || '🎯';
+              const title = goal?.name || 'Savings Deposit';
+              const amt = Number(entry.amount) || 0;
+              const sign = amt >= 0 ? '+' : '-';
+              const slideInCls = lastRestoredTxId === entry.id ? ' sliding-in' : '';
+
+              return `
+                <div class="gesture-card${slideInCls}" data-gesture-kind="savingsEntry" data-item-id="${escapeHtml(entry.id)}" style="animation-delay: ${Math.min(idx * 12, 80)}ms;">
+                  <button type="button" class="gesture-edit-circle" data-gesture-edit="savingsEntry" data-item-id="${escapeHtml(entry.id)}" aria-label="Edit savings deposit" title="Edit">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9"></path>
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                  </button>
+                  <div class="gesture-track">
+                    <div class="tx-track-inner">
+                      <div class="tx-left">
+                        <div class="tx-icon-box" style="background: var(--amber-soft); border-color: var(--amber-border);">${escapeHtml(icon)}</div>
+                        <div class="tx-meta">
+                          <h3 class="tx-title">${escapeHtml(title)}</h3>
+                          <p class="tx-sub">Sunk Fund · Savings</p>
+                        </div>
+                      </div>
+                      <div class="tx-right">
+                        <div class="tx-amount-col">
+                          <div class="tx-amount" style="color: var(--amber);">${sign}${formatMAD(Math.abs(amt))} MAD</div>
+                          <div class="tx-date">${escapeHtml(formatDisplayDate(entry.date))}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="gesture-hold-bar"></div>
+                </div>
+              `;
+            }
+
+            const tx = item.data;
             const cat = findCategoryAcrossMonths(tx.categoryId, state.selectedMonth);
             const icon = cat?.icon || inferCategoryIcon(tx.title, tx.type);
             const catLabel = cat?.name || (tx.type === 'income' ? 'Income' : 'Expense');
@@ -5198,6 +5075,17 @@
           .join('');
 
         lastRestoredTxId = null;
+      }
+
+      function renderAll() {
+        applyLayoutPreferences();
+        renderMonthDropdown();
+        renderMetricsAndBalance();
+        renderTransactions();
+        renderProvisions();
+        renderExpenseDonutChart();
+        renderGoals();
+        positionDockSlider();
       }
 
       function renderProvisions() {
@@ -5617,6 +5505,18 @@
         if (kind === 'tx') {
           const tx = state.transactions.find((t) => t.id === itemId);
           if (tx) openTxEntryPage(tx.type, tx);
+        } else if (kind === 'savingsEntry') {
+          const entry = (state.savingsEntries || []).find((e) => e.id === itemId);
+          if (entry) {
+            openTxEntryPage('savings', {
+              id: entry.id,
+              type: 'savings',
+              amount: entry.amount,
+              categoryId: entry.goalId,
+              title: '',
+              date: entry.date
+            });
+          }
         } else if (kind === 'budget') {
           const cat = getMonthCategories(state.selectedMonth).find((c) => c.id === itemId);
           if (cat) openCategoryModal(cat);
@@ -5641,6 +5541,30 @@
             renderAll();
             saveState();
             showToast('Transaction restored');
+          });
+        } else if (kind === 'savingsEntry') {
+          const entries = state.savingsEntries || [];
+          const idx = entries.findIndex((e) => e.id === itemId);
+          if (idx === -1) return;
+          const [removed] = entries.splice(idx, 1);
+          state.savingsEntries = entries;
+          const goal = state.goals.find((g) => g.id === removed.goalId);
+          if (goal) {
+            goal.saved = Math.max(0, (Number(goal.saved) || 0) - (Number(removed.amount) || 0));
+          }
+          renderAll();
+          saveState();
+          showToast(`Deleted savings deposit (${formatMAD(removed.amount)} MAD)`, () => {
+            lastRestoredTxId = removed.id;
+            if (!Array.isArray(state.savingsEntries)) state.savingsEntries = [];
+            state.savingsEntries.splice(Math.min(idx, state.savingsEntries.length), 0, removed);
+            const gRestore = state.goals.find((g) => g.id === removed.goalId);
+            if (gRestore) {
+              gRestore.saved = (Number(gRestore.saved) || 0) + (Number(removed.amount) || 0);
+            }
+            renderAll();
+            saveState();
+            showToast('Savings deposit restored');
           });
         } else if (kind === 'budget') {
           const monthKey = state.selectedMonth;
@@ -5692,6 +5616,12 @@
           if (!tx) return;
           titleText = 'Delete Transaction?';
           descText = `Delete "${tx.title}" (${tx.type === 'income' ? '+' : '-'}${formatMAD(tx.amount)} MAD)?`;
+        } else if (kind === 'savingsEntry') {
+          const entry = (state.savingsEntries || []).find((e) => e.id === itemId);
+          if (!entry) return;
+          const goal = state.goals.find((g) => g.id === entry.goalId);
+          titleText = 'Delete Savings Deposit?';
+          descText = `Delete +${formatMAD(entry.amount)} MAD deposit from "${goal?.name || 'Savings Goal'}"?`;
         } else if (kind === 'budget') {
           const cat = getMonthCategories(state.selectedMonth).find((c) => c.id === itemId);
           if (!cat) return;
@@ -5951,13 +5881,7 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
           setTimeout(() => { isProgrammaticScroll = false; }, 500);
         } else if (dockKey === 'savings') {
-          const sec = document.getElementById('section-savings');
-          if (sec) {
-            sec.classList.remove('section-is-hidden');
-            isProgrammaticScroll = true;
-            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            setTimeout(() => { isProgrammaticScroll = false; }, 550);
-          }
+          openTxEntryPage('savings', null);
         } else if (dockKey === 'expense') {
           openTxEntryPage('expense', null);
         } else if (dockKey === 'income') {
@@ -5981,8 +5905,34 @@
       function populateEntryCategories(mode, selectedCatId = '') {
         const selectEl = document.getElementById('txCategorySelect');
         const chipsEl = document.getElementById('entryCatChipsContainer');
+        const labelEl = document.getElementById('entryCategoryLabel');
         if (!selectEl || !chipsEl) return;
 
+        if (mode === 'savings') {
+          if (labelEl) labelEl.textContent = 'Savings Goal (Sunk Fund)';
+          const goals = state.goals || [];
+          if (!goals.length) {
+            selectEl.innerHTML = `<option value="">No goals yet — create one first</option>`;
+            chipsEl.innerHTML = '';
+            return;
+          }
+          const chosenId = goals.some((g) => g.id === selectedCatId) ? selectedCatId : goals[0].id;
+          selectEl.innerHTML = goals
+            .map((g) => `<option value="${escapeHtml(g.id)}" ${g.id === chosenId ? 'selected' : ''}>${escapeHtml(g.icon || '🎯')} ${escapeHtml(g.name)}</option>`)
+            .join('');
+          chipsEl.innerHTML = goals
+            .map(
+              (g) => `
+                <button type="button" class="entry-cat-chip${g.id === chosenId ? ' selected' : ''}" data-pick-entry-cat="${escapeHtml(g.id)}">
+                  ${escapeHtml(g.icon || '🎯')} ${escapeHtml(g.name)}
+                </button>
+              `
+            )
+            .join('');
+          return;
+        }
+
+        if (labelEl) labelEl.textContent = 'Category / Provision';
         const monthCats = getMonthCategories(state.selectedMonth);
         const matching = monthCats.filter((c) => (mode === 'income' ? c.type === 'income' : c.type !== 'income'));
         const list = matching.length ? matching : monthCats;
@@ -6011,31 +5961,44 @@
 
       function syncEntryModeVisuals(mode) {
         const isInc = mode === 'income';
-        document.getElementById('txTypeInput').value = isInc ? 'income' : 'expense';
+        const isSav = mode === 'savings';
+        const normalizedMode = isSav ? 'savings' : (isInc ? 'income' : 'expense');
+        document.getElementById('txTypeInput').value = normalizedMode;
 
         document.querySelectorAll('#entryPageView .entry-type-pill').forEach((pill) => {
-          const active = pill.dataset.entryMode === (isInc ? 'income' : 'expense');
+          const active = pill.dataset.entryMode === normalizedMode;
           pill.classList.toggle('active', active);
           pill.setAttribute('aria-selected', String(active));
         });
 
         const hero = document.getElementById('entryAmountHero');
         const submitBtn = document.getElementById('txSubmitBtn');
+        const titleGroup = document.getElementById('entryTitleFieldGroup');
         const titleInput = document.getElementById('txTitleInput');
         if (hero) {
           hero.classList.toggle('income-accent', isInc);
-          hero.classList.toggle('expense-accent', !isInc);
+          hero.classList.toggle('expense-accent', !isInc && !isSav);
+          hero.classList.toggle('savings-accent', isSav);
+        }
+        if (titleGroup) {
+          titleGroup.style.display = isSav ? 'none' : 'block';
+        }
+        if (titleInput) {
+          titleInput.required = !isSav;
+          titleInput.placeholder = isInc ? 'e.g. Monthly Net Salary' : 'e.g. Marjane Groceries';
         }
         if (submitBtn) {
           submitBtn.classList.toggle('income-mode', isInc);
-          submitBtn.classList.toggle('expense-mode', !isInc);
+          submitBtn.classList.toggle('expense-mode', !isInc && !isSav);
+          submitBtn.classList.toggle('savings-mode', isSav);
           const isEditing = Boolean(document.getElementById('editTxIdInput').value);
-          submitBtn.textContent = isEditing
-            ? `Update ${isInc ? 'Income' : 'Expense'} (MAD)`
-            : `Save ${isInc ? 'Income' : 'Expense'} (MAD)`;
-        }
-        if (titleInput) {
-          titleInput.placeholder = isInc ? 'e.g. Monthly Net Salary' : 'e.g. Marjane Groceries';
+          if (isSav) {
+            submitBtn.textContent = 'Save Deposit to Sunk Fund (MAD)';
+          } else {
+            submitBtn.textContent = isEditing
+              ? `Update ${isInc ? 'Income' : 'Expense'} (MAD)`
+              : `Save ${isInc ? 'Income' : 'Expense'} (MAD)`;
+          }
         }
       }
 
@@ -6044,10 +6007,9 @@
         if (!page) return;
 
         const actualMode = txObj ? txObj.type : mode;
+        const modeTitle = actualMode === 'income' ? 'Income' : (actualMode === 'savings' ? 'Savings Deposit' : 'Expense');
         document.getElementById('editTxIdInput').value = txObj ? txObj.id : '';
-        document.getElementById('txModalTitle').textContent = txObj
-          ? `Edit ${actualMode === 'income' ? 'Income' : 'Expense'}`
-          : `New ${actualMode === 'income' ? 'Income' : 'Expense'}`;
+        document.getElementById('txModalTitle').textContent = txObj ? `Edit ${modeTitle}` : `New ${modeTitle}`;
         document.getElementById('txAmountInput').value = txObj ? String(txObj.amount) : '';
         document.getElementById('txTitleInput').value = txObj ? txObj.title : '';
 
@@ -6446,14 +6408,7 @@
       });
 
       document.getElementById('heroSavingsBtn')?.addEventListener('click', () => {
-        const savingsSection = document.getElementById('section-savings');
-        if (savingsSection) {
-          savingsSection.classList.remove('section-is-hidden');
-          isProgrammaticScroll = true;
-          savingsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setTimeout(() => { isProgrammaticScroll = false; }, 550);
-        }
-        setActiveDockTab('savings');
+        openTxEntryPage('savings', null);
       });
 
       document.getElementById('manualSyncBtn')?.addEventListener('click', async (e) => {
@@ -6793,7 +6748,9 @@
 
       document.querySelectorAll('#entryPageView .entry-type-pill').forEach((pill) => {
         pill.addEventListener('click', () => {
-          const mode = pill.dataset.entryMode === 'income' ? 'income' : 'expense';
+          const mode = pill.dataset.entryMode === 'income'
+            ? 'income'
+            : (pill.dataset.entryMode === 'savings' ? 'savings' : 'expense');
           populateEntryCategories(mode, '');
           syncEntryModeVisuals(mode);
         });
@@ -6977,13 +6934,54 @@
       document.getElementById('txForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const editId = document.getElementById('editTxIdInput').value.trim();
-        const type = document.getElementById('txTypeInput').value === 'income' ? 'income' : 'expense';
+        const rawType = document.getElementById('txTypeInput').value;
+        const type = rawType === 'income' ? 'income' : (rawType === 'savings' ? 'savings' : 'expense');
         const amount = parseFloat(document.getElementById('txAmountInput').value);
         const categoryId = document.getElementById('txCategorySelect').value;
         const title = document.getElementById('txTitleInput').value.trim();
         const date = document.getElementById('txDateInput').value;
 
-        if (!amount || amount <= 0 || !title || !date) return;
+        if (!amount || amount <= 0 || !date) return;
+
+        if (type === 'savings') {
+          const goal = state.goals.find((g) => g.id === categoryId);
+          if (!goal) {
+            showToast('Create a savings goal first');
+            return;
+          }
+          if (!Array.isArray(state.savingsEntries)) state.savingsEntries = [];
+          if (editId) {
+            const existingEntry = state.savingsEntries.find((e) => e.id === editId);
+            if (existingEntry) {
+              const oldGoal = state.goals.find((g) => g.id === existingEntry.goalId);
+              if (oldGoal) {
+                oldGoal.saved = Math.max(0, (Number(oldGoal.saved) || 0) - (Number(existingEntry.amount) || 0));
+              }
+              existingEntry.goalId = goal.id;
+              existingEntry.amount = amount;
+              existingEntry.date = date;
+              goal.saved = (Number(goal.saved) || 0) + amount;
+            }
+          } else {
+            goal.saved = (Number(goal.saved) || 0) + amount;
+            state.savingsEntries.push({
+              id: `sav-${Date.now()}`,
+              goalId: goal.id,
+              amount,
+              date
+            });
+          }
+          if (date.length >= 7) {
+            state.selectedMonth = date.slice(0, 7);
+          }
+          closeTxEntryPage();
+          renderAll();
+          saveState();
+          showToast(editId ? `Updated deposit in ${goal.name}` : `+${formatShortMAD(amount)} MAD added to ${goal.name}`);
+          return;
+        }
+
+        if (!title) return;
 
         if (editId) {
           const existing = state.transactions.find((t) => t.id === editId);
