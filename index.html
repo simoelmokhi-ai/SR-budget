@@ -327,6 +327,8 @@
     }
 
     .hero-panel {
+      position: relative;
+      z-index: 60;
       padding: 20px 18px 26px;
       background:
         radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.16), transparent 48%),
@@ -901,6 +903,8 @@
        MAIN SHEET & EDIT LAYOUT MODE
        ===================================================================== */
     .main-sheet {
+      position: relative;
+      z-index: 10;
       margin-top: -10px;
       padding: 14px 16px 24px;
       border-radius: 26px 26px 0 0;
@@ -5993,7 +5997,9 @@
           submitBtn.classList.toggle('savings-mode', isSav);
           const isEditing = Boolean(document.getElementById('editTxIdInput').value);
           if (isSav) {
-            submitBtn.textContent = 'Save Deposit to Sunk Fund (MAD)';
+            submitBtn.textContent = isEditing
+              ? 'Update Deposit (MAD)'
+              : 'Save Deposit to Sunk Fund (MAD)';
           } else {
             submitBtn.textContent = isEditing
               ? `Update ${isInc ? 'Income' : 'Expense'} (MAD)`
@@ -7215,6 +7221,28 @@
       window.addEventListener('offline', () => {
         updateSavedIndicator('Offline · Saved on device', 'syncing');
       });
+
+      /* Scroll-aware bottom dock auto-hide / reveal */
+      let lastScrollY = window.scrollY || 0;
+      let scrollTicking = false;
+      window.addEventListener('scroll', () => {
+        if (isProgrammaticScroll || document.body.classList.contains('entry-page-active')) return;
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const curY = window.scrollY || 0;
+          const delta = curY - lastScrollY;
+          if (dockWrapperEl) {
+            if (curY < 60 || delta < -8) {
+              dockWrapperEl.classList.remove('dock-hidden');
+            } else if (delta > 12 && curY > 140) {
+              dockWrapperEl.classList.add('dock-hidden');
+            }
+          }
+          lastScrollY = curY;
+          scrollTicking = false;
+        });
+      }, { passive: true });
 
       /* Boot Sequence */
       renderProfileUI();
